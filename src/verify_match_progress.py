@@ -4,7 +4,8 @@
     python3 src/verify_match_progress.py                 # 로컬 index.html (390×844 · 1280×800)
     MP_URL=https://youngik-kim.github.io/stepback-basketball/ python3 src/verify_match_progress.py   # 라이브
 
-검사: 프리뷰 등록(직접·짝꿍·팀 구성), 3파전 점수·휴식 횟수 0→1→2→3→0·휴식 순서 정하기·드래그,
+검사: 프리뷰 등록(직접·짝꿍·팀 구성), 쿼터별 `게임시작` 버튼(점수 없이 출전 N·휴식 활성·점수 입력 시 사라짐·
+      ⇄/초기화/저장 연동·레이아웃 1px 불변), 3파전 점수·휴식 횟수 0→1→2→3→0·휴식 순서 정하기·드래그,
       2파전 1~3Q/1~4Q·쉬는 순번·휴식 횟수 없음, 테마 3단계(어두운·중간·밝은)·글씨 크기 기본 크게·전체화면·
       초기화 확인·매치 프리뷰 정본 복원·확정 주차 정본 우선·사진 저장(PNG)·A4 인쇄·가로 분할 비율, JS 오류 0건, 평문 이름 0건.
 """
@@ -232,6 +233,118 @@ with sync_playwright() as pw:
         note_txt = page.evaluate("() => document.querySelector('#mpSetNote').textContent")
         ok('%s: 인원 추가·삭제 안내 문구(⚙️ 설정 안내문)' % tag,
            '인원을 추가·삭제·수정하려면 매치 프리뷰 수정을 이용해 주세요' in note_txt, note_txt[-40:])
+        ok('%s: 안내문구에 쿼터 `게임시작` 설명' % tag, '게임시작' in note_txt, note_txt[:120])
+
+        # ---- ▶ 쿼터별 `게임시작` 버튼 (2026-11-29) ----
+        # 점수 입력 전: 점수 칸 아래 보조 줄 자리에 초소형 `게임시작` 칩 12개(3경기×4쿼터)
+        qsl = page.eval_on_selector_all('#mpBody [data-qstart]',
+            'els => els.map(e => [e.getAttribute("data-qstart"), e.textContent.trim(), e.getAttribute("aria-pressed")])')
+        ok('%s: 쿼터별 게임시작 버튼 12개(3경기×4쿼터)' % tag,
+           len(qsl) == 12 and sorted(k for k, _, _ in qsl) == ['0:0', '0:1', '0:2', '0:3', '1:0', '1:1', '1:2', '1:3', '2:0', '2:1', '2:2', '2:3'],
+           qsl[:3])
+        ok('%s: 게임시작 버튼 라벨·초기 상태(누르기 전)' % tag,
+           all(t == '게임시작' and p == 'false' for _, t, p in qsl), qsl[:2])
+        geo = page.evaluate('''() => {
+              const c = document.querySelector('#mpBody [data-cell="0:1"]');
+              const scin = c.querySelector('.scin').getBoundingClientRect();
+              const cum = c.querySelector('.cum').getBoundingClientRect();
+              const b = c.querySelector('[data-qstart]').getBoundingClientRect();
+              const cell = c.getBoundingClientRect();
+              return { inBottom: +(scin.bottom).toFixed(2), btnTop: +(b.top).toFixed(2), btnBottom: +(b.bottom).toFixed(2),
+                       cumH: +cum.height.toFixed(2), cumTop: +cum.top.toFixed(2), btnH: +b.height.toFixed(2),
+                       btnW: +b.width.toFixed(2), cellW: +cell.width.toFixed(2), cellBottom: +cell.bottom.toFixed(2) }; }''')
+        ok('%s: 게임시작 버튼 위치 = 점수칸 바로 아래 보조 줄 자리(점수칸 안)' % tag,
+           geo['btnTop'] >= geo['inBottom'] - 1 and geo['btnBottom'] <= geo['cellBottom'] + 0.5
+           and abs((geo['btnTop'] + geo['btnBottom']) / 2 - (geo['cumTop'] + geo['cumH'] / 2)) <= 1.5, geo)
+        ok('%s: 게임시작 버튼 초소형(보조 줄 높이±2px·칸 폭의 3분의1 이내)' % tag,
+           geo['btnH'] <= geo['cumH'] + 2 and geo['btnW'] <= geo['cellW'] / 3 * 1.05, geo)
+        ok('%s: 게임시작 버튼이 칸 안에서 잘리지 않음' % tag,
+           page.eval_on_selector_all('#mpBody [data-qstart]',
+             'els => els.every(e => e.scrollWidth <= e.clientWidth + 4 && e.scrollHeight <= e.clientHeight + 4)'))
+        # 누를 때 점수칸·보조 줄·이름·표 높이·글씨 크기가 1px 도 변하지 않아야 합니다
+        LAYOUT_JS = '''() => {
+              const r = e => +e.getBoundingClientRect().height.toFixed(2);
+              return {
+                cells: [...document.querySelectorAll('#mpBody .pgcell')].map(r),
+                scin: [...document.querySelectorAll('#mpBody .scin')].map(r),
+                cum: [...document.querySelectorAll('#mpBody .cum')].map(r),
+                wrap: r(document.querySelector('#mpBody .pgtblwrap')), tbl: r(document.querySelector('#mpBody .pgtbl')),
+                fit: r(document.querySelector('#mpBody .pgfit')), row: r(document.querySelector('#mpBody .pgrow')),
+                nameFs: getComputedStyle(document.querySelector('#mpBody .pgnm')).fontSize,
+                scoreFs: getComputedStyle(document.querySelector('#mpBody .sci')).fontSize,
+                nameW: +document.querySelector('#mpBody .pgnm').getBoundingClientRect().width.toFixed(2) };
+            }'''
+        lay0 = page.evaluate(LAYOUT_JS)
+        page.click('#mpBody [data-qstart="0:1"]')
+        page.wait_for_timeout(260)
+        lay1 = page.evaluate(LAYOUT_JS)
+        ok('%s: 게임시작 눌러도 점수칸·보조 줄·이름·표 높이·글씨 크기 그대로' % tag, lay0 == lay1,
+           '%s / %s' % (lay0['cells'][:2], lay1['cells'][:2]))
+        ok('%s: 게임시작 → 진행중 칩(점수는 빈칸 유지)' % tag,
+           page.get_attribute('#mpBody [data-qstart="0:1"]', 'aria-pressed') == 'true'
+           and '진행중' in page.inner_text('#mpBody [data-qstart="0:1"]')
+           and page.input_value('#mpBody [data-sc="0:1:a"]') == ''
+           and page.input_value('#mpBody [data-sc="0:1:b"]') == '',
+           page.inner_text('#mpBody [data-qstart="0:1"]'))
+        ok('%s: 게임시작만으로 출전 N 즉시 +1 (경기0 형광·블랙 1 · 레드 0)' % tag,
+           page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t => t.querySelector('.pgpill').dataset.n)""")
+           == ['1', '1', '0'])
+        tots0 = page.eval_on_selector_all('#mpBody [data-tot]', 'els => els.map(e => e.textContent.replace(/\\s+/g, " ").trim())')
+        ok('%s: 점수 없이 시작 → 합계·승리팀은 그대로(— · 승패 미반영)' % tag,
+           all(t.startswith('—') for t in tots0) and '승' not in ''.join(tots0), tots0)
+        sum0 = txt(page, '#mpSum').replace('\n', ' ')
+        ok('%s: 점수 없이 시작 → 팀 순위 0승 0무 0패 유지' % tag,
+           '0승 0무 0패' in sum0 and '1승' not in sum0, sum0[:80])
+        pill0 = page.locator('#mpBody [data-rest]').first
+        pn0 = pill0.get_attribute('data-rest')
+        page.click('#mpBody [data-rest="%s"]' % pn0)
+        page.wait_for_timeout(180)
+        ok('%s: 게임시작 후 휴식 M 입력 가능(출전+휴식=N)' % tag,
+           page.get_attribute('#mpBody [data-rest="%s"]' % pn0, 'data-m') == '1'
+           and page.get_attribute('#mpBody [data-rest="%s"]' % pn0, 'data-n') == '1', pn0)
+        page.click('#mpBody [data-rest="%s"]' % pn0)
+        page.wait_for_timeout(180)
+        ok('%s: 휴식 되돌리기(1 → 0)' % tag,
+           page.get_attribute('#mpBody [data-rest="%s"]' % pn0, 'data-m') == '0')
+        page.click('#mpBody [data-qstart="0:1"]')
+        page.wait_for_timeout(220)
+        ok('%s: 진행중 칩 누르면 게임시작 취소(N 0 복귀)' % tag,
+           '게임시작' in page.inner_text('#mpBody [data-qstart="0:1"]')
+           and page.get_attribute('#mpBody [data-qstart="0:1"]', 'aria-pressed') == 'false'
+           and page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t => t.querySelector('.pgpill').dataset.n)""") == ['0', '0', '0'])
+        # 점수를 넣으면 버튼이 사라지고 쿼터점수, 지우면 진행중 칩으로 복귀(출전 유지)
+        page.click('#mpBody [data-qstart="0:2"]')
+        page.wait_for_timeout(160)
+        page.fill('#mpBody [data-sc="0:2:a"]', '10')
+        page.wait_for_timeout(240)
+        ok('%s: 점수 입력 → 게임시작 버튼 사라지고 `쿼터점수 10 : –`' % tag,
+           page.locator('#mpBody [data-cell="0:2"] [data-qstart]').count() == 0
+           and '쿼터점수 10 : –' in page.inner_text('#mpBody [data-cell="0:2"] .cum'),
+           page.inner_text('#mpBody [data-cell="0:2"] .cum'))
+        page.fill('#mpBody [data-sc="0:2:a"]', '')
+        page.wait_for_timeout(240)
+        ok('%s: 점수를 지우면 진행중 칩 복귀(출전 N 유지)' % tag,
+           page.locator('#mpBody [data-cell="0:2"] [data-qstart]').count() == 1
+           and '진행중' in page.inner_text('#mpBody [data-cell="0:2"] .cum')
+           and page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t => t.querySelector('.pgpill').dataset.n)""") == ['1', '1', '0'])
+        # ⇄ 좌우 바꾸기·드래그해도 칩은 그 쿼터에 그대로 따라갑니다
+        page.click('#mpBody [data-gswap="0"]')
+        page.wait_for_timeout(280)
+        ok('%s: ⇄ 좌우 바꿔도 게임시작 상태 유지(칸 12개·진행중 1개)' % tag,
+           page.locator('#mpBody [data-qstart]').count() == 12
+           and page.locator('#mpBody [data-qstart=".on"]').count() == 0
+           and page.locator('#mpBody .qsbtn.on').count() == 1
+           and page.get_attribute('#mpBody [data-qstart="0:2"]', 'aria-pressed') == 'true')
+        page.click('#mpBody [data-gswap="0"]')
+        page.wait_for_timeout(280)
+        st = page.evaluate("""() => { const o = JSON.parse(localStorage.getItem('stepback-mpgame-v1') || '{}');
+              const p = (o.previews || []).filter(x => x.date === '2026-11-22')[0]; return p ? p.started : null; }""")
+        ok('%s: 게임시작 상태 localStorage 저장(stepback-mpgame-v1)' % tag, bool(st) and st.get('g0q2') == 1, st)
+        page.click('#mpBody [data-qstart="0:2"]')
+        page.wait_for_timeout(200)
+        ok('%s: 게임시작 상태 원복(점수 입력 전 상태로)' % tag,
+           page.locator('#mpBody [data-qstart]').count() == 12
+           and page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t => t.querySelector('.pgpill').dataset.n)""") == ['0', '0', '0'])
         # 점수 입력
         for key, val in [('0:0:a', '12'), ('0:0:b', '9'), ('0:1:a', '8'), ('0:1:b', '10'),
                          ('1:0:a', '5'), ('1:0:b', '5'), ('2:0:a', '20'), ('2:0:b', '11')]:
@@ -366,6 +479,11 @@ with sync_playwright() as pw:
            bar['h'] <= 56 and bar['btns'] == ['mpSetBtn', 'mpFullBtn', 'mpClose'] and bar['ctrls'] == 0, bar)
 
         # ---- ⚙️ 설정 패널 ----
+        # (초기화가 게임시작 상태까지 지우는지 보기 위해 한 쿼터를 미리 진행중으로)
+        page.click('#mpBody [data-qstart="0:3"]')
+        page.wait_for_timeout(200)
+        ok('%s: 초기화 전 게임시작 → 진행중 표시' % tag,
+           page.get_attribute('#mpBody [data-qstart="0:3"]', 'aria-pressed') == 'true')
         page.click('#mpSetBtn')
         page.wait_for_timeout(240)
         ok('%s: ⚙️ 설정 패널 열림·옵션 모음' % tag,
@@ -488,7 +606,12 @@ with sync_playwright() as pw:
         page.wait_for_timeout(120)
         ok('%s: 📸 선택 개수 표시(5장)' % tag, '5장' in page.inner_text('#mpPhotoGo'), page.inner_text('#mpPhotoGo'))
         page.click('#mpPhotoGo')
-        page.wait_for_timeout(4200)
+        # 0.8초 간격으로 5장을 그립니다 — 기기 부하에 따라 늦어질 수 있어 5장이 다 올 때까지 기다립니다
+        for _ in range(60):
+            page.wait_for_timeout(200)
+            if len(dls) >= 5:
+                break
+        page.wait_for_timeout(400)
         names = [d.suggested_filename for d in dls]
         ok('%s: 📸 사진 저장 5장 다운로드(가로·세로 × 2테마 + 잉크절약)' % tag, len(dls) == 5, names)
         if len(dls) == 5:
@@ -609,6 +732,13 @@ with sync_playwright() as pw:
         page.wait_for_timeout(220)
         empt = page.eval_on_selector_all('#mpBody [data-sc]', 'els => els.filter(e => e.value !== "").length')
         ok('%s: 초기화 확인 → 점수·기록 삭제' % tag, empt == 0 and '—' in txt(page, '#mpBody'), empt)
+        ok('%s: 전체 초기화 → 게임시작 상태도 함께 초기화' % tag,
+           page.locator('#mpBody [data-qstart]').count() == 12
+           and page.eval_on_selector_all('#mpBody [data-qstart]',
+             'els => els.every(e => e.getAttribute("aria-pressed") === "false" && e.textContent.trim() === "게임시작")')
+           and not page.evaluate("""() => { const o = JSON.parse(localStorage.getItem('stepback-mpgame-v1') || '{}');
+                 const p = (o.previews || []).filter(x => x.date === '2026-11-22')[0];
+                 return !!(p && p.started && Object.keys(p.started).length); }"""))
 
         # ---- 매치 프리뷰 수정하기(설정 패널) ----
         if page.locator('#mpSet').is_hidden():
@@ -658,6 +788,20 @@ with sync_playwright() as pw:
         pills2 = page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgpill')].map(b => [b.dataset.n, b.dataset.m])""")
         ok('%s: 2파전 — 알약 14개, 점수 전에는 출전 0 / 휴식 0' % tag,
            len(pills2) == 14 and all(n == '0' and m == '0' for n, m in pills2), pills2[:4])
+        ok('%s: 2파전 — 쿼터별 게임시작 버튼 9개(3경기×3쿼터)' % tag,
+           page.locator('#mpBody [data-qstart]').count() == 9, page.locator('#mpBody [data-qstart]').count())
+        page.click('#mpBody [data-qstart="0:2"]')
+        page.wait_for_timeout(240)
+        pills2b = page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t =>
+              [...t.querySelectorAll('.pgpill')].map(b => [b.dataset.n, b.dataset.m]))""")
+        ok('%s: 2파전 — 점수 없이 게임시작해도 양 팀 출전 N 1 (쉬는 순번대로 휴식 자동)' % tag,
+           all(all(n == '1' for n, _ in T) for T in pills2b[:2])
+           and all(sum(1 for _, m in T if m == '1') == 2 for T in pills2b[:2]), pills2b[:1])
+        page.click('#mpBody [data-qstart="0:2"]')
+        page.wait_for_timeout(240)
+        ok('%s: 2파전 — 게임시작 취소하면 출전 0 복귀' % tag,
+           page.evaluate("""() => [...document.querySelectorAll('#mpBody .pgrows')].map(t =>
+              [...t.querySelectorAll('.pgpill')].every(b => b.dataset.n === '0'))"""))
         for k in ['0:0:a', '0:0:b', '0:1:a', '0:1:b', '0:2:a', '0:2:b']:
             page.fill('#mpBody [data-sc="%s"]' % k, '10')
         page.wait_for_timeout(300)
