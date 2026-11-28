@@ -8522,7 +8522,26 @@ tbResetToks();
     const pool = [];
     ((DATA && DATA.members) || []).forEach(function (m) { pool.push({ name: m.name, rate: m.rate }); });
     ((DATA && DATA.outsiders) || []).forEach(function (m) { if (m.rate != null) pool.push({ name: m.name, rate: m.rate }); });
+    pool.forEach(function (p) { p.pos = (typeof posTokens === 'function' ? posTokens(p.name) : []) || []; });
     return pool.filter(function (p) { return p.rate != null; });
+  }
+  /* 포지션 밸런스 — 가드(PG·SG)와 포워드/센터(SF·PF·C)가 둘 다 있고 한쪽에 몰리지 않은 정도 */
+  function gDraftBal(list) {
+    const by = {};
+    gDraftPool().forEach(function (p) { by[p.name] = p.pos || []; });
+    let g = 0, b = 0;
+    (list || []).forEach(function (n) {
+      const toks = by[n] || [];
+      const mg = toks.indexOf('PG') >= 0 || toks.indexOf('SG') >= 0;
+      const mb = toks.indexOf('SF') >= 0 || toks.indexOf('PF') >= 0 || toks.indexOf('C') >= 0;
+      if (mg && !mb) g++; else if (mb && !mg) b++; else { g += 0.5; b += 0.5; }
+    });
+    let sc = 0;
+    if (g > 0) sc += 1;
+    if (b > 0) sc += 1;
+    if (g >= 4) sc -= 1;
+    if (b >= 4) sc -= 1;
+    return sc;   /* -1 ~ 2 */
   }
   function gDraft() {
     gStop();
@@ -8542,7 +8561,7 @@ tbResetToks();
     G.draft.offers = offers;
     const myAvg = gAvg(d.mine), aiAvg = gAvg(d.ai);
     let h = '<div class="gph"><b>🃏 5인 드래프트 vs AI</b><span class="gps" id="gDraftRun">' + d.round + '/5</span></div>'
-      + '<p class="gl">한 명씩 골라 5인 팀을 만드세요. AI는 남은 선수 중 <b>승률이 가장 높은</b> 선수를 가져갑니다.</p>'
+      + '<p class="gl">한 명씩 골라 5인 팀을 만드세요. AI는 남은 선수 중 <b>승률 + 비어 있는 포지션</b>을 함께 보고 가져가고, 결과에는 <b>포지션 밸런스</b>까지 반영됩니다.</p>'
       + '<div class="gsel" id="gDraftMine">' + (d.mine.length ? d.mine.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') : '<span style="font-size:10.5px;color:var(--tx3);font-weight:800">아직 고른 선수가 없습니다</span>') + '</div>';
     if (!d.done) {
       h += '<div class="ggrid" id="gDraftOffers">' + offers.map(function (p) {
@@ -8569,9 +8588,25 @@ tbResetToks();
     if (!d || d.done) return;
     if (d.mine.indexOf(name) >= 0 || d.ai.indexOf(name) >= 0) return;
     d.mine.push(name);
-    /* AI 차례 — 남은 선수 중 최고 승률 */
+    /* AI 차례 — 남은 선수 중 승률 + '비어 있는 포지션' 가점으로 고릅니다 */
     const left = d.pool.filter(function (p) { return d.mine.indexOf(p.name) < 0 && d.ai.indexOf(p.name) < 0; });
-    left.sort(function (a, b) { return b.rate - a.rate; });
+    const byName = {};
+    d.pool.forEach(function (p) { byName[p.name] = p; });
+    let aiG = 0, aiB = 0;
+    d.ai.forEach(function (n) {
+      const t = (byName[n] || {}).pos || [];
+      if (t.indexOf('PG') >= 0 || t.indexOf('SG') >= 0) aiG++;
+      if (t.indexOf('SF') >= 0 || t.indexOf('PF') >= 0 || t.indexOf('C') >= 0) aiB++;
+    });
+    const needG = aiG < 2, needB = aiB < 2;
+    function gDraftBonus(p) {
+      let b = 0;
+      const t = p.pos || [];
+      if (needG && (t.indexOf('PG') >= 0 || t.indexOf('SG') >= 0)) b += 6;
+      if (needB && (t.indexOf('SF') >= 0 || t.indexOf('PF') >= 0 || t.indexOf('C') >= 0)) b += 6;
+      return b;
+    }
+    left.sort(function (a, b) { return (b.rate + gDraftBonus(b)) - (a.rate + gDraftBonus(a)); });
     if (left.length) d.ai.push(left[0].name);
     d.round = d.mine.length;
     if (d.round >= 5) { d.done = true; gDraftFinish(); }
@@ -8586,7 +8621,8 @@ tbResetToks();
   function gDraftFinish() {
     const d = G.draft;
     const my = gAvg(d.mine), ai = gAvg(d.ai);
-    const p = 1 / (1 + Math.exp(-(my - ai) / 7));
+    const myBal = gDraftBal(d.mine), aiBal = gDraftBal(d.ai);
+    const p = 1 / (1 + Math.exp(-((my - ai) / 7 + (myBal - aiBal) * 0.22)));
     let wins = 0;
     for (let i = 0; i < 20; i++) if (Math.random() < p) wins++;
     d.wins = wins;
@@ -8597,7 +8633,9 @@ tbResetToks();
       const note = $('#gDraftNote');
       if (!note) return;
       note.innerHTML = (isNew ? '🏆 <b>신기록!</b> ' : '')
-        + '내 팀 평균 <b>' + my.toFixed(1) + '%</b> · AI <b>' + ai.toFixed(1) + '%</b> → 예상 승률 <b>' + (p * 100).toFixed(1) + '%</b><br>'
+        + '내 팀 평균 <b>' + my.toFixed(1) + '%</b> · AI <b>' + ai.toFixed(1) + '%</b>'
+        + ' · 포지션 밸런스 <b>' + (myBal > aiBal ? '내 팀 우위' : myBal < aiBal ? 'AI 우위' : '동률') + '</b>'
+        + ' → 예상 승률 <b>' + (p * 100).toFixed(1) + '%</b><br>'
         + '20경기 시뮬레이션 결과 <b>' + wins + '승 ' + (20 - wins) + '패</b> · 최고 <b>' + GB.draft + '승</b>'
         + '<br><span style="color:var(--tx3);font-weight:700">다시 하려면 위 버튼을 눌러 새 드래프트를 시작하세요.</span>';
     }, 30);
