@@ -1133,29 +1133,30 @@ with sync_playwright() as p:
         page.wait_for_selector(".hero h1", timeout=8000); page.wait_for_timeout(350)
 
         bb = page.locator("#pairBtn")
-        ok(f"{tag}: 히어로 버튼 3개 — 짝꿍 승률 · 팀 구성 · 매치 프리뷰",
-           bb.count() == 1 and bb.is_visible() and "짝꿍 승률" in bb.inner_text()
+        ok(f"{tag}: 히어로 버튼 5개 — 짝꿍 · 팀구성 · 프리뷰 · 작전판 · 게임",
+           bb.count() == 1 and bb.is_visible()
            and page.get_attribute("#pairBtn", "aria-controls") == "pairModal"
-           and page.locator("#teamBtn").count() == 1 and "팀 구성" in page.inner_text("#teamBtn")
            and page.get_attribute("#teamBtn", "aria-controls") == "teamModal"
-           and page.locator("#mpHeroBtn").count() == 1 and "매치 프리뷰" in page.inner_text("#mpHeroBtn")
-           and page.get_attribute("#mpHeroBtn", "aria-controls") == "mpModal",
+           and page.get_attribute("#mpHeroBtn", "aria-controls") == "mpModal"
+           and page.get_attribute("#tbBtn", "aria-controls") == "tbScreen"
+           and page.locator("#gameBtn").count() == 1
+           and page.get_attribute("#gameBtn", "aria-controls") == "gameModal"
+           and [page.inner_text(x).strip() for x in ("#pairBtn .pbtxt", "#teamBtn .pbtxt", "#mpHeroBtn .pbtxt", "#tbBtn .pbtxt", "#gameBtn .pbtxt")]
+               == ["짝꿍", "팀구성", "프리뷰", "작전판", "게임"],
            bb.inner_text().replace("\n", " "))
         geo = page.evaluate("""() => {
-          const a = document.querySelector('#pairBtn').getBoundingClientRect();
-          const b = document.querySelector('#teamBtn').getBoundingClientRect();
-          const c = document.querySelector('#mpHeroBtn').getBoundingClientRect();
-          const d = document.querySelector('#tbBtn').getBoundingClientRect();
+          const ids = ['pairBtn', 'teamBtn', 'mpHeroBtn', 'tbBtn', 'gameBtn'];
+          const rs = ids.map(id => document.querySelector('#' + id).getBoundingClientRect());
           const s = document.querySelector('#heroStats').getBoundingClientRect();
-          const tx = [...document.querySelectorAll('#pairBtn .pbtxt, #teamBtn .pbtxt, #mpHeroBtn .pbtxt, #tbBtn .pbtxt')];
-          return {h: a.height, w: [a.width, b.width, c.width, d.width], sw: s.width, gap: a.top - s.bottom,
+          const tx = ids.map(id => document.querySelector('#' + id + ' .pbtxt'));
+          return {h: rs[0].height, w: rs.map(r => r.width), sw: s.width, gap: rs[0].top - s.bottom,
                   oneLine: tx.every(t => t.scrollWidth <= t.clientWidth + 1),
-                  sameRow: Math.abs(a.top - b.top) < 1 && Math.abs(b.top - c.top) < 1 && Math.abs(c.top - d.top) < 1,
-                  left: a.left, right: d.right};
+                  sameRow: rs.every(r => Math.abs(r.top - rs[0].top) < 1),
+                  left: rs[0].left, right: rs[4].right};
         }""")
-        ok(f"{tag}: 히어로 4버튼 한 줄 1:1:1:1·잘림 없음",
-           38 <= geo["h"] <= 46 and max(geo["w"]) - min(geo["w"]) <= 1.5
-           and abs(sum(geo["w"]) + 15 - geo["sw"]) <= 3 and 0 <= geo["gap"] <= 14
+        ok(f"{tag}: 히어로 5버튼 한 줄 1:1:1:1:1·잘림 없음",
+           44 <= geo["h"] <= 58 and max(geo["w"]) - min(geo["w"]) <= 1.5
+           and abs(sum(geo["w"]) + 16 - geo["sw"]) <= 3 and 0 <= geo["gap"] <= 14
            and geo["oneLine"] and geo["sameRow"] and geo["left"] >= 0 and geo["right"] <= vw_, str(geo))
         page.screenshot(path=f"{OUT}/{tag}_pair_btn.png")
 

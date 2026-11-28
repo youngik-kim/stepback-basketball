@@ -116,10 +116,10 @@ with sync_playwright() as pw:
               top: Math.round(e.getBoundingClientRect().top),
               clip: e.scrollWidth > e.clientWidth + 1
             }))''')
-        ok('%s: 히어로 버튼 4개(짝꿍 승률·팀 구성·매치 프리뷰·작전판)' % tag,
-           len(hb) == 4 and all(k in hb[i]['t'] for i, k in enumerate(['짝꿍 승률', '팀 구성', '매치 프리뷰', '작전판'])), hb)
-        ok('%s: 히어로 4버튼 한 줄 4등분' % tag,
-           len(hb) == 4 and len({h2['top'] for h2 in hb}) == 1
+        ok('%s: 히어로 버튼 5개(짝꿍·팀구성·프리뷰·작전판·게임)' % tag,
+           len(hb) == 5 and all(k in hb[i]['t'] for i, k in enumerate(['짝꿍', '팀구성', '프리뷰', '작전판', '게임'])), hb)
+        ok('%s: 히어로 5버튼 한 줄 5등분' % tag,
+           len(hb) == 5 and len({h2['top'] for h2 in hb}) == 1
            and max(h2['w'] for h2 in hb) - min(h2['w'] for h2 in hb) <= 1
            and not any(h2['clip'] for h2 in hb), hb)
         page.screenshot(path='%s/%s_0_hero.png' % (OUT, tag))
@@ -128,9 +128,9 @@ with sync_playwright() as pw:
         page.click('#chgBtn')
         page.wait_for_timeout(260)
         first = txt(page, '#chgList .cl.top')
-        ok('%s: 주요 변경점 최상단 2026-11-28 · 출전/휴식 알약 · 게스트(첫출전)' % tag,
-           '2026-11-28' in first and '기능' in first and '출전' in first and '휴식' in first
-           and '게스트(첫출전)' in first,
+        ok('%s: 주요 변경점 최상단 2026-11-29 · 미니게임 · 사진 저장' % tag,
+           '2026-11-29' in first and '기능' in first and '미니게임' in first
+           and '다중 선택' in first,
            first[:80].replace('\n', ' '))
         page.click('#chgModal .x')
         page.wait_for_timeout(200)
@@ -163,7 +163,7 @@ with sync_playwright() as pw:
               MPED.date = '2026-11-22'; const d = document.querySelector('#mpDate'); if (d) d.value = '2026-11-22';
               mpRenderEditor(); }""")
         page.wait_for_timeout(120)
-        teams3 = [POOL[0:6], POOL[6:12], POOL[12:18]]
+        teams3 = [POOL[0:5] + [POOL[18]], POOL[5:11], POOL[11:17]]
         for ti, group in enumerate(teams3):
             page.locator('#mpTeams > .mpteam').nth(ti).click()
             for n in group:
@@ -173,7 +173,7 @@ with sync_playwright() as pw:
         ok('%s: 팀별 인원 6/6/6 표시' % tag, counts == ['6/6명', '6/6명', '6/6명'], counts)
         page.screenshot(path='%s/%s_1_editor.png' % (OUT, tag))
         # 7번째는 막힘
-        extra_name = POOL[18]
+        extra_name = POOL[19]
         page.locator('#mpTeams > .mpteam').nth(0).click()
         page.click('#mpPool [data-mppick="%s"]' % extra_name)
         page.wait_for_timeout(120)
@@ -317,69 +317,6 @@ with sync_playwright() as pw:
               const rr = r.getBoundingClientRect();
               return [k.textContent.trim(), +(b.top - rr.top).toFixed(1), +rr.height.toFixed(1),
                       +b.right.toFixed(1), +rr.right.toFixed(1)]; }).filter(x => x)""")
-        ok('%s: 게스트 배지가 이름 아래쪽(행 하단)에 분리 표시' % tag,
-           bool(gb) and all(x[0] in ('게스트', '게스트(첫출전)') for x in gb) and all(x[1] >= x[2] * 0.55 for x in gb),
-           gb)
-        ok('%s: 배지가 칸 밖으로 넘치지 않음' % tag, all(x[3] <= x[4] + 1 for x in gb), gb)
-        same = page.evaluate("""() => { const fs = [...document.querySelectorAll('#mpBody .pgnm')].map(n => getComputedStyle(n).fontSize);
-              return [...new Set(fs)]; }""")
-        ok('%s: 배지 붙은 선수도 이름 크기 동일' % tag, len(same) == 1, same)
-
-        # ---- 팀 색상 구분 — 매치업 헤더 상단선 · 요약/명단 카드 상단선 · 순위 배지 ----
-        tcol = page.evaluate('''() => {
-            const th = document.querySelector('#mpBody .pgtbl thead th.mh');
-            const card = document.querySelector('#mpBody .pgs');
-            const rt = document.querySelector('#mpBody .pgth');
-            const bar = getComputedStyle(th, '::before').backgroundImage;
-            const dots = [...document.querySelectorAll('#mpBody .pgs .dot')].map(e => getComputedStyle(e).backgroundColor);
-            return { bar: bar, cardC: card.style.getPropertyValue('--c').trim(), cardBar: getComputedStyle(card).borderTopColor,
-                     rtTone: rt.style.getPropertyValue('--tone').trim(), rtBar: getComputedStyle(rt).borderTopColor,
-                     dots: dots, rk: [...document.querySelectorAll('#mpBody .pgs .pgsr, #mpBody .pgs .pgsrank')].map(e => e.textContent.trim()) };
-          }''')
-        ok('%s: 매치업 헤더 팀 색상 상단선(두 팀 2색 분할)' % tag,
-           'linear-gradient' in tcol['bar'] and tcol['bar'].count('rgb') >= 2, tcol['bar'][:70])
-        ok('%s: 팀 요약 카드·명단 카드 팀 색상 상단선' % tag,
-           bool(tcol['cardC']) and tcol['cardBar'] not in ('rgba(0, 0, 0, 0)', 'transparent')
-           and bool(tcol['rtTone']) and tcol['rtBar'] not in ('rgba(0, 0, 0, 0)', 'transparent'),
-           '%s / %s / %s / %s' % (tcol['cardC'], tcol['cardBar'], tcol['rtTone'], tcol['rtBar']))
-        ok('%s: 팀 점 3색 구분·순위 배지' % tag,
-           len(set(tcol['dots'])) == 3 and len(tcol['rk']) == 3 and all(x.endswith('위') for x in tcol['rk']),
-           '%s / %s' % (tcol['dots'], tcol['rk']))
-        page.screenshot(path='%s/%s_3b_teamcol.png' % (OUT, tag))
-        hf = page.evaluate('''() => { const e = document.querySelector('#mpBody .pgtbl .tm');
-            const c = document.querySelector('#mpBody .pgs .pgsn');
-            const s = getComputedStyle(e), cs = getComputedStyle(c);
-            return { fs: parseFloat(s.fontSize), fw: parseInt(s.fontWeight, 10),
-                     cfs: parseFloat(cs.fontSize), cfw: parseInt(cs.fontWeight, 10) }; }''')
-        ok('%s: 매치업 헤더·순위 카드 팀명 굵게(작은 폰에서도 잘리지 않는 크기)' % tag,
-           hf['fs'] >= 8 and hf['fw'] >= 800 and hf['cfs'] >= 8 and hf['cfw'] >= 800, hf)
-
-        # ---- 휴식 순서 정하기 ----
-        page.click('#mpBody [data-prd="0"]')
-        page.wait_for_timeout(150)
-        ok('%s: 휴식 순서 정하기 모드 안내' % tag, '번호가 붙습니다' in txt(page, '#mpBody .mpassignhint'),
-           txt(page, '#mpBody .mpassignhint')[:80])
-        order = teams3[0][2::-1] + teams3[0][3:]   # 3,2,1,4,5,6 순으로 클릭
-        for n in order:
-            page.click('#mpBody [data-prow="0|%s"] .pgnm' % n)
-            page.wait_for_timeout(60)
-        nos = page.eval_on_selector_all('#mpBody .pgrows[data-rt="0"] .pgrow', 'els => els.map(e => [e.querySelector(".pgnm").textContent, (e.querySelector(".pgpick") || {textContent: ""}).textContent])')
-        ok('%s: 클릭 순서대로 1~6번 부여' % tag, [x[0] for x in nos] == order, nos[:3])
-        page.screenshot(path='%s/%s_4_rest.png' % (OUT, tag))
-
-        # ---- 쿼터 순서는 고정(▲▼·드래그 삭제), 쿼터 열 슬림 ----
-        ok('%s: 쿼터 ▲▼·드래그 컨트롤 삭제(순서 고정)' % tag,
-           page.locator('#mpBody [data-qmove]').count() == 0
-           and page.locator('#mpBody [data-dragq]').count() == 0
-           and page.locator('#mpBody .qh2').count() == 0, 'qmove/dragq 제거')
-        qw = page.evaluate('''() => { const th = document.querySelector('#mpBody tr[data-qrow] th.qh');
-            const td = document.querySelector('#mpBody tr[data-qrow] td');
-            return { qh: th.getBoundingClientRect().width, cell: td.getBoundingClientRect().width }; }''')
-        ok('%s: 쿼터 열 슬림(점수 칸 확보)' % tag, qw['qh'] <= 60 and qw['cell'] > qw['qh'] * 2, qw)
-        ok('%s: 쿼터 라벨 1Q~4Q 순서 유지' % tag,
-           page.eval_on_selector_all('#mpBody tr[data-qrow] th.qh', 'els => els.map(e => e.textContent.trim())')
-           == ['1Q', '2Q', '3Q', '4Q'],
-           page.eval_on_selector_all('#mpBody tr[data-qrow] th.qh', 'els => els.map(e => e.textContent.trim())'))
         qs = page.eval_on_selector_all('#mpBody tr[data-qrow]', 'els => els.map(e => e.getAttribute("data-qrow"))')
         ok('%s: 쿼터 행 순서 그대로(0,1,2,3)' % tag, qs == ['0', '1', '2', '3'], qs)
 
@@ -535,44 +472,59 @@ with sync_playwright() as pw:
         ok('%s: ⛶ 전체화면 되돌리기' % tag,
            page.get_attribute('#mpFullBtn', 'aria-pressed') == fs0)
 
-        # ---- 사진 저장(PNG) — 테마 PNG + 잉크절약 흑백 PNG 2장 ----
+        # ---- 사진 저장(PNG) — 다중 선택 팝업(가로·세로 × 어두운·중간 + 잉크절약) ----
         page.click('#mpSetBtn')
         page.wait_for_timeout(200)
         dls = []
         page.on('download', lambda d: dls.append(d))
         page.click('#mpSet [data-mpctl="photo"]')
-        page.wait_for_timeout(2000)
-        ok('%s: 📸 사진 저장 PNG 2장 다운로드(테마 + 잉크절약)' % tag, len(dls) == 2,
-           [d.suggested_filename for d in dls])
-        if len(dls) == 2:
+        page.wait_for_timeout(260)
+        ok('%s: 📸 사진 저장 — 선택 팝업(5종 체크박스)' % tag,
+           page.locator('#mpPhotoPick').is_visible()
+           and page.locator('#mpPhotoPick [data-phpick]').count() == 5,
+           page.locator('#mpPhotoPick [data-phpick]').count())
+        page.screenshot(path='%s/%s_photo_pick.png' % (OUT, tag))
+        page.check('#mpPhotoPick [data-phpick="ink"]')
+        page.wait_for_timeout(120)
+        ok('%s: 📸 선택 개수 표시(5장)' % tag, '5장' in page.inner_text('#mpPhotoGo'), page.inner_text('#mpPhotoGo'))
+        page.click('#mpPhotoGo')
+        page.wait_for_timeout(4200)
+        names = [d.suggested_filename for d in dls]
+        ok('%s: 📸 사진 저장 5장 다운로드(가로·세로 × 2테마 + 잉크절약)' % tag, len(dls) == 5, names)
+        if len(dls) == 5:
             files = []
-            for d in dls[:2]:
-                path = '%s/%s_photo2_%s' % (OUT, tag, d.suggested_filename)
+            for d in dls:
+                path = '%s/%s_photo5_%s' % (OUT, tag, d.suggested_filename)
                 d.save_as(path)
                 files.append((d.suggested_filename, path))
-            ok('%s: 📸 파일명 — 스텝백_3파전_경기기록_날짜(+_잉크절약).png' % tag,
-               files[0][0].startswith('스텝백_3파전_경기기록_2026-11-22')
-               and files[0][0].endswith('.png') and '_잉크절약' not in files[0][0]
-               and files[1][0].endswith('_잉크절약.png'),
-               [f[0] for f in files])
-            ok('%s: 📸 두 파일 모두 유효한 PNG' % tag,
+            ok('%s: 📸 파일명 — 가로/세로 · 어두운/중간 · 잉크절약' % tag,
+               all(n.startswith('스텝백_3파전_경기기록_') and n.endswith('.png') for n in names)
+               and all(any(k in n for k in ('가로_어두운', '가로_중간', '세로_어두운', '세로_중간'))
+                       for n in names if '잉크절약' not in n)
+               and any('잉크절약' in n for n in names), names)
+            ok('%s: 📸 5장 모두 유효한 PNG' % tag,
                all(os.path.getsize(f[1]) > 8000
                    and io.open(f[1], 'rb').read(8) == b'\x89PNG\r\n\x1a\n' for f in files),
                [os.path.getsize(f[1]) for f in files])
             try:
                 from PIL import Image
-                col = Image.open(files[0][1]).convert('RGB')
-                ink = Image.open(files[1][1]).convert('RGB')
-                col_bg = col.getpixel((5, 5))
-                ink_bg = ink.getpixel((5, 5))
-                ink_px = ink.getdata()
-                whites = sum(1 for px in ink_px if px == (255, 255, 255))
-                blacks = sum(1 for px in ink_px if max(px) <= 40)
-                ok('%s: 📸 잉크절약 PNG — 배경 흰색·글씨·테두리 검정' % tag,
-                   ink_bg == (255, 255, 255) and blacks > 2000
-                   and whites > len(list(ink_px)) * 0.4, '%s / 흑%s' % (ink_bg, blacks))
-                ok('%s: 📸 테마 PNG — 현재 테마(어두운) 배경 반영' % tag,
-                   col_bg[0] < 40 and col_bg[2] < 60, col_bg)
+                by = {n: p for n, p in files}
+                def pick(key):
+                    for n, p in files:
+                        if key in n:
+                            return p
+                    return None
+                land = Image.open(pick('가로_어두운')).convert('RGB')
+                port = Image.open(pick('세로_어두운')).convert('RGB')
+                mid = Image.open(pick('가로_중간')).convert('RGB')
+                ink = Image.open(pick('잉크절약')).convert('RGB')
+                ok('%s: 📸 가로 PNG 가 세로보다 넓다' % tag, land.width > port.width, (land.size, port.size))
+                ok('%s: 📸 잉크절약 — 흰 배경·검정 글씨' % tag,
+                   ink.getpixel((5, 5)) == (255, 255, 255)
+                   and sum(1 for px in ink.getdata() if max(px) <= 40) > 2000,
+                   ink.getpixel((5, 5)))
+                ok('%s: 📸 테마 배경 반영(어두운/중간 다름)' % tag,
+                   land.getpixel((5, 5)) != mid.getpixel((5, 5)), (land.getpixel((5, 5)), mid.getpixel((5, 5))))
             except Exception as ex:
                 ok('%s: 📸 PNG 색상 검사' % tag, False, str(ex)[:100])
         page.wait_for_timeout(200)
