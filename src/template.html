@@ -7923,14 +7923,16 @@ function mpPhotoGo() {
   if (!list.length) return;
   mpPhotoClose();
   /* 한 장씩 그려서 저장합니다 — 브라우저가 연속 다운로드를 한 번에 막지 않도록 0.6초 간격. */
-  mpToast('📸 ' + list.length + '장을 저장합니다 · 잠시만 기다려 주세요');
+  mpToast(list.length > 1
+    ? '📸 ' + list.length + '장 저장 중 · 다운로드 차단 안내가 뜨면 "허용"을 눌러 주세요'
+    : '📸 1장을 저장합니다');
   list.forEach(function (k, i) {
     setTimeout(function () {
       const dash = k.lastIndexOf('-');
       const orient = k.slice(0, dash), theme = k.slice(dash + 1);
       const cv = mpPhotoDraw(orient, theme);
       if (cv) mpPhotoSave(cv, mpPhotoName(orient, theme));
-    }, i * 620);
+    }, i * 800);
   });
 }
 
