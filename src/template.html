@@ -2627,7 +2627,7 @@ footer .vcnt[hidden]{display:none}
     <div class="grab"></div>
     <button class="x" data-pclose2 aria-label="닫기">✕</button>
     <h3 class="ptitle" id="pTitle">🤝 짝꿍 승률 계산하기</h3>
-    <p class="plead">회원 1~7명을 고르면, 46회차 기록에서 <b>같은 팀으로 함께 출전한 경기</b>만 모아 예상 승률을 계산합니다.</p>
+    <p class="plead">회원 1~7명을 고르면, 46주차 기록에서 <b>같은 팀으로 함께 출전한 경기</b>만 모아 예상 승률을 계산합니다.</p>
     <p class="pwarn" id="pPosWarn" hidden></p>
     <div class="pbar2">
       <span class="pcnt">선택 <b id="pCount">0</b>/7명</span>
@@ -2679,7 +2679,7 @@ footer .vcnt[hidden]{display:none}
       <div class="prkTitle bot">▼ 최저 승률 조합 5</div>
       <div id="pRankBot"></div>
     </section>
-    <p class="pnote" id="pNote">정규 회원 기준 5인 조합 전수에서 고릅니다. 모든 회차 통합 기준이며 무승부는 승률 분모(승+무+패)에 들어갑니다. 상대 팀 구성은 예측 대상이 아니고, 표본이 적은 조합은 참고용으로만 봐 주세요.</p>
+    <p class="pnote" id="pNote">정규 회원 기준 5인 조합 전수에서 고릅니다. 모든 주차 통합 기준이며 무승부는 승률 분모(승+무+패)에 들어갑니다. 상대 팀 구성은 예측 대상이 아니고, 표본이 적은 조합은 참고용으로만 봐 주세요.</p>
   </div>
 </div>
 <div class="modal" id="teamModal" hidden>
@@ -3228,7 +3228,7 @@ function memberRow(p, q, rank) {
   if (p.three && (p.three.w + p.three.d + p.three.l)) meta.push(`3파전 ${rec3(p.three)}`);
   return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 개인 카드 보기">
     <span class="rk">${rank}</span>
-    <span class="nm"><span class="nn">${hl(p.name, q)}${p.perfect ? '<span aria-label="개근" title="전 회차 출전">🔥</span>' : ''}</span>
+    <span class="nm"><span class="nn">${hl(p.name, q)}${p.perfect ? '<span aria-label="개근" title="전 주차 출전">🔥</span>' : ''}</span>
       ${meta.length ? `<span class="meta splitmeta">${meta.join(' · ')}</span>` : ''}</span>
     <span class="wk">${p.weeks}회</span>
     <span class="rec">${rec3(p)}</span>
@@ -3248,7 +3248,7 @@ function renderRank() {
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 ${DATA.period.weeks}회 중 <b>참여율 ${DATA.criteria.minRate}% 이상(18회 이상)</b>만 정규 순위에 들어갑니다.
       (지금 기준 <b>${ST.n}회 중 ${ST.minWeeks}회 이상</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 경기수</span><span class="pill">④ 가나다 순</span></div></div>
-      <div class="legend"><span>🔥 전 회차 개근</span><span>승률 = 승 ÷ (승+무+패)</span><span>이름을 누르면 개인 카드</span><span><b>G</b> 게스트</span><span>로스터 정회원 ${DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length} · 로스터 게스트 ${DATA.rosterMeta ? DATA.rosterMeta.guest : 0}</span></div>`;
+      <div class="legend"><span>🔥 전 주차 개근</span><span>승률 = 승 ÷ (승+무+패)</span><span>이름을 누르면 개인 카드</span><span><b>G</b> 게스트</span><span>로스터 정회원 ${DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length} · 로스터 게스트 ${DATA.rosterMeta ? DATA.rosterMeta.guest : 0}</span></div>`;
   $('#outRight').textContent = `${ST.minWeeks}회 미만`;
   $('#absentLine').innerHTML = (() => {
     const bits = [];
@@ -3562,7 +3562,7 @@ function renderWeeks() {
           </div>`).join('')}
         </div>`).join('')}
         ${w.note ? `<div class="note"><b>NOTE</b> ${esc(w.note)}</div>` : ''}
-        <button class="pickbtn" data-pick="${w.date}" ${sel ? 'disabled' : ''}>${sel ? '지금 이 회차를 보고 있습니다' : '이 회차 기준으로 보기'}</button>
+        <button class="pickbtn" data-pick="${w.date}" ${sel ? 'disabled' : ''}>${sel ? '지금 이 주차를 보고 있습니다' : '이 주차 기준으로 보기'}</button>
       </div></details>`;
   }).join('');
   $('#cntWeek').textContent = `${CH.length}주차 · ${CH.reduce((a, w) => a + w.sheets.length, 0)}장`;
@@ -3963,7 +3963,7 @@ function openPerson(name) {
         <span class="tm">${esc(w.team)}</span>
         <span class="res">${w.tw}승 ${w.td ? w.td + '무 ' : ''}${w.tl}패</span>
         <span class="gl">${w.games.map(g => `<span class="${g.res === '승' ? 'w' : g.res === '패' ? 'l' : 'dr'}">${g.res}</span> vs ${esc(g.opp)} ${g.mine}:${g.opp_}`).join(' · ')}</span>
-      </div>`).join('') : '<div class="mempty">해당 회차까지 출전 기록이 없습니다.</div>'}
+      </div>`).join('') : '<div class="mempty">해당 주차까지 출전 기록이 없습니다.</div>'}
     <div class="msec">2파전 · 3파전</div>
     <div class="mempty" style="color:var(--tx2)">2파전 ${rec3(p.two)} (${p.two.w + p.two.d + p.two.l}경기) · 3파전 ${rec3(p.three)} (${p.three.w + p.three.d + p.three.l}경기)</div>`;
   lastFocus = document.activeElement;
@@ -4007,7 +4007,7 @@ function closeNav() {
 }
 /* ---------------- 주요 변경점 시트 ----------------
    굵직한 기능 추가·개선과 주간 경기 결과·승률 반영 이력만 남깁니다(개인 상세정보 수정 내역 제외).
-   새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46회차(11/29) 경기 결과·승률·개인 스탯 반영'] }
+   새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
   { date: '2026-11-30', tag: '기능', items: [
@@ -4213,11 +4213,11 @@ function navGo(kind) {
 }
 
 /* ---------------- 🤝 짝꿍 승률 (조합 예측) ----------------
-   46회차(기록지 47장) 전체 기록에서 **같은 팀으로 함께 출전한 경기**만 모아 계산합니다.
+   46주차(기록지 47장) 전체 기록에서 **같은 팀으로 함께 출전한 경기**만 모아 계산합니다.
    - 1명: 그 선수의 누적 승률
    - 2명 이상: 조합을 이루는 모든 짝(pair)의 동반승·동반경기를 동반 경기 수로 가중 평균
                (= Σ짝 동반승 / Σ짝 동반경기, 동반경기 = 승+무+패)
-   팀 수(2파전·3파전)는 구분하지 않고 모든 회차를 한 번에 합산합니다.
+   팀 수(2파전·3파전)는 구분하지 않고 모든 주차를 한 번에 합산합니다.
    포지션은 로스터(또는 이 기기에서 저장한 포지션)로 **구성 안내만** 하고 계산식에는 넣지 않습니다. */
 const PAIR_POS = ['PG', 'SG', 'SF', 'PF', 'C'];
 const P_MAX = 7;                                      /* 수동 선택 최대 인원 */
@@ -4446,7 +4446,7 @@ function fakeChipsHtml() {
 function pairResultHtml() {
   if (!DATA) return '';
   const wks = DATA.period.weeks;
-  if (!PSEL.length) return '<div class="pempty">아래에서 회원·게스트 1~7명(또는 게스트(첫출전))을 고르면<br>함께 출전한 기록으로 예상 승률이 바로 계산됩니다.<br><span>46회차 · 모든 회차 통합 기준</span></div>';
+  if (!PSEL.length) return '<div class="pempty">아래에서 회원·게스트 1~7명(또는 게스트(첫출전))을 고르면<br>함께 출전한 기록으로 예상 승률이 바로 계산됩니다.<br><span>46주차 · 모든 주차 통합 기준</span></div>';
   const gset = guestSet();
   const hasFake = PSEL.some(isFake);
   const hasGuest = PSEL.some(function (n) { return !isFake(n) && gset.has(n); });
@@ -4480,7 +4480,7 @@ function pairResultHtml() {
       + '<div class="prow1"><span class="plabel">누적 승률</span><b class="pval' + (rate === null ? ' none' : '') + '">' + (rate === null ? '기록 없음' : pct1(rate)) + '</b>'
       + (rate === null ? '' : '<span class="pbadge ' + (t.g < P_RANK_MIN_PAIRS ? 'low' : 'ok') + '">' + (t.g < P_RANK_MIN_PAIRS ? '표본 적음' : '표본 충분') + '</span>')
       + simBadge + '</div>'
-      + '<div class="pmeta">' + wks + '회차 · <b>' + t.g + '경기</b> (' + recShort(t.w, t.d, t.l) + ') · 출전 ' + t.sheets + '회</div>'
+      + '<div class="pmeta">' + wks + '주차 · <b>' + t.g + '경기</b> (' + recShort(t.w, t.d, t.l) + ') · 출전 ' + t.sheets + '회</div>'
       + (rate === null ? '' : '<div class="pbar"><i style="width:' + Math.max(2, Math.min(100, rate)) + '%"></i></div>')
       + posLine + '</div>';
   }
@@ -4667,7 +4667,7 @@ function pTogglePick(name) {
       const n = ((DATA.members || []).length);
       const combos = n >= 5 ? (function () { let r = 1; for (let i = 0; i < 5; i++) r = r * (n - i) / (i + 1); return Math.round(r); })() : 0;
       pn.innerHTML = '정규 회원 ' + n + '명 기준 5인 조합 전수(C(' + n + ',5)=' + combos.toLocaleString('en-US')
-        + ')에서 고릅니다. 모든 회차 통합 기준이며 무승부는 승률 분모(승+무+패)에 들어갑니다. 상대 팀 구성은 예측 대상이 아니고, 표본이 적은 조합은 참고용으로만 봐 주세요.';
+        + ')에서 고릅니다. 모든 주차 통합 기준이며 무승부는 승률 분모(승+무+패)에 들어갑니다. 상대 팀 구성은 예측 대상이 아니고, 표본이 적은 조합은 참고용으로만 봐 주세요.';
     }
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -5500,7 +5500,7 @@ function pTogglePick(name) {
         bn.innerHTML = '로스터 <b>신장</b>과 <b>포지션(가드·포워드·센터)</b>을 함께 맞춥니다 — 팀 평균 신장 편차와 가드·골밑 쏠림을 줄입니다.';
       } else if (TBASIS === 'form') {
         bn.className = 'tnote';
-        bn.innerHTML = '가장 최근 <b>5회차(4~5주)</b>에서 그 선수가 속한 팀의 승률을 <b>최근 폼</b>으로 보고 팀 평균을 맞춥니다.';
+        bn.innerHTML = '가장 최근 <b>5주차(4~5주)</b>에서 그 선수가 속한 팀의 승률을 <b>최근 폼</b>으로 보고 팀 평균을 맞춥니다.';
       } else if (TBASIS === 'pair') {
         bn.className = 'tnote';
         bn.innerHTML = '자주 함께 뛴 짝(표본 2경기 이상)이 <b>같은 팀에 겹치지 않게</b> 흩어 <b>새 조합</b>이 많이 나오도록 나눕니다. 승률 편차는 조금 느슨하게 봅니다.';
@@ -5509,7 +5509,7 @@ function pTogglePick(name) {
         bn.innerHTML = '<b>누적 승률 40 · 개인 스탯 40 · 신장 20</b>을 합친 종합 점수로 팀 평균을 맞춥니다(스탯이 없으면 승률·신장으로 계산).';
       } else {
         bn.className = 'tnote';
-        bn.innerHTML = '모든 회차 통합 <b>누적 승률</b>로 팀 평균을 맞춥니다.';
+        bn.innerHTML = '모든 주차 통합 <b>누적 승률</b>로 팀 평균을 맞춥니다.';
       }
     }
     var chips = $('#tChips');
