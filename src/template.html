@@ -3767,6 +3767,10 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46회차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-11-29', tag: '기능', items: [
+    '<b>👀 방문자 카운터 정확도</b> — 자동화·점검 브라우저(navigator.webdriver)나 주소에 <b>`?novc=1`</b> 을 붙인 접속은 <b>방문자 수를 올리지 않고</b> 현재 숫자만 읽어 옵니다',
+    '카운터는 팀 이름과 무관한 <b>익명 키로 새로 시작</b>하고, 같은 기기·같은 날짜(KST)에는 <b>하루 한 번만</b> 셉니다 — 새로고침·재방문으로 숫자가 부풀지 않습니다',
+  ] },
   { date: '2026-11-29', tag: '기록', items: [
     '<b>46회차(11/29) 경기 결과·승률 반영</b> — 레드 2승 우승(61:40 · 71:44), 형광·블랙은 30:30 무승부로 나란히 1무 1패 <b>공동 2위</b>(형광 -21 · 블랙 -27)',
     '게스트 1명 첫 출전(0승 1무 1패) — 로스터 배지가 `게스트`로 바뀌고, 불참한 첫출전 게스트는 `게스트(첫출전)` 유지',
@@ -3781,7 +3785,7 @@ const CHANGELOG = [
     '<b>⇅ 순서 · 출석 잠금</b> — 명단 팀 머리글 버튼을 <b>`⇅ 순서`</b> 로 바꾸고 누르면 <b>주황 `✓ 완료`</b>(패딩을 줄여 360·390px 에서도 팀명 크기·줄바꿈 그대로). <b>⚙️ 설정 → 출석 잠금</b> 을 켜면 이름을 눌러도 출석·불참이 바뀌지 않고 짧은 안내가 뜹니다(기기에 기억)',
     '<b>2안 출석 초록 틴트 제거</b> — 2안에서 초록 배경 틴트·테두리를 없애고 <b>왼쪽 `출석` 알약만</b> 남겨 기본 칸 스타일과 같게 했습니다(불참 표시는 그대로)',
     '<b>상단 구장 배지·유튜브 로고 보정</b> — `SUNDAY · 시흥 SH스포츠센터` 알약이 360~390px 에서 잘리지 않게 글씨·여백을 줄이고 좁은 화면에서는 두 줄로 자연스럽게 접힙니다. 유튜브 배지 아이콘을 <b>채널 공식 로고(흰 원형 + 농구공 + STEPBACK BASKETBALL TEAM)</b> 로 교체했습니다',
-    '<b>👀 푸터 방문자 카운터</b> — 푸터 첫 줄 오른쪽에 <b>`👀 오늘 N · 누적 M`</b>. 무료 카운터 API 를 쓰되 팀 이름과 무관한 익명 키로 분리하고, 같은 세션에서 새로고침해도 중복으로 세지 않습니다(실패하면 기기에 마지막 값을 보여 줍니다)',
+    '<b>👀 푸터 방문자 카운터</b> — 푸터 첫 줄 오른쪽에 <b>`👀 오늘 N · 누적 M`</b>. 무료 카운터 API 를 쓰되 팀 이름과 무관한 익명 키로 분리하고, 이 기기에서 하루 한 번만 세어 새로고침 중복을 막습니다(API 실패 시 숫자 없이 숨김)',
     '<b>▶ 쿼터별 `게임시작` 버튼</b> — 경기 진행 점수 칸 바로 아래 <b>`쿼터점수` 보조 줄 자리</b>에 초소형 <b>`게임시작`</b> 버튼을 넣었습니다. 누르면 점수를 넣지 않아도 그 쿼터가 <b>진행됨(초소형 `진행중` 칩)</b>으로 잡혀 <b>`출전 N` 카운트가 바로 올라가고 `휴식 M` 입력이 가능</b>해집니다(점수는 빈 채 유지 · 승·무·패·득실·합계는 <b>실제 점수가 입력된 쿼터만</b>으로 계산 — 예전처럼 억지로 `00` 을 넣을 필요가 없습니다). 점수가 입력되면 버튼은 사라지고 <b>`쿼터점수 A : B`</b> 가 나오며, 점수를 지우면 <b>`진행중`</b> 칩으로 돌아옵니다(누르면 취소). <b>`전체 초기화`·`매치 프리뷰 초기화`</b> 때 함께 초기화되고 <b>기기에 저장·복원</b>되며, ⇄ 좌우 바꾸기·쿼터 ↻·드래그로 순서를 바꿔도 그 쿼터에 그대로 따라갑니다. 버튼은 보조 줄 <b>높이·글씨 크기에 맞춘 초소형</b>이라 점수 칸·레이아웃은 <b>1px 도 변하지 않습니다</b>(360·390px · 태블릿 1280px 확인)',
     '개인 상세 정보에 <b>신발사이즈(선택)</b> 추가 — 카드·입력 폼 모두 <b>장단점보다 앞</b>에 표시되고, 입력하면 <b>카톡 복사</b> 문구에도 들어갑니다',
     '로스터 — 게스트로 10회·22경기(36.4%)를 뛴 <b>183cm · SF/PF</b> 선수를 <b>정회원</b>으로 승격(정회원 18 · 로스터 게스트 6). 참여율 22.2% 라 정규 순위 대신 <b>순위 외</b>에 들어갑니다',
@@ -8993,10 +8997,16 @@ tbResetToks();
   });
 })();
 
-/* ---------- 👀 방문자 카운터 (무료 카운터 API · 팀 ENC 와 분리) ---------- */
+/* ---------- 👀 방문자 카운터 (무료 카운터 API · 팀 ENC 와 분리) ----------
+   · 팀 이름과 무관한 익명 네임스페이스 `sb-live-261129` — 복호화 데이터와도 완전히 분리.
+   · 자동화·검증 브라우저(navigator.webdriver)나 주소에 `?novc=1` 이 붙은 접속은
+     **절대 카운트하지 않고** `get` 으로 숫자만 읽습니다(점검·테스트가 방문자 수를 올리지 않게).
+   · 같은 기기·같은 날짜(KST)에는 localStorage 기록으로 하루 한 번만 `hit` 하고,
+     그 뒤에는 `get` 으로 값만 읽어 새로고침·재방문 중복 카운트를 막습니다.
+   · API 가 막히거나 느리면 숫자 없이 조용히 숨깁니다(페이지 동작에 영향 없음). */
 (function () {
-  const VC_KEY = 'stepback-vc-v1';
-  const VC_NS = 'sb-7f3a91c2';
+  const VC_NS = 'sb-live-261129';
+  const VC_API = 'https://abacus.jasoncameron.dev/';
   function vcFmt(n) { return (n == null || !isFinite(n)) ? '–' : Number(n).toLocaleString('ko-KR'); }
   function vcPaint(today, total) {
     const el = $('#vcnt');
@@ -9005,55 +9015,58 @@ tbResetToks();
     el.hidden = false;
   }
   function vcDay() {
-    const d = new Date();
-    return 'd' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    const t = new Date(Date.now() + 9 * 3600 * 1000);   /* KST(UTC+9) 기준 날짜 */
+    return t.toISOString().slice(0, 10).replace(/-/g, '');
   }
-  function vcFetch(url) {
+  /* 자동화·검증 접속이면 true — 이런 접속은 `hit` 을 절대 부르지 않습니다. */
+  function vcSilent() {
+    try { if (navigator.webdriver) return true; } catch (e) { }
+    try {
+      const v = (new URLSearchParams(location.search).get('novc') || '').toLowerCase();
+      if (v === '1' || v === 'true' || v === 'y' || v === 'on') return true;
+    } catch (e) { }
+    return false;
+  }
+  function vcSeen(key) {
+    try { if (localStorage.getItem(key)) return true; } catch (e) { }
+    try { if (sessionStorage.getItem(key)) return true; } catch (e) { }
+    return false;
+  }
+  function vcMark(key) {
+    try { localStorage.setItem(key, '1'); } catch (e) { }
+    try { sessionStorage.setItem(key, '1'); } catch (e) { }
+  }
+  function vcFetch(path) {
     return new Promise(function (res) {
       let done = false;
       const to = setTimeout(function () { if (!done) { done = true; res(null); } }, 4500);
       try {
-        fetch(url, { cache: 'no-store', mode: 'cors' }).then(function (r) { return r.json(); }).then(function (j) {
+        fetch(VC_API + path, { cache: 'no-store', mode: 'cors' }).then(function (r) {
+          return r.ok ? r.json() : null;
+        }).then(function (j) {
           if (done) return;
           done = true; clearTimeout(to);
-          let v = null;
-          if (j && typeof j.value === 'number') v = j.value;
-          else if (j && typeof j.count === 'number') v = j.count;
-          res(v);
+          res(j && typeof j.value === 'number' ? j.value : null);
         }).catch(function () { if (!done) { done = true; clearTimeout(to); res(null); } });
       } catch (e) { if (!done) { done = true; clearTimeout(to); res(null); } }
     });
   }
-  function vcDone(today, total) {
-    const dk = vcDay();
-    let cache = null;
-    try { cache = JSON.parse(localStorage.getItem(VC_KEY) || 'null'); } catch (e) { }
-    if (today == null && cache && cache.date === dk && cache.today != null) today = cache.today;
-    if (total == null && cache && cache.total != null) total = cache.total;
-    if (today == null && total == null) return;
-    vcPaint(today, total);
-    try { sessionStorage.setItem(VC_KEY, JSON.stringify({ today: today, total: total })); } catch (e) { }
-    try { localStorage.setItem(VC_KEY, JSON.stringify({ date: dk, today: today, total: total })); } catch (e) { }
-  }
   function vcStart() {
     const el = $('#vcnt');
-    if (!el) return;
-    let sess = null;
-    try { sess = JSON.parse(sessionStorage.getItem(VC_KEY) || 'null'); } catch (e) { }
-    if (sess && sess.today != null) { vcPaint(sess.today, sess.total); return; }
-    const dk = vcDay();
+    if (!el || el.getAttribute('data-vc') === '1') return;
+    el.setAttribute('data-vc', '1');
+    const dk = vcDay(), lsKey = 'stepback-vc-' + VC_NS + '-' + dk;
+    /* 이번 접속이 실제로 셀 차례인가 — 자동화 접속이거나 오늘 이미 셌으면 읽기만 합니다. */
+    const counting = !vcSilent() && !vcSeen(lsKey);
+    const pre = counting ? 'hit/' : 'get/';
     Promise.all([
-      vcFetch('https://abacus.jasoncameron.dev/hit/' + VC_NS + '/' + dk),
-      vcFetch('https://abacus.jasoncameron.dev/hit/' + VC_NS + '/total')
+      vcFetch(pre + VC_NS + '/day-' + dk),
+      vcFetch(pre + VC_NS + '/total')
     ]).then(function (r) {
-      if (r[0] != null && r[1] != null) { vcDone(r[0], r[1]); return; }
-      Promise.all([
-        vcFetch('https://api.counterapi.dev/v1/' + VC_NS + '/' + dk + '/up'),
-        vcFetch('https://api.counterapi.dev/v1/' + VC_NS + '/total/up')
-      ]).then(function (r2) {
-        vcDone(r[0] != null ? r[0] : r2[0], r[1] != null ? r[1] : r2[1]);
-      }).catch(function () { vcDone(r[0], r[1]); });
-    }).catch(function () { vcDone(null, null); });
+      if (counting && (r[0] != null || r[1] != null)) vcMark(lsKey);
+      if (r[0] == null && r[1] == null) return;
+      vcPaint(r[0], r[1]);
+    }).catch(function () { });
   }
   window.STEPBACK_VC = vcStart;
 })();
