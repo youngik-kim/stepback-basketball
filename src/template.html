@@ -9444,6 +9444,7 @@ tbResetToks();
       list.forEach(r => { GX.results[r.name] = r.score; });
       GX.sel = list.map(r => r.name);
       GX.turn = GX.sel.length;
+      if (GX.tieMode) { endTieBreak(); return; }
       paintRanking(null);
     }
     GX.finishArcade = finishArcade;
@@ -9697,6 +9698,9 @@ tbResetToks();
     document.body.style.overflow = '';
     BODY.innerHTML = '';
   }
+  /* 디버그/검증용 읽기 전용 접근자 — 게임 상태를 화면 없이 확인할 때만 씁니다 */
+  window.__GX = function () { return GX; };
+  window.__GXAPI = { paint: paintRanking, finish: finishTurn, hub: hub };
   BTN.addEventListener('click', openAll);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !MODAL.hidden) closeAll();
