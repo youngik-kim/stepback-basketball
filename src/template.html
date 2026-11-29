@@ -523,9 +523,9 @@ details.mini[open]>summary .chev{transform:rotate(90deg)}
 .dot-백업{background:#6b7c99}
 
 /* ---------- standrow (weekly) ---------- */
-.standrow-lite{display:grid;grid-template-columns:16px 9px minmax(0,1fr) auto 36px;gap:6px;align-items:center;
+.standrow-lite{display:grid;grid-template-columns:34px 9px minmax(0,1fr) auto 36px;gap:6px;align-items:center;
   padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.035);margin-bottom:4px;font-size:12.5px}
-.standrow-lite .rk{font-size:11px;color:var(--tx2)}
+.standrow-lite .rk{font-size:9.5px;color:var(--tx2);white-space:nowrap;letter-spacing:-.02em}
 .standrow-lite .tp{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .standrow-lite .r{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .standrow-lite .df{font-size:10.5px;color:var(--tx3);text-align:right;font-variant-numeric:tabular-nums}
@@ -2138,7 +2138,7 @@ footer .vcnt[hidden]{display:none}
 
   <footer>
     <div class="foot1"><span><b>스텝백 (STEPBACK)</b> · 매주 일요일 · 시흥 SH스포츠센터</span><span class="vcnt" id="vcnt" hidden aria-live="polite">👀 오늘 – · 누적 –</span></div>
-    집계 기간 <span id="fPeriod"></span> · 3파전 34회 / 2파전 11회 · 총 135경기<br>
+    집계 기간 <span id="fPeriod"></span> · 3파전 35회 / 2파전 11회 · 총 138경기<br>
     개인 승패는 <b>경기(매치) 1경기 = 1승/1무/1패</b>로 셉니다. 승률 = 승 ÷ (승+무+패).<br>
     위 주차 선택에서 과거 날짜를 고르면 <b>그 주차까지의 누적 승률</b>로 화면이 바뀝니다.<br>
     <span id="fNote"></span>
@@ -2437,7 +2437,7 @@ footer .vcnt[hidden]{display:none}
     <div class="grab"></div>
     <button class="x" data-pclose2 aria-label="닫기">✕</button>
     <h3 class="ptitle" id="pTitle">🤝 짝꿍 승률 계산하기</h3>
-    <p class="plead">회원 1~7명을 고르면, 45회차 기록에서 <b>같은 팀으로 함께 출전한 경기</b>만 모아 예상 승률을 계산합니다.</p>
+    <p class="plead">회원 1~7명을 고르면, 46회차 기록에서 <b>같은 팀으로 함께 출전한 경기</b>만 모아 예상 승률을 계산합니다.</p>
     <p class="pwarn" id="pPosWarn" hidden></p>
     <div class="pbar2">
       <span class="pcnt">선택 <b id="pCount">0</b>/7명</span>
@@ -2845,7 +2845,7 @@ function renderHero() {
     `><div class="v">${esc(c.v)}</div><div class="k">${esc(c.k)}</div></button>`
   ).join('');
   $('#fPeriod').textContent = `${p.start} ~ ${p.end} (${p.weeks}회차 / ${p.sheets}장)`;
-  $('#fNote').innerHTML = `기록은 <b>${p.start.replace(/-/g, '.')}</b>부터 45회차분입니다. 기록지가 미완성인 회차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
+  $('#fNote').innerHTML = `기록은 <b>${p.start.replace(/-/g, '.')}</b>부터 46회차분입니다. 기록지가 미완성인 회차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
 }
 
 /* ---------------- hero 요약 카드 → 이동 ---------------- */
@@ -2905,7 +2905,7 @@ function sheetHtml(sh, multi, idx) {
       ${s.map(x => {
         const played = (x.w + x.d + x.l) > 0;
         return `<div class="sb ${played ? '' : 'bench'}">
-        <div class="h"><i class="dot ${dotCls(x.team)}"></i>${esc(x.team)}<span class="pos">${played ? x.pos + '위' : '미출전'}</span></div>
+        <div class="h"><i class="dot ${dotCls(x.team)}"></i>${esc(x.team)}<span class="pos">${played ? (x.tie ? '공동 ' : '') + x.pos + '위' : '미출전'}</span></div>
         <div class="r">${played ? `${x.w}승 ${x.d ? x.d + '무 ' : ''}${x.l}패` : '—'}</div>
         <div class="c">${played ? `득실 ${x.diff > 0 ? '+' : ''}${x.diff}` : '경기 미출전'}</div></div>`;
       }).join('')}
@@ -3034,7 +3034,7 @@ function renderRank() {
     { n: '시즌 개근', v: '🔥', s: H.perfect.join(', ') || '—', p: H.perfect[0] || '' },
   ].map(c => `<button class="hlcard ${c.best ? 'best' : ''}" ${c.p ? `data-person="${esc(c.p)}"` : ''}>
       <span class="n">${c.n}</span><span class="v">${c.v}</span><span class="s">${esc(c.s)}</span></button>`).join('');
-  $('#cntHl').textContent = '45회 기준';
+  $('#cntHl').textContent = '46회 기준';
 
   $('#guestRows').innerHTML = (gs.length || absentG.length) ? gs.map((p, i) => `<button class="grow" data-person="${esc(p.name)}">
       <span class="rk" style="font-size:11.5px">${i + 1}</span>
@@ -3282,7 +3282,7 @@ function renderWeeks() {
           ${sh.standings.map(s => {
             const played = (s.w + s.d + s.l) > 0;
             return `<div class="standrow-lite ${played ? '' : 'bench'}">
-            <span class="rk">${played ? s.pos : '–'}</span><i class="dot ${dotCls(s.team)}"></i>
+            <span class="rk">${played ? (s.tie ? '공동 ' + s.pos : s.pos) : '–'}</span><i class="dot ${dotCls(s.team)}"></i>
             <span class="tp">${esc(s.team)}</span>
             <span class="r">${played ? `${s.w}승 ${s.d ? s.d + '무 ' : ''}${s.l}패` : '미출전'}</span>
             <span class="df">${played ? (s.diff > 0 ? '+' : '') + s.diff : ''}</span></div>`;
@@ -3301,7 +3301,7 @@ function renderWeeks() {
         <button class="pickbtn" data-pick="${w.date}" ${sel ? 'disabled' : ''}>${sel ? '지금 이 회차를 보고 있습니다' : '이 회차 기준으로 보기'}</button>
       </div></details>`;
   }).join('');
-  $('#cntWeek').textContent = `${CH.length}회차 · 46장`;
+  $('#cntWeek').textContent = `${CH.length}회차 · ${DATA.period.sheets}장`;
 }
 
 /* ---------------- 개인 상세정보 (정회원·게스트 전용) ----------------
@@ -3746,6 +3746,11 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46회차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-11-29', tag: '기록', items: [
+    '<b>46회차(11/29) 경기 결과·승률 반영</b> — 레드 2승 우승(61:40 · 71:44), 형광·블랙은 30:30 무승부로 나란히 1무 1패 <b>공동 2위</b>(형광 -21 · 블랙 -27)',
+    '게스트 1명 첫 출전(0승 1무 1패) — 로스터 배지가 `게스트`로 바뀌고, 불참한 첫출전 게스트는 `게스트(첫출전)` 유지',
+    '누적 순위 갱신 — 1위 61.5% · 2·3위와 12·13위가 맞교대, 최다 참여 46회 개근 유지',
+  ] },
   { date: '2026-11-29', tag: '기능', items: [
     '<b>🎮 미니게임 허브</b> — 히어로에 다섯 번째 <b>`🎮 게임`</b> 버튼을 추가하고, 네 가지 미니게임을 넣었습니다: <b>① 🏀 타이밍 3점·자유투</b>(움직이는 바늘을 초록 존에) · <b>② 🃏 5인 드래프트 vs AI</b>(실제 누적 승률로 AI와 드래프트 후 20경기 시뮬레이션) · <b>③ 🧠 우리 팀 기록 퀴즈</b>(주간 스코어·1위 팀·누적 순위로 자동 출제) · <b>④ ⚡ 30초 패스·블록</b>(반응속도). 최고 기록은 <b>이 기기</b>에 저장되고 <b>`🏆 신기록 카톡 복사`</b>로 단톡방에 자랑할 수 있습니다',
     '<b>히어로 버튼 5등분</b> — `🤝 짝꿍 · ⚖️ 팀구성 · 📝 프리뷰 · 🏀 작전판 · 🎮 게임` 을 <b>아이콘 위·짧은 글씨 아래</b> 2단으로. 360px 폰에서도 다섯 버튼이 한 줄에 들어가고 글씨가 잘리지 않습니다',
@@ -3926,7 +3931,7 @@ function navGo(kind) {
 }
 
 /* ---------------- 🤝 짝꿍 승률 (조합 예측) ----------------
-   45회차(기록지 46장) 전체 기록에서 **같은 팀으로 함께 출전한 경기**만 모아 계산합니다.
+   46회차(기록지 47장) 전체 기록에서 **같은 팀으로 함께 출전한 경기**만 모아 계산합니다.
    - 1명: 그 선수의 누적 승률
    - 2명 이상: 조합을 이루는 모든 짝(pair)의 동반승·동반경기를 동반 경기 수로 가중 평균
                (= Σ짝 동반승 / Σ짝 동반경기, 동반경기 = 승+무+패)
@@ -4159,7 +4164,7 @@ function fakeChipsHtml() {
 function pairResultHtml() {
   if (!DATA) return '';
   const wks = DATA.period.weeks;
-  if (!PSEL.length) return '<div class="pempty">아래에서 회원·게스트 1~7명(또는 게스트(첫출전))을 고르면<br>함께 출전한 기록으로 예상 승률이 바로 계산됩니다.<br><span>45회차 · 모든 회차 통합 기준</span></div>';
+  if (!PSEL.length) return '<div class="pempty">아래에서 회원·게스트 1~7명(또는 게스트(첫출전))을 고르면<br>함께 출전한 기록으로 예상 승률이 바로 계산됩니다.<br><span>46회차 · 모든 회차 통합 기준</span></div>';
   const gset = guestSet();
   const hasFake = PSEL.some(isFake);
   const hasGuest = PSEL.some(function (n) { return !isFake(n) && gset.has(n); });

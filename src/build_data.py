@@ -182,12 +182,26 @@ for b in blocks:
     standings.sort(key=lambda s: (0 if (s["w"] + s["d"] + s["l"]) > 0 else 1,
                                   -s["w"], -s["d"], -s["diff"], order[s["team"]]))
     pos = 0
-    for s in standings:
+    prev_key = None
+    for i, s in enumerate(standings):
         if (s["w"] + s["d"] + s["l"]) > 0:
-            pos += 1
-            s["pos"] = pos
+            key = (s["w"], s["d"], s["l"])
+            if prev_key is not None and key == prev_key:
+                s["pos"] = standings[i - 1]["pos"]
+            else:
+                s["pos"] = i + 1
+            s["tie"] = False
+            prev_key = key
         else:
             s["pos"] = None
+            prev_key = None
+    # 같은 순위(공동) 표시 — 승패가 같으면 득실차로 가르지 않습니다
+    counts = {}
+    for s in standings:
+        if s["pos"]:
+            counts[s["pos"]] = counts.get(s["pos"], 0) + 1
+    for s in standings:
+        s["tie"] = bool(s["pos"]) and counts[s["pos"]] > 1
 
     sheet = dict(standings=standings, games=games, rosters=rosters,
                  labeled=bool(rosters), note=memos[-1] if memos else "")
@@ -346,8 +360,8 @@ for g in guests:
 if len(roster) != 24 or len(reg_names) != 18 or len(guest_names) != 6:
     errors.append(f"로스터 구분 인원 이상: 전체 {len(roster)} · 정회원 {len(reg_names)} · 게스트 {len(guest_names)} ({', '.join(guest_names)})")
 # 게스트 표(출전 + 미출전)와 로스터 게스트가 일치하는지
-if len(guests) != 76 or len([g for g in guests if not g["absent"]]) != 73:
-    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 73 출전 + 3 미출전 기대")
+if len(guests) != 76 or len([g for g in guests if not g["absent"]]) != 74:
+    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 74 출전 + 2 미출전 기대")
 missing_guest = [n for n in guest_names if n not in {g["name"] for g in guests}]
 if missing_guest:
     errors.append("로스터 게스트가 게스트 표에 없음: " + ", ".join(missing_guest))
@@ -473,6 +487,8 @@ for d in previews:
 upcoming = [previews[d] for d in sorted(previews) if d > last_date]
 
 # ---------------------------------------------------------------- 하이라이트
+MINW = math.ceil(len(weeks) * 0.4)   # 참여율 40% 기준 — 46회 -> 19회
+
 best = max(members, key=lambda p: p["rate"])
 most_w = max(members, key=lambda p: p["w"])
 most_weeks = max(members, key=lambda p: p["weeks"])
@@ -487,8 +503,8 @@ data = dict(
     period=dict(start=weeks[0]["date"], end=weeks[-1]["date"], weeks=len(weeks),
                 sheets=sum(len(w["sheets"]) for w in weeks), games=games_n,
                 two=two_n, three=three_n),
-    criteria=dict(minRate=40, minWeeks=18, totalWeeks=len(weeks),
-                  text="전체 45회 중 참여율 40% 이상(18회 이상) — 동률 시 다승 → 경기수 → 가나다"),
+    criteria=dict(minRate=40, minWeeks=MINW, totalWeeks=len(weeks),
+                  text=f"전체 {len(weeks)}회 중 참여율 40% 이상({MINW}회 이상) — 동률 시 다승 → 경기수 → 가나다"),
     members=members, outsiders=outsiders, absent=absent, absentGuests=absent_guests,
     guests=guests, roster=roster,
     rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names)),
@@ -508,4 +524,5 @@ out_path = os.path.join(SITE, "src", "data.json")
 json.dump(data, io.open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("저장:", out_path, os.path.getsize(out_path), "bytes")
 if errors:
+    print("검증 오류(최종):", errors)
     sys.exit(1)

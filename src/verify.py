@@ -567,7 +567,7 @@ with sync_playwright() as p:
            and page.locator("#chgList .clnew").count() == 1, ",".join(dates))
         bodytxt = page.inner_text("#chgList").replace("\n", " ")
         ok(f"{tag}: 변경점 — 주간 경기 결과·승률 이력 포함",
-           any(r["tag"] == "기록" for r in rows) and "45회차" in bodytxt and "승률" in bodytxt)
+           any(r["tag"] == "기록" for r in rows) and "46회차" in bodytxt and "승률" in bodytxt)
         ok(f"{tag}: 변경점 — 기능 이력 키워드(장단점·보안·길찾기·15열·개인 상세정보)",
            all(k in bodytxt for k in ["플레이 장점", "보안 안내", "길찾기", "15열", "개인 상세정보"]))
         ok(f"{tag}: 변경점 최신 항목 — 게스트 전환·4칸·MVP 정렬·매치 프리뷰",
@@ -592,7 +592,7 @@ with sync_playwright() as p:
 
         # 6) 주차 전환: 첫 회차
         opts = page.evaluate("Array.from(document.querySelectorAll('#weekSel option')).map(o=>o.value)")
-        ok(f"{tag}: 주차 45개", len(opts) == 45, f"opts={len(opts)} first={opts[0]} last={opts[-1]}")
+        ok(f"{tag}: 주차 46개", len(opts) == 46, f"opts={len(opts)} first={opts[0]} last={opts[-1]}")
         page.select_option("#weekSel", opts[0])
         page.wait_for_timeout(500)
         res = page.inner_text("#resWeek")
@@ -914,7 +914,7 @@ with sync_playwright() as p:
         page.click('[data-pos="ALL"]')
 
         # 12) 주간 아코디언 45개 + 펼치기
-        ok(f"{tag}: 주간 카드 45개", page.locator("#weekList .wkcard").count() == 45)
+        ok(f"{tag}: 주간 카드 46개", page.locator("#weekList .wkcard").count() == 46)
         page.locator('#weekList .wkcard').nth(1).locator("summary").click()
         page.wait_for_timeout(250)
         ok(f"{tag}: 주간 펼침", page.locator('#weekList .wkcard').nth(1).get_attribute("open") is not None)
