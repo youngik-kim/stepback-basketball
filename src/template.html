@@ -119,6 +119,18 @@ body.locked .wrap{display:none}
 .chgbtn .cico{font-size:10px}
 .chgbtn:active{transform:scale(.96)}
 .chgbtn:focus-visible{outline:2px solid rgba(91,156,255,.7);outline-offset:2px}
+/* 🏆 스텝백 이벤트(events.html) — 주요 변경점 바로 오른쪽 */
+.evbtn{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;height:23px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.14);color:#ffe6a8;
+  font-size:10.5px;font-weight:900;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;line-height:1}
+.evbtn .cico{font-size:10px}
+.evbtn:active{transform:scale(.96)}
+.evbtn:focus-visible{outline:2px solid rgba(255,209,102,.8);outline-offset:2px}
+@media (max-width:400px){
+  .heroMeta{gap:6px}
+  .heroMeta .period{flex:1 1 100%}
+  .evbtn,.chgbtn{height:24px}
+}
 @media (hover:hover){.chgbtn:hover{background:rgba(91,156,255,.22);border-color:rgba(91,156,255,.72)}}
 /* hero 상단 좌우 배치 — 오른쪽 상단 로고·유튜브 배지 */
 .heroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -431,6 +443,138 @@ body.locked .wrap{display:none}
 .latestbtn{flex:0 0 auto;height:40px;padding:0 11px;border-radius:11px;font-size:11.5px;font-weight:900;
   border:1px solid rgba(51,224,196,.45);background:rgba(51,224,196,.15);color:var(--acc);cursor:pointer}
 .latestbtn[hidden]{display:none}
+/* ---------- 맨 위로 (플로팅 ↑) ---------- */
+.totop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:120;
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(12,18,28,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#eaf3ff;font-size:18px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.totop[hidden]{display:none}
+.totop:active{transform:translateY(1px)}
+@media (min-width:900px){.totop{right:22px;bottom:24px}}
+/* ---------- 🎮 미니게임 v2 (7종 · 개인전/팀전) ---------- */
+.gxm-tabs,.gxtabs{display:flex;gap:6px;margin:0 0 8px}
+.gxtabs button{flex:1 1 auto;height:36px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.gxtabs button[aria-pressed="true"]{background:rgba(51,224,196,.18);border-color:rgba(51,224,196,.6);color:#bff6ec}
+.gxlede{font-size:10.5px;color:var(--tx3);font-weight:700;line-height:1.55;margin:0 0 9px;word-break:keep-all}
+.gxgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px}
+.gxtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--tx);
+  font-family:inherit;font-size:12px;font-weight:900;text-align:left;cursor:pointer;line-height:1.25;min-height:74px}
+.gxtile b{font-size:11.5px}
+.gxtile .gxi{font-size:18px;line-height:1}
+.gxtile .gxd{font-size:9.5px;font-weight:800;color:var(--tx3)}
+.gxtile .gxr{margin-top:auto;font-style:normal;font-size:9.5px;font-weight:900;color:var(--gold)}
+.gxtile:active{transform:translateY(1px)}
+@media (max-width:380px){.gxgrid{grid-template-columns:1fr}}
+.gxsel{border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:8px;margin:0 0 9px;background:rgba(255,255,255,.03)}
+.gxselh{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:10.5px;font-weight:900;color:var(--tx2)}
+.gxselh span{color:var(--gold)}
+.gxmini{margin-left:auto;height:24px;padding:0 7px;border-radius:7px;border:1px solid var(--line2);background:transparent;
+  color:var(--tx3);font-family:inherit;font-size:9.5px;font-weight:900;cursor:pointer}
+.gxmini+.gxmini{margin-left:0}
+.gxchips{display:flex;flex-wrap:wrap;gap:4px}
+.gxchip{height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
+.gxchip.on{background:rgba(91,156,255,.2);border-color:rgba(91,156,255,.65);color:#cfe1ff}
+.gxsel b{display:inline-block;margin:0 4px 4px 0;padding:2px 8px;border-radius:6px;background:rgba(91,156,255,.18);
+  border:1px solid rgba(91,156,255,.45);color:#cfe1ff;font-size:10.5px}
+.gxnote{font-size:10.5px;font-weight:800;color:var(--gold);margin:8px 0 0;line-height:1.5;word-break:keep-all}
+.gxstart{width:100%;height:42px;border-radius:11px;border:0;background:linear-gradient(96deg,#ffd166,#ffeab0);color:#1a1405;
+  font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;margin-top:8px}
+.gxstart:disabled{opacity:.45;cursor:default}
+.gxghost{width:100%;height:38px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--tx2);
+  font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;margin-top:6px}
+.gxshare{width:100%;height:36px;border-radius:10px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);
+  color:#ffe6a8;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;margin-top:8px}
+.gxh{display:flex;align-items:center;gap:6px;margin:0 0 8px;min-width:0}
+.gxh b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gxh .gxs{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--gold)}
+.gxb{flex:0 0 auto;height:26px;padding:0 8px;border-radius:8px;border:1px solid var(--line2);background:transparent;
+  color:var(--tx2);font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
+.gxph{display:flex;align-items:center;gap:6px;margin:0 0 7px;font-size:12px;font-weight:900}
+.gxph span{margin-left:auto;font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+.gxpsub{display:flex;gap:5px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.gxpsub button{height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
+.gxpsub button[aria-pressed="true"]{background:rgba(51,224,196,.2);border-color:rgba(51,224,196,.6);color:#bff6ec}
+.gxbadge{font-size:9.5px;font-weight:900;color:#ffcf7a;background:rgba(255,179,71,.14);border:1px solid rgba(255,179,71,.4);
+  border-radius:6px;padding:2px 6px}
+.gxmeter{position:relative;height:46px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--line2);overflow:hidden;margin:0 0 10px}
+.gxmeter .gxzone{position:absolute;top:0;bottom:0;background:rgba(78,227,154,.22);border-left:1px solid rgba(78,227,154,.55);border-right:1px solid rgba(78,227,154,.55)}
+.gxmeter .gxzone b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9px;color:#8ef0bd;font-weight:900}
+.gxmeter .gxpin{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:2px;background:#ffd166;box-shadow:0 0 10px rgba(255,209,102,.8)}
+.gxmarks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:9px 0 0}
+.gxmarks span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 1px;border-radius:7px;
+  background:rgba(255,255,255,.06);font-size:9px;font-weight:900;color:var(--tx3)}
+.gxmarks span i{font-style:normal;font-size:12px;color:var(--tx3)}
+.gxmarks span.hit{background:rgba(78,227,154,.16);color:#9defc2}
+.gxmarks span.hit i{color:#9defc2}
+.gxmarks span.miss{background:rgba(255,255,255,.04)}
+.gxclock{font-size:46px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold);
+  padding:14px 0;letter-spacing:.02em}
+.gxclock.hidden{color:var(--tx3);letter-spacing:.12em}
+.gxrushbtn{width:100%;height:150px;border-radius:16px;border:2px solid rgba(255,179,71,.55);
+  background:radial-gradient(circle at 50% 30%,rgba(255,179,71,.28),rgba(255,179,71,.06));color:#ffe6a8;
+  font-family:inherit;font-size:22px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.gxrushbtn:active{transform:scale(.98)}
+.gxrushstat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0;text-align:center}
+.gxrushstat span{font-size:10px;font-weight:800;color:var(--tx3);padding:6px;border-radius:8px;background:rgba(255,255,255,.05)}
+.gxrushstat b{display:block;font-size:16px;color:var(--tx);font-weight:900}
+.gxtimer{font-variant-numeric:tabular-nums;color:var(--gold)}
+.gxarenas{display:grid;grid-template-columns:1fr;gap:7px}
+.gxarenas.duel{grid-template-columns:1fr 1fr}
+.gxarc{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0b1020}
+.gxarc canvas{display:block;width:100%;height:300px;touch-action:none}
+.gxarenas.duel .gxarc canvas{height:340px}
+.gxarcHud{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center;padding:5px 7px;
+  font-size:10.5px;font-weight:900;color:#dce8ff;background:linear-gradient(rgba(6,10,20,.72),transparent)}
+.gxarcHud b{margin-left:auto;font-size:14px;color:#ffd166}
+.gxarcHud em{font-style:normal;font-size:10px;color:#9fb2d8}
+.gxarcHud em b{font-size:11px;color:#9fb2d8;margin:0}
+.gxpad{position:relative;height:240px;border-radius:12px;border:1px solid var(--line2);overflow:hidden;
+  background:radial-gradient(420px 220px at 50% 0%,rgba(51,224,196,.12),transparent 70%),rgba(8,13,22,.72);touch-action:none}
+.gxtgt{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit}
+.gxtgt.pass{background:#5b9cff;color:#04122b;box-shadow:0 0 0 3px rgba(91,156,255,.35)}
+.gxtgt.block{background:#ff6b6b;color:#2a0608;box-shadow:0 0 0 3px rgba(255,107,107,.35)}
+.gxopts{display:grid;grid-template-columns:1fr;gap:6px}
+.gxopts button{min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx);font-family:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer}
+.gxopts button.ok{background:rgba(78,227,154,.18);border-color:rgba(78,227,154,.6);color:#b8f5d2}
+.gxopts button.no{background:rgba(255,255,255,.03);border-color:rgba(148,163,184,.4);color:var(--tx3)}
+.gxoffers{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 8px}
+.gxoffers button{min-height:38px;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx);font-family:inherit;font-size:11.5px;font-weight:800;text-align:left;cursor:pointer}
+.gxoffers button span{color:var(--tx3);font-weight:900}
+.gxvs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 0}
+.gxvs div{padding:8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
+.gxvs div b{display:block;font-size:10px;color:var(--tx3);margin-bottom:3px}
+.gxvs div span{font-size:11px;font-weight:800;line-height:1.5}
+.gxres{text-align:center;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line2);margin:0 0 8px}
+.gxres b{display:block;font-size:20px;font-weight:900;color:var(--tx)}
+.gxres .gxbig{font-size:34px;color:var(--gold)}
+.gxres span{display:block;margin-top:5px;font-size:11px;color:var(--tx2);font-weight:700}
+.gxres em{display:inline-block;margin-top:6px;font-style:normal;font-size:11px;color:#9defc2;font-weight:900}
+.gxnew{color:#ffd166}
+.gxrank{border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin:0 0 8px}
+.gxrh,.gxrr{display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:center;padding:7px 9px;font-size:11.5px}
+.gxrh{background:rgba(255,255,255,.06);font-size:9.5px;font-weight:900;color:var(--tx3);text-transform:uppercase}
+.gxrr{border-top:1px solid rgba(255,255,255,.07);font-weight:800}
+.gxrr span:last-child{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:900}
+.gxrr.top{background:rgba(255,209,102,.10)}
+
+/* ---------- 연도별 보기 (2026 · 전체 누적) ---------- */
+.yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:9px 0 0;padding:0 0 2px;scrollbar-width:none}
+.yearbar::-webkit-scrollbar{display:none}
+.yearbar .ylab{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--tx3);letter-spacing:.02em;margin-right:1px}
+.yearbar button{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:900;color:var(--tx2);
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;
+  white-space:nowrap}
+.yearbar button[aria-pressed="true"]{color:#04170f;background:linear-gradient(96deg,#33e0c4,#8ef0bd);border-color:transparent}
+.yearbar button:active{transform:translateY(1px)}
 
 /* ---------- nav chips ---------- */
 .jump{display:flex;gap:6px;overflow-x:auto;margin:12px 0 0;padding-bottom:2px;scrollbar-width:none}
@@ -1000,6 +1144,24 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpScreen.pg-light{--pg-bg:#e7e3da;--pg-card:#f3f0e8;--pg-card2:#ebe6da;--pg-line:rgba(60,50,32,.18);--pg-line2:rgba(60,50,32,.3);
   --pg-tx:#272219;--pg-tx2:#4d4437;--pg-tx3:#6f6656;--pg-acc:#a25b12;--pg-hi:#127747;--pg-red:#b3352c;--pg-in:#faf7f0;
   --pg-row:rgba(255,255,255,.62)}
+/* 🏀 코트 테마(2026-11-30) — 다크 월넛 마룻바닥 + 농구공 오렌지/골드 포인트.
+   어두운 화면에 익숙한 눈으로 바로 넘어오도록 전체 밝기는 dark 와 비슷하게 둡니다. */
+#mpScreen.pg-court{--pg-bg:#1b120c;--pg-card:#2a1c13;--pg-card2:#34241a;--pg-line:rgba(255,196,128,.16);--pg-line2:rgba(255,196,128,.30);
+  --pg-tx:#ffeede;--pg-tx2:#dcc3ac;--pg-tx3:#a98d76;--pg-acc:#ff9d3c;--pg-hi:#5fd98a;--pg-red:#ff7a5c;--pg-in:#241811;
+  --pg-row:rgba(255,196,128,.06);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 2px,rgba(0,0,0,.03) 2px 64px),var(--pg-bg)}
+#mpScreen.pg-court .pgbar{background:#231710;border-bottom-color:rgba(255,196,128,.22)}
+#mpScreen.pg-court .pgtbl th,#mpScreen.pg-court .pgtbl td{border-color:rgba(255,196,128,.18)}
+/* 📄 페이퍼 테마(2026-11-30) — 눈부심 적은 따뜻한 아이보리 종이 노트 + 먹색 글씨.
+   밝은 테마의 대비 보정 규칙을 그대로 쓰고 색만 종이 톤으로 바꿉니다(pg-light 와 함께 적용). */
+#mpScreen.pg-paper{--pg-bg:#f2ead8;--pg-card:#fbf5e6;--pg-card2:#f4ebd6;--pg-line:rgba(74,60,38,.20);--pg-line2:rgba(74,60,38,.34);
+  --pg-tx:#2b2317;--pg-tx2:#54452f;--pg-tx3:#7a6a51;--pg-acc:#9a5f10;--pg-hi:#1b6b3f;--pg-red:#a83a2c;--pg-in:#fffdf4;
+  --pg-row:rgba(255,255,255,.72);
+  background:linear-gradient(rgba(160,130,80,.055) 1px,transparent 1px) 0 0/100% 22px,var(--pg-bg)}
+#mpScreen.pg-paper .pgbar{background:#f6efdd;border-bottom-color:rgba(74,60,38,.24)}
+#mpScreen.pg-tight .pgbody{gap:2px;padding:2px}
+#mpScreen.pg-tight .pgfit{gap:2px}
+#mpScreen.pg-tight .pgbar{padding:2px 4px}
 /* 상단 바 — 제목 + ⚙️ 설정 + ⛶ 전체화면 + ✕ 닫기 (1줄) */
 .pgbar{flex:0 0 auto;position:relative;z-index:6;background:var(--pg-bg);border-bottom:1px solid var(--pg-line);padding:4px 6px}
 .pgbarInner{display:flex;align-items:center;gap:5px;min-width:0}
@@ -1296,6 +1458,22 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
   box-shadow:0 0 0 1px rgba(255,255,255,.30)}
 #mpScreen.pg-light[data-attstyle="2"] .pgrow[data-att="out"] .attb::before{background:#6f6656;color:#fff;
   box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+/* 4안 컬러바 — 칸 왼쪽 끝 세로 초록 포인트 바(불참은 회색 바 + 빗금 유지) */
+#mpScreen[data-attstyle="4"]{--att-w:0em}
+#mpScreen[data-attstyle="4"] .pgrow[data-att="in"]{box-shadow:inset 4px 0 0 0 var(--pg-hi)}
+#mpScreen[data-attstyle="4"] .pgrow[data-att="out"]{box-shadow:inset 4px 0 0 0 rgba(148,163,184,.85),inset 0 0 0 1.5px rgba(148,163,184,.16)}
+#mpScreen.pg-light[data-attstyle="4"] .pgrow[data-att="out"]{box-shadow:inset 4px 0 0 0 rgba(60,50,32,.55),inset 0 0 0 1.5px rgba(60,50,32,.1)}
+/* 5안 상태점 — 이름 왼쪽 ● (불참 ○ + 무채색 빗금·취소선 유지) */
+#mpScreen[data-attstyle="5"]{--att-w:1em}
+#mpScreen[data-attstyle="5"] .pgrow[data-att="in"] .attb::before{content:'●';display:inline-block;font-size:.95em;color:var(--pg-hi);
+  background:none;box-shadow:none;padding:0;line-height:1}
+#mpScreen[data-attstyle="5"] .pgrow[data-att="in"] .pgnm{font-weight:900}
+#mpScreen[data-attstyle="5"] .pgrow[data-att="out"] .attb::before{content:'○';display:inline-block;font-size:1.02em;color:#b3c0d0;
+  background:none;box-shadow:none;padding:0;line-height:1;font-weight:900}
+#mpScreen.pg-light[data-attstyle="5"] .pgrow[data-att="out"] .attb::before{color:#6f6656}
+/* 출석 표시 OFF(0안) — 자리도 표시도 없음, 이름 탭으로 출석/불참이 바뀌지 않습니다 */
+#mpScreen[data-attstyle="0"]{--att-w:0em}
+#mpScreen[data-attstyle="0"] .pgrow .attb{display:none}
 /* 3안 — 굵은 회색 점선 테두리 + 굵은 취소선 */
 #mpScreen[data-attstyle="3"] .pgrow[data-att="out"]{border-color:rgba(203,213,225,.85);
   box-shadow:inset 0 0 0 2px rgba(148,163,184,.42),inset 0 0 18px rgba(0,0,0,.4)}
@@ -1971,6 +2149,7 @@ footer .vcnt[hidden]{display:none}
           <p class="period" id="periodLine"></p>
           <button type="button" class="chgbtn" id="chgBtn" aria-haspopup="dialog" aria-controls="chgModal"
                   aria-label="주요 변경점 — 기능·기록 업데이트 이력 보기"><span class="cico" aria-hidden="true">📋</span>주요 변경점</button>
+          <a class="evbtn" href="events.html" aria-label="🏆 스텝백 이벤트 — 공식 이벤트 누적 순위(새 페이지)"><span class="cico" aria-hidden="true">🏆</span>스텝백 이벤트</a>
         </div>
       </div>
       <div class="heroRight">
@@ -2048,6 +2227,8 @@ footer .vcnt[hidden]{display:none}
     <button class="navbtn" id="nextBtn" aria-label="다음 주차(최근)">›</button>
     <button class="latestbtn" id="latestBtn" hidden>최신</button>
   </div>
+
+  <div class="yearbar" id="yearBar" role="group" aria-label="연도별 보기 선택"></div>
 
   <nav class="jump" aria-label="바로가기">
     <a href="#secResult">경기 결과</a>
@@ -2144,6 +2325,8 @@ footer .vcnt[hidden]{display:none}
     <div class="shead"><h2 id="hWeeks">주간 결과 전체</h2><span class="n" id="cntWeek"></span><span class="right">최신 주차부터</span></div>
     <div id="weekList"></div>
   </section>
+
+  <button type="button" class="totop" id="toTop" aria-label="맨 위로 이동" hidden>↑</button>
 
   <footer>
     <div class="foot1"><span><b>스텝백 (STEPBACK)</b> · 매주 일요일 · 시흥 SH스포츠센터</span><span class="vcnt" id="vcnt" hidden aria-live="polite">👀 오늘 – · 누적 –</span></div>
@@ -2263,18 +2446,23 @@ footer .vcnt[hidden]{display:none}
           <button type="button" data-mptheme="dark">🌙 어두운</button>
           <button type="button" data-mptheme="mid">🌤 중간</button>
           <button type="button" data-mptheme="light">☀️ 밝은</button>
+          <button type="button" data-mptheme="court">🏀 코트</button>
+          <button type="button" data-mptheme="paper">📄 페이퍼</button>
         </div></div>
       <div class="row"><span class="k">글씨 크기</span>
         <div class="seg" id="mpSetFont">
           <button type="button" data-mpfont="small" title="이름·점수를 여유 있게 작게 — 한 화면에 가장 많이 보입니다">작게</button>
-          <button type="button" data-mpfont="normal" title="태블릿에 보기 좋은 표준 크기(기본값)">보통</button>
-          <button type="button" data-mpfont="large" title="점수·이름을 큼직하게 — 잘리지 않는 최대 크기">크게</button>
+          <button type="button" data-mpfont="normal" title="표준 크기">보통</button>
+          <button type="button" data-mpfont="large" title="점수·이름을 큼직하게 — 잘리지 않는 최대 크기(기본값)">크게</button>
+          <button type="button" data-mpfont="full" title="여백을 최소화하고 이름·점수를 칸에 꽉 차게 — 가장 큰 글씨">꽉차게</button>
         </div></div>
       <div class="row"><span class="k">출석 표시</span>
         <div class="seg" id="mpSetAtt">
           <button type="button" data-mpatt="1" title="이름 왼쪽에 초록 ✓ / 불참은 큰 회색 ✕ + 칸 전체 무채색(회색) 비활성 + 회색 점선 테두리 + 이름 취소선">1안 ✓</button>
           <button type="button" data-mpatt="2" title="배지(출석·불참) + 배경 틴트 — 불참은 칸 위에 또렷한 회색 불참 배지 + 칸 전체 무채색 비활성 + 회색 점선 테두리 + 이름 취소선">2안 배지</button>
           <button type="button" data-mpatt="3" title="테두리 하이라이트 — 불참은 굵은 회색 점선 테두리 + 칸 전체 무채색 비활성 + 굵은 취소선">3안 테두리</button>
+          <button type="button" data-mpatt="4" title="칸 왼쪽 끝 세로 초록 컬러 바 — 불참은 회색 바 + 칸 전체 무채색 빗금">4안 컬러바</button>
+          <button type="button" data-mpatt="5" title="이름 왼쪽 상태점 ● — 불참은 ○ + 무채색 빗금·취소선">5안 상태점</button>
         </div></div>
       <div class="row"><span class="k">화면</span>
         <div class="seg" id="mpSetScreen">
@@ -2428,14 +2616,7 @@ footer .vcnt[hidden]{display:none}
     <button class="x" data-gclose aria-label="닫기">✕</button>
     <h3 class="ptitle" id="gTitle">🎮 미니게임</h3>
     <p class="ghubLede">미니 게임을 통해 농구력을 향상 시킬 수 있습니다. 카톡으로 게임 점수(캡쳐사진)를 공유하며, 본인의 농구력을 증명해보세요 ^^<br>추후 게임 종류는 지속 업데이트 됩니다</p>
-    <div class="gamehub" id="gameHub">
-      <button type="button" data-g="shoot"><span class="gbi">🏀</span>타이밍 3점·자유투<span class="gbs" id="gbShoot">최고 –</span></button>
-      <button type="button" data-g="draft"><span class="gbi">🃏</span>5인 드래프트 vs AI<span class="gbs" id="gbDraft">최고 –</span></button>
-      <button type="button" data-g="quiz"><span class="gbi">🧠</span>우리 팀 기록 퀴즈<span class="gbs" id="gbQuiz">최고 –</span></button>
-      <button type="button" data-g="reflex"><span class="gbi">⚡</span>30초 패스·블록<span class="gbs" id="gbReflex">최고 –</span></button>
-    </div>
     <div id="gamePane"></div>
-    <div class="gshare"><button type="button" id="gCopy">🏆 신기록 카톡 복사</button></div>
     <p class="pnote">게임은 팀 기록·로스터 데이터로만 계산하며 결과를 외부로 보내지 않습니다. 최고 기록은 이 기기(localStorage)에 저장됩니다.</p>
   </div>
 </div>
@@ -2633,8 +2814,20 @@ async function deriveKey(pin) {
     { name: 'PBKDF2', salt: b64buf(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' },
     base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
 }
+/* ENC 데이터는 빌드할 때 gzip 으로 압축한 뒤 암호화합니다(단일 HTML 용량 절감).
+   DecompressionStream(Chrome 80+·Safari 16.4+)에서 풀고, 지원하지 않는 브라우저는 안내 문구를 띄웁니다. */
+async function inflateGzip(buf) {
+  if (typeof DecompressionStream === 'undefined') {
+    const err = new Error('압축 해제 미지원 브라우저');
+    err.code = 'NODEFLATE';
+    throw err;
+  }
+  const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
 async function decrypt(key) {
-  const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64buf(ENC.iv) }, key, b64buf(ENC.ct));
+  let buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64buf(ENC.iv) }, key, b64buf(ENC.ct));
+  if (ENC.zip === 'gzip') buf = await inflateGzip(buf);
   return JSON.parse(new TextDecoder().decode(buf));
 }
 async function importSaved(b64) {
@@ -2644,6 +2837,7 @@ async function importSaved(b64) {
 let BOUND = false;
 function start(data) {
   DATA = data;
+  CURYEAR = yearDefault();
   curDate = LATEST().date;
   document.body.classList.remove('locked');
   $('#lock').hidden = true;
@@ -2669,6 +2863,10 @@ async function tryUnlock(pin, { save = true } = {}) {
     return true;
   } catch (e) {
     busy(false);
+    if (e && e.code === 'NODEFLATE') {
+      lockErr('이 브라우저에서는 페이지를 열 수 없습니다 — 크롬·삼성 인터넷·사파리 최신 버전으로 열어 주세요.');
+      return false;
+    }
     LOCK_FAILS += 1;
     lockMsg(lockFailMsg());
     return false;
@@ -2706,8 +2904,37 @@ async function tryUnlock(pin, { save = true } = {}) {
 
 /* ---------------- 누적 계산 ---------------- */
 const CHRONO = () => DATA.weeks.slice().sort((a, b) => a.date.localeCompare(b.date));
-const LATEST = () => CHRONO()[CHRONO().length - 1];
 let curDate = null;
+/* ---------------- 연도별 보기 (2026 · 전체 누적) ----------------
+   data.json weeks[].year · weeks[].weekNo 기준. CURYEAR=null → 전체 누적(모든 해), 값이 있으면 그 해 주차만으로
+   요약 카드·승률 순위·개인 스탯·주간 결과를 다시 계산합니다. 로스터·정규 인원 기준은 최신 로스터를 그대로 씁니다.
+   표기: 연도 보기 `46주차` / 전체 누적 `26년 46주차`. */
+let CURYEAR = null, YEAR_PREF = null;
+try { YEAR_PREF = localStorage.getItem('stepback-year-v1'); } catch (e) { }
+const YEARS = () => {
+  const ys = (DATA && DATA.years && DATA.years.length) ? DATA.years.slice() : [];
+  if (!ys.length) CHRONO().forEach(w => { const y = w.date.slice(0, 4); if (ys.indexOf(y) < 0) ys.push(y); });
+  return ys.sort();
+};
+const WEEKS_SCOPE = () => { const a = CHRONO(); return CURYEAR ? a.filter(w => w.date.slice(0, 4) === CURYEAR) : a; };
+const LATEST = () => { const c = WEEKS_SCOPE(); return c[c.length - 1] || CHRONO()[CHRONO().length - 1]; };
+const weekNoOf = w => w.weekNo || (WEEKS_SCOPE().filter(x => x.date <= w.date).length);
+const wTag = w => (CURYEAR ? '' : w.date.slice(2, 4) + '년 ') + weekNoOf(w) + '주차';
+const yearTag = () => CURYEAR ? CURYEAR + '년' : '전체 누적';
+function yearDefault() {
+  const ys = YEARS();
+  if (YEAR_PREF === 'ALL') return null;
+  if (YEAR_PREF && ys.indexOf(YEAR_PREF) >= 0) return YEAR_PREF;
+  return ys.length ? ys[ys.length - 1] : null;   /* 기본: 가장 최신 연도(2027 이 생기면 자동) */
+}
+function setYear(y) {
+  CURYEAR = y || null;
+  YEAR_PREF = CURYEAR || 'ALL';
+  try { localStorage.setItem('stepback-year-v1', YEAR_PREF); } catch (e) { }
+  const sc = WEEKS_SCOPE();
+  if (sc.length && !sc.some(w => w.date === curDate)) curDate = sc[sc.length - 1].date;
+  renderAll();
+}
 
 function nameKind() {
   const reg = new Set(DATA.members.map(p => p.name).concat(DATA.outsiders.map(p => p.name), DATA.absent));
@@ -2716,7 +2943,7 @@ function nameKind() {
 }
 
 function computeAsOf(date) {
-  const ws = CHRONO().filter(w => w.date <= date);
+  const ws = WEEKS_SCOPE().filter(w => w.date <= date);
   const n = ws.length;
   const minWeeks = Math.max(1, Math.ceil(n * DATA.criteria.minRate / 100));
   const map = new Map();
@@ -2831,8 +3058,10 @@ function pvBoxHtml(pv, opts) {
 /* ---------------- hero ---------------- */
 function renderHero() {
   const p = DATA.period, st = computeAsOf(curDate), LAT = LATEST();
-  const isLast = curDate === LAT.date;
-  $('#periodLine').innerHTML = `<b>${p.start.replace(/-/g, '.')} – ${p.end.slice(5).replace('-', '.')}</b> · ${p.weeks}회차 · 기록지 ${p.sheets}장`;
+  const SC = WEEKS_SCOPE();
+  const sStart = SC.length ? SC[0].date : p.start, sEnd = SC.length ? SC[SC.length - 1].date : p.end;
+  const sSheets = SC.reduce((a, w) => a + w.sheets.length, 0);
+  $('#periodLine').innerHTML = `<b>${sStart.replace(/-/g, '.')} – ${sEnd.slice(5).replace('-', '.')}</b> · ${SC.length}주차 · 기록지 ${sSheets}장`;
   const best = st.regular[0];
   const RN = DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length;
   const GN = DATA.guests.length;
@@ -2853,8 +3082,8 @@ function renderHero() {
     (c.person ? ` data-person="${esc(c.person)}"` : c.jump ? ` data-jump="${c.jump}"` : '') +
     `><div class="v">${esc(c.v)}</div><div class="k">${esc(c.k)}</div></button>`
   ).join('');
-  $('#fPeriod').textContent = `${p.start} ~ ${p.end} (${p.weeks}회차 / ${p.sheets}장)`;
-  $('#fNote').innerHTML = `기록은 <b>${p.start.replace(/-/g, '.')}</b>부터 46회차분입니다. 기록지가 미완성인 회차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
+  $('#fPeriod').textContent = `${sStart} ~ ${sEnd} (${CURYEAR ? '' : sEnd.slice(2, 4) + '년 '}${SC.length}주차 / ${sSheets}장)`;
+  $('#fNote').innerHTML = `${yearTag()} 기록은 <b>${sStart.replace(/-/g, '.')}</b>부터 <b>${SC.length}주차</b>분입니다. 기록지가 미완성인 주차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
 }
 
 /* ---------------- hero 요약 카드 → 이동 ---------------- */
@@ -2864,10 +3093,11 @@ function scrollToTarget(el) {
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 function heroJump(kind) {
-  if (kind === 'rank') return scrollToTarget($('#secRank'));
-  if (kind === 'weeks') return scrollToTarget($('#secWeeks'));
-  if (kind === 'roster') return scrollToTarget($('#secRoster'));
+  if (kind === 'rank') { renderSection('rank'); return scrollToTarget($('#secRank')); }
+  if (kind === 'weeks') { renderSection('weeks'); return scrollToTarget($('#secWeeks')); }
+  if (kind === 'roster') { renderSection('roster'); return scrollToTarget($('#secRoster')); }
   if (kind === 'guest') {
+    renderSection('rank');
     const g = $('#guestBox');
     if (!g) return;
     if (!g.open) g.open = true;
@@ -2877,9 +3107,9 @@ function heroJump(kind) {
 
 /* ---------------- selector ---------------- */
 function renderSelector() {
-  const CH = CHRONO(), LAT = LATEST();
-  $('#weekSel').innerHTML = CH.map((w, i) => {
-    return `<option value="${w.date}" ${w.date === curDate ? 'selected' : ''}>${w.date} (${i + 1}회차) · ${w.type}</option>`;
+  const CH = WEEKS_SCOPE(), LAT = LATEST();
+  $('#weekSel').innerHTML = CH.map(w => {
+    return `<option value="${w.date}" ${w.date === curDate ? 'selected' : ''}>${w.date} (${wTag(w)}) · ${w.type}</option>`;
   }).join('');
   const i = CH.findIndex(w => w.date === curDate);
   $('#prevBtn').disabled = i <= 0;
@@ -2889,7 +3119,7 @@ function renderSelector() {
   if (curDate === LAT.date) b.hidden = true;
   else {
     b.hidden = false;
-    b.innerHTML = `📅 <b>${curDate} (${i + 1}회차) 기준</b> 화면입니다 · 최종 기록은 <b>${LAT.date}</b>`;
+    b.innerHTML = `📅 <b>${curDate} (${i >= 0 ? wTag(CH[i]) : '—'}) 기준</b> 화면입니다 · 최종 기록은 <b>${LAT.date}</b>`;
   }
 }
 
@@ -2943,9 +3173,8 @@ function ytRowHtml(url, note) {
     + (note ? '<span class="ytnote">' + esc(note) + '</span>' : '') + '</div>';
 }
 function renderResult() {
-  const CH = CHRONO();
-  const w = CH.find(x => x.date === curDate);
-  const i = CH.findIndex(x => x.date === curDate);
+  const CH = WEEKS_SCOPE();
+  const w = CH.find(x => x.date === curDate) || CH[CH.length - 1];
   const LAT = LATEST();
   const up = (DATA.upcomingPreviews || []).filter(p => p.date > LAT.date).sort((a, b) => (a.date < b.date ? -1 : 1));
   const slot = $('#previewSlot');
@@ -2954,7 +3183,7 @@ function renderResult() {
       ? up.slice(0, 1).map(pv => mpPvCardHtml({ canon: pv, date: pv.date, venue: DATA.venue })).join('')
       : '';
   }
-  $('#resWeek').textContent = `${i + 1}회차 · ${curDate} (${wd(curDate)})`;
+  $('#resWeek').textContent = `${wTag(w)} · ${curDate} (${wd(curDate)})`;
   $('#resRight').textContent = w.type;
   const multi = w.sheets.length > 1;
   const nP = w.sheets.reduce((a, sh) => a + Object.values(sh.rosters).reduce((x, y) => x + y.length, 0), 0);
@@ -2970,7 +3199,7 @@ function renderResult() {
       <div class="t"><div class="ttl">${esc(w.type)} ${badge}${mpBadge}</div>
         <div class="sub">${esc(DATA.venue)} · ${nP}명${multi ? ' · 기록지 ' + w.sheets.length + '장' : ''}</div></div>
     </div>
-    ${w.youtube ? ytRowHtml(w.youtube, (i + 1) + '회차 경기 영상') : ''}
+    ${w.youtube ? ytRowHtml(w.youtube, wTag(w) + ' 경기 영상') : ''}
     ${w.preview ? pvBoxHtml(w.preview, { open: true, week: w, acts: true, date: w.date }) : ''}
     ${w.sheets.map((sh, k) => sheetHtml(sh, multi, k)).join('')}
     <details class="mini"><summary><span class="chev">▶</span> 팀 명단 · 특이사항</summary>
@@ -3008,13 +3237,14 @@ function memberRow(p, q, rank) {
   </button>`;
 }
 function renderRank() {
+  PEND.rank = false;
   ST = computeAsOf(curDate);
   const LAT = LATEST();
   const isLast = curDate === LAT.date;
   const G_TOTAL = ST.guests.length + (DATA.guests || []).filter(g => g.absent).length;
-  $('#rankScope').textContent = `${isLast ? '최종' : short(curDate) + ' 기준'} · ${ST.n}회 누적`;
+  $('#rankScope').textContent = `${yearTag()} · ${isLast ? '최종' : short(curDate) + ' 기준'} · ${ST.n}주 누적`;
   $('#rankCount').textContent = `${isLast ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
-  $('#hRank').textContent = isLast ? '최종 승률' : `${ST.n}회차까지 승률`;
+  $('#hRank').textContent = isLast ? '최종 승률' : `${ST.n}주차까지 승률`;
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 ${DATA.period.weeks}회 중 <b>참여율 ${DATA.criteria.minRate}% 이상(18회 이상)</b>만 정규 순위에 들어갑니다.
       (지금 기준 <b>${ST.n}회 중 ${ST.minWeeks}회 이상</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 경기수</span><span class="pill">④ 가나다 순</span></div></div>
@@ -3047,7 +3277,7 @@ function renderRank() {
   $('#cntOut').textContent = `${outs.length}/${ST.outsiders.length}명`;
 
   // 하이라이트
-  const H = DATA.highlight;
+  const H = heroHighlight(ST);
   $('#hlCards').innerHTML = [
     { n: '최고 승률', v: pct(H.best.rate) + '<small>%</small>', s: `${H.best.name} · ${H.best.w}승 ${H.best.d ? H.best.d + '무 ' : ''}${H.best.l}패`, p: H.best.name, best: true },
     { n: '최다승', v: H.mostWins.w + '<small>승</small>', s: `${H.mostWins.name} · ${pct(H.mostWins.rate)}%`, p: H.mostWins.name },
@@ -3055,7 +3285,7 @@ function renderRank() {
     { n: '시즌 개근', v: '🔥', s: H.perfect.join(', ') || '—', p: H.perfect[0] || '' },
   ].map(c => `<button class="hlcard ${c.best ? 'best' : ''}" ${c.p ? `data-person="${esc(c.p)}"` : ''}>
       <span class="n">${c.n}</span><span class="v">${c.v}</span><span class="s">${esc(c.s)}</span></button>`).join('');
-  $('#cntHl').textContent = '46회 기준';
+  $('#cntHl').textContent = `${CURYEAR ? CURYEAR + '년 ' : '전체 '}${ST.n}주 기준`;
 
   $('#guestRows').innerHTML = (gs.length || absentG.length) ? gs.map((p, i) => `<button class="grow" data-person="${esc(p.name)}">
       <span class="rk" style="font-size:11.5px">${i + 1}</span>
@@ -3126,14 +3356,24 @@ function numView(p, k) {
   if (k === 'mvp' && ST_SRC.key !== 'event') return v;
   return v / p.gp;
 }
-const EVENTS = () => (DATA.stats.events && DATA.stats.events.length ? DATA.stats.events : [DATA.stats.event]);const evLabel = e => `${e.date.slice(5).replace('-', '.')} 경기` + (e.tag ? ` · ${e.tag}` : '');
+const EVENTS_ALL = () => (DATA.stats.events && DATA.stats.events.length ? DATA.stats.events : [DATA.stats.event]);
+const EVENTS = () => { const all = EVENTS_ALL(); return CURYEAR ? all.filter(e => e.date.slice(0, 4) === CURYEAR) : all; };
+/* 연도 보기에서는 그 해에 출전한 선수만 스탯 표에 남깁니다(누적 수치는 그 시즌 기록지 값 그대로) */
+const SCOPE_NAMES = () => {
+  const set = new Set();
+  WEEKS_SCOPE().forEach(w => w.sheets.forEach(sh => Object.values(sh.rosters).forEach(a => a.forEach(n => set.add(n)))));
+  return set;
+};const evLabel = e => `${e.date.slice(5).replace('-', '.')} 경기` + (e.tag ? ` · ${e.tag}` : '');
 function statSource() {
   if (STAT_MODE === 'event') {
     const list = EVENTS();   /* 최신순 정렬 — 기본값은 가장 최근 경기 */
     const ev = list.find(e => e.date === EVENT_DATE) || list[0];
     return { rows: ev.rows, label: evLabel(ev), date: ev.date, perq: EVENT_VIEW === 'perq', key: 'event' };
   }
-  return { rows: DATA.stats.career.rows, label: STAT_MODE === 'careerQ' ? '시즌 누적(쿼터당)' : '시즌 누적',
+  let rows = DATA.stats.career.rows;
+  if (CURYEAR) { const names = SCOPE_NAMES(); rows = rows.filter(r => names.has(r.name)); }
+  const lab = STAT_MODE === 'careerQ' ? '시즌 누적(쿼터당)' : '시즌 누적';
+  return { rows, label: (CURYEAR ? CURYEAR + '년 ' : '') + lab,
            date: DATA.stats.career.date, perq: STAT_MODE === 'careerQ', key: 'career' };
 }
 function statRows() {
@@ -3181,6 +3421,7 @@ function scrollStatCol(k) {
   sc.scrollTo({ left: Math.max(0, Math.min(over, left)), behavior: 'smooth' });
 }
 function renderStats() {
+  PEND.stats = false;
   const { src, arr, total } = statRows();
   $('#tabCareer').setAttribute('aria-pressed', String(STAT_MODE === 'career'));
   $('#tabCareerQ').setAttribute('aria-pressed', String(STAT_MODE === 'careerQ'));
@@ -3245,6 +3486,7 @@ function renderStats() {
 
 /* ---------------- roster ---------------- */
 function renderRoster() {
+  PEND.roster = false;
   const POS = ['ALL', 'PG', 'SG', 'SF', 'PF'];
   $('#posRow').innerHTML = POS.map(p => `<button class="sortchip" data-pos="${p}" aria-pressed="${POS_FILTER === p}">${p === 'ALL' ? '전체' : p}</button>`).join('')
     + `<button class="sortchip" data-pos="GST" aria-pressed="${POS_FILTER === 'GST'}">게스트</button>`
@@ -3281,9 +3523,10 @@ function renderRoster() {
 
 /* ---------------- weekly list ---------------- */
 function renderWeeks() {
-  const CH = CHRONO();
+  PEND.weeks = false;
+  const CH = WEEKS_SCOPE();
   $('#weekList').innerHTML = CH.slice().reverse().map(w => {
-    const idx = CH.findIndex(x => x.date === w.date) + 1;
+    const idx = weekNoOf(w);
     const sel = w.date === curDate;
     const { top, tied } = topInfo(w.sheets[0]);
     const nP = w.sheets.reduce((a, sh) => a + Object.values(sh.rosters).reduce((x, y) => x + y.length, 0), 0);
@@ -3292,7 +3535,7 @@ function renderWeeks() {
         <div class="dbox"><div class="m">${+w.date.slice(5, 7)}월</div><div class="d">${w.date.slice(8, 10)}</div></div>
         <div class="wmeta"><div class="t">${esc(w.type)}
           ${w.sheets.length > 1 ? '' : tied.length > 1 ? `<span class="champ tie">동률 ${tied.map(t => esc(t.team)).join('·')}</span>` : `<span class="champ">1위 ${esc(top.team)}</span>`}${w.preview ? '<span class="pvtag">프리뷰</span>' : ''}</div>
-          <div class="s"><span>${idx}회차 · ${esc(DATA.venue)}</span><span>${nP}명</span>${w.sheets.length > 1 ? `<span>기록지 ${w.sheets.length}장</span>` : ''}</div>${w.youtube ? `<div class="s wky">${ytBtnHtml(w.youtube)}</div>` : ''}</div>
+          <div class="s"><span>${wTag(w)} · ${esc(DATA.venue)}</span><span>${nP}명</span>${w.sheets.length > 1 ? `<span>기록지 ${w.sheets.length}장</span>` : ''}</div>${w.youtube ? `<div class="s wky">${ytBtnHtml(w.youtube)}</div>` : ''}</div>
         <span class="chev">▼</span>
       </summary>
       <div class="body">
@@ -3322,7 +3565,7 @@ function renderWeeks() {
         <button class="pickbtn" data-pick="${w.date}" ${sel ? 'disabled' : ''}>${sel ? '지금 이 회차를 보고 있습니다' : '이 회차 기준으로 보기'}</button>
       </div></details>`;
   }).join('');
-  $('#cntWeek').textContent = `${CH.length}회차 · ${DATA.period.sheets}장`;
+  $('#cntWeek').textContent = `${CH.length}주차 · ${CH.reduce((a, w) => a + w.sheets.length, 0)}장`;
 }
 
 /* ---------------- 개인 상세정보 (정회원·게스트 전용) ----------------
@@ -3662,7 +3905,7 @@ function openPerson(name) {
   else if (outIdx >= 0) rankLabel = `순위 외 ${outIdx + 1} · 참여율 ${pct(p.weeks / st.n * 100)}%`;
   else if (gstIdx >= 0) rankLabel = `게스트 · ${p.weeks}회 출전`;
   else rankLabel = (ro && ro.role === '게스트' ? '게스트' : '정회원')
-    + (curDate === LAT.date ? ' · 출전 기록 없음' : ` · ${st.n}회차까지 출전 기록 없음`);
+    + (curDate === LAT.date ? ' · 출전 기록 없음' : ` · ${st.n}주차까지 출전 기록 없음`);
 
   const wk = [];
   for (const w of st.weeks.slice().reverse()) {
@@ -3714,7 +3957,7 @@ function openPerson(name) {
     <div class="masof">${curDate === LAT.date ? '최종 기록(' + LAT.date + ') 기준' : curDate + '까지 누적 기준'}</div>
     <div id="pInfoSlot"></div>
     ${statHtml}
-    <div class="msec">회차별 기록</div>
+    <div class="msec">주차별 기록</div>
     ${wk.length ? wk.map(w => `<div class="mweek">
         <span class="dt">${short(w.date)}</span>
         <span class="tm">${esc(w.team)}</span>
@@ -3767,6 +4010,16 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46회차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-11-30', tag: '기능', items: [
+    '<b>🏀 연도별 보기</b> — 주차 선택 위에 <b>`2026년` · `전체 누적`</b> 버튼을 넣었습니다. 고른 기간만으로 요약 카드·승률 순위·개인 스탯·주간 결과가 다시 계산되고(로스터·정규 인원은 최신 유지), 내년 기록이 들어오면 <b>`2027년`이 자동으로</b> 생깁니다',
+    '<b>표기 통일 `N주차`</b> — `46회차` → <b>`46주차`</b>. 연도 보기는 `46주차`, 전체 누적은 <b>`26년 46주차`</b>로 드롭다운·결과 카드·주간 전체·푸터에 함께 표시됩니다',
+    '<b>▶ 경기 영상 보기 전체 주차 연결</b> — 두 유튜브 채널 재생목록을 날짜로 자동 매칭해, 재생목록이 있는 모든 주차(스텝백 46주 전 주차)에 영상 버튼이 붙었습니다',
+    '<b>🎮 미니게임 7종 · 개인전/팀전</b> — `🎯 버저비터 0.00초` · `💨 10초 속공 연타` · `🏹 아케이드 콤보 슈팅`(포물선 드래그·콤보 ×2/×4)을 더해 7종. <b>개인전</b>은 최고 기록, <b>팀전</b>은 정회원만 골라 순서대로 겨루고 1등부터 순위표 → 동점자는 <b>2차전</b> → 결과 카톡 복사. 타이밍 슛은 팀전에서 <b>7구·좁은 존·빠른 바늘</b>',
+    '<b>경기 진행 개선 4종</b> — ①전원 출석 체크가 끝나면 <b>출석 잠금 자동 ON</b> ②출석 표시 <b>다시 누르면 해제(OFF)</b> + <b>4안 컬러바·5안 상태점</b> ③테마 <b>🏀 코트·📄 페이퍼</b> 2종 추가(총 5종) ④글씨 <b>꽉차게</b> 4단계(기본 크게)',
+    '<b>플로팅 ↑</b> — 250px 이상 스크롤하면 우측 아래 반투명 ↑ 버튼이 생기고, 경기 진행·작전판·게임 창이 열리면 자동으로 숨습니다',
+    '<b>성능 개선 4종</b> — 첫 화면만 먼저 그리고 나머지 탭은 가까워질 때 그리는 <b>지연 렌더</b>, 점수 입력 때 명단 전체를 다시 그리지 않는 <b>부분 갱신</b> + 글자 폭 측정 캐시, <b>데이터 gzip 압축</b>(페이지 약 90KB 절감), 작전판 <b>프레임 스로틀</b>',
+    '<b>🏆 스텝백 이벤트 페이지</b> — 주요 변경점 오른쪽 <b>`🏆 스텝백 이벤트`</b> 버튼으로 <b>events.html</b>이 열립니다. 6~14회 34건·12명·12점 게이지·제한 배지·0점 인원·회차별 수상 내역·공식 규칙을 담았고, 메인에서 입장한 기기는 다시 코드를 묻지 않습니다',
+  ] },
   { date: '2026-11-29', tag: '기능', items: [
     '<b>👀 방문자 카운터 정확도</b> — 자동화·점검 브라우저(navigator.webdriver)나 주소에 <b>`?novc=1`</b> 을 붙인 접속은 <b>방문자 수를 올리지 않고</b> 현재 숫자만 읽어 옵니다',
     '카운터는 팀 이름과 무관한 <b>익명 키로 새로 시작</b>하고, 같은 기기·같은 날짜(KST)에는 <b>하루 한 번만</b> 셉니다 — 새로고침·재방문으로 숫자가 부풀지 않습니다',
@@ -5396,18 +5649,80 @@ function selectWeek(date, { scroll = false } = {}) {
   const card = document.querySelector('.wkcard[data-date="' + date + '"]');
   if (card) card.open = true;
 }
+function renderYearBar() {
+  const el = $('#yearBar');
+  if (!el) return;
+  const ys = YEARS().slice().reverse();
+  el.innerHTML = '<span class="ylab">기간</span>'
+    + ys.map(y => `<button type="button" data-year="${y}" aria-pressed="${CURYEAR === y}">${y}년</button>`).join('')
+    + `<button type="button" data-year="" aria-pressed="${!CURYEAR}">전체 누적</button>`;
+}
+/* 연도 보기에서는 시즌 하이라이트를 그 해 기록으로 다시 계산합니다 */
+function heroHighlight(st) {
+  if (!CURYEAR) return DATA.highlight;
+  const pool = st.regular.concat(st.outsiders);
+  if (!pool.length) return DATA.highlight;
+  const best = pool.slice().sort((a, b) => b.rate - a.rate || b.w - a.w)[0];
+  const mw = pool.slice().sort((a, b) => b.w - a.w || b.rate - a.rate)[0];
+  const mwk = pool.slice().sort((a, b) => b.weeks - a.weeks || b.rate - a.rate)[0];
+  return {
+    best: { name: best.name, rate: best.rate, w: best.w, d: best.d, l: best.l },
+    mostWins: { name: mw.name, w: mw.w, rate: mw.rate },
+    mostWeeks: { name: mwk.name, weeks: mwk.weeks },
+    perfect: pool.filter(p => p.perfect).map(p => p.name)
+  };
+}
+let PEND = { rank: true, stats: true, roster: true, weeks: true };
+let LAZY_OBS = null;
+/* 섹션이 화면에 가까워질 때 처음 한 번만 그립니다(초기 렌더 비용 절감). */
+function renderSection(name) {
+  if (!PEND[name]) return;
+  PEND[name] = false;
+  if (name === 'rank') renderRank();
+  else if (name === 'stats') renderStats();
+  else if (name === 'roster') renderRoster();
+  else if (name === 'weeks') renderWeeks();
+}
+function lazyWatch() {
+  if (typeof IntersectionObserver === 'undefined') {
+    PEND.rank = PEND.stats = PEND.roster = PEND.weeks = false;
+    renderRank(); renderStats(); renderRoster(); renderWeeks();
+    return;
+  }
+  if (!LAZY_OBS) {
+    LAZY_OBS = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (en.isIntersecting) renderSection(en.target.getAttribute('data-lazy'));
+      });
+    }, { rootMargin: '320px 0px 320px 0px' });
+  }
+  const map = { rank: '#secRank', stats: '#secStats', roster: '#secRoster', weeks: '#secWeeks' };
+  Object.keys(map).forEach(function (k) {
+    const el = $(map[k]);
+    if (el && PEND[k]) { el.setAttribute('data-lazy', k); LAZY_OBS.observe(el); }
+  });
+}
 function renderAll() {
-  renderHero(); renderSelector(); renderResult(); renderRank(); renderStats(); renderRoster(); renderWeeks();
+  /* 첫 화면(경기 결과·매치 프리뷰)만 먼저 — 나머지 탭은 가까워질 때 최초 1회 생성 */
+  PEND = { rank: true, stats: true, roster: true, weeks: true };
+  renderYearBar();
+  renderHero(); renderSelector(); renderResult();
+  lazyWatch();
 }
 
 function bind() {
+  $('#yearBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-year]');
+    if (!b) return;
+    setYear(b.getAttribute('data-year') || null);
+  });
   $('#weekSel').addEventListener('change', e => selectWeek(e.target.value));
   $('#prevBtn').addEventListener('click', () => {
-    const CH = CHRONO(), i = CH.findIndex(w => w.date === curDate);
+    const CH = WEEKS_SCOPE(), i = CH.findIndex(w => w.date === curDate);
     if (i > 0) selectWeek(CH[i - 1].date);
   });
   $('#nextBtn').addEventListener('click', () => {
-    const CH = CHRONO(), i = CH.findIndex(w => w.date === curDate);
+    const CH = WEEKS_SCOPE(), i = CH.findIndex(w => w.date === curDate);
     if (i < CH.length - 1) selectWeek(CH[i + 1].date);
   });
   $('#latestBtn').addEventListener('click', () => selectWeek(LATEST().date));
@@ -5490,6 +5805,33 @@ function bind() {
   }
   bindAppBadge($('.hero .ytbadge'), 'data-yt');
   bindAppBadge($('.hero .bandbadge'), 'data-band');
+  /* 맨 위로(플로팅 ↑) — 250px 이상 스크롤했을 때만, 모달·오버레이가 열려 있으면 숨김 */
+  const topBtn = $('#toTop');
+  if (topBtn) {
+    const overlayOpen = () => {
+      const ids = ['mpScreen', 'tbScreen', 'gameModal', 'modal', 'mpModal', 'pairModal', 'teamModal', 'chgModal', 'navModal'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el && !el.hidden) return true;
+      }
+      if (document.body.style.overflow === 'hidden') return true;
+      return false;
+    };
+    const syncTop = () => {
+      const on = window.scrollY >= 250 && !overlayOpen();
+      topBtn.hidden = !on;
+    };
+    window.addEventListener('scroll', syncTop, { passive: true });
+    window.addEventListener('resize', syncTop);
+    document.addEventListener('click', e => {
+      if (e.target.closest('button, [role="button"]')) setTimeout(syncTop, 60);
+    }, true);
+    topBtn.addEventListener('click', () => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    syncTop();
+  }
   $('#critBox').addEventListener('toggle', () => {});
   document.addEventListener('click', e => {
     const pick = e.target.closest('[data-pick]');
@@ -5520,6 +5862,8 @@ function bind() {
     if (jump) {
       e.preventDefault();
       const el = $(jump.getAttribute('href'));
+      const nm = el && el.id === 'secRank' ? 'rank' : el && el.id === 'secStats' ? 'stats' : el && el.id === 'secRoster' ? 'roster' : el && el.id === 'secWeeks' ? 'weeks' : '';
+      if (nm) renderSection(nm);
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 62, behavior: 'smooth' });
     }
   });
@@ -5550,10 +5894,11 @@ function bind() {
 const MP_KEY = 'stepback-mpgame-v1';
 const MP_TN = { 3: ['형광', '블랙', '레드'], 2: ['블랙', '레드'] };
 const MP_LIM = { 3: { min: 1, max: 6 }, 2: { min: 5, max: 8 } };
-const MP_QLABEL = { small: '작게', normal: '보통', large: '크게' };
+const MP_QLABEL = { small: '작게', normal: '보통', large: '크게', full: '꽉차게' };
 
-let MP = { preview: null, previews: [], theme: 'dark', font: 'normal', att: '1', lock: false };
-const MP_ATT_LABEL = { 1: '1안 ✓', 2: '2안 배지', 3: '3안 테두리' };
+let MP = { preview: null, previews: [], theme: 'dark', font: 'large', att: '1', lock: false };
+const MP_ATT_LABEL = { 1: '1안 ✓', 2: '2안 배지', 3: '3안 테두리', 4: '4안 컬러바', 5: '5안 상태점', 0: '표시 안 함' };
+const MP_THEME_LABEL = { dark: '어두운', mid: '중간', light: '밝은', court: '🏀 코트', paper: '📄 페이퍼' };
 let MPED = null, MPED_SLOT = 0;
 let MPQ = '', MPPOS = '', MP_PICK = -1, MPDG = null, MPWL = null, MPFS = false, MPDG_AT = 0;
 let MPPL = null;   /* 휴식 알약 길게 누르기 상태 */
@@ -6324,12 +6669,17 @@ function mpRegisterFromPair(names) {
 function mpApplyTheme() {
   const s = $('#mpScreen');
   if (s) {
+    /* 📄 페이퍼는 밝은 테마의 대비 보정 규칙을 함께 씁니다(pg-light + pg-paper) */
+    const light = MP.theme === 'light' || MP.theme === 'paper';
     s.classList.toggle('mid', MP.theme === 'mid');
-    s.classList.toggle('light', MP.theme === 'light');
+    s.classList.toggle('light', light);
     s.classList.toggle('pg-mid', MP.theme === 'mid');
-    s.classList.toggle('pg-light', MP.theme === 'light');
+    s.classList.toggle('pg-light', light);
+    s.classList.toggle('pg-court', MP.theme === 'court');
+    s.classList.toggle('pg-paper', MP.theme === 'paper');
+    s.classList.toggle('pg-tight', MP.font === 'full');
     s.classList.toggle('pg-m2', !!(MP.preview && MP.preview.type === '2'));
-    s.setAttribute('data-attstyle', MP.att || '1');
+    s.setAttribute('data-attstyle', MP.att == null ? '1' : String(MP.att));
   }
   $$('#mpSetAtt [data-mpatt]').forEach(function (b) {
     b.setAttribute('aria-pressed', b.getAttribute('data-mpatt') === String(MP.att) ? 'true' : 'false');
@@ -6828,11 +7178,11 @@ function mpPaintTotals() {
    점수표 행·명단 행이 1fr 로 늘어나 위아래 빈 공간 없이 화면 끝까지 꽉 찹니다(가운데 쏠림 없음).
    글씨 크기(작게·보통·크게)는 --pg-fs-* 변수를 칸 크기에서 실측해 넣습니다 —
    크게 = 이름·팀 머리글·점수가 잘리지 않는 최대, 보통 = 그 82%, 작게 = 64%. (기기에 기억) */
-const MP_FS_MULT = [0.78, 1, 1.22];
+const MP_FS_MULT = [0.78, 1, 1.22, 1.46];
 /* 태블릿(넓은 화면) 판정 — 이 폭 이상 + 짧은 변 560px 이상이면 여백을 조금 더 넓힙니다 */
 const MP_TAB_MIN_W = 700;
 const MP_TAB_MIN_SIDE = 560;
-function mpFsLevel() { return MP.font === 'small' ? 0 : MP.font === 'large' ? 2 : 1; }
+function mpFsLevel() { return MP.font === 'small' ? 0 : MP.font === 'large' ? 2 : MP.font === 'full' ? 3 : 1; }
 /* 텍스트가 잘렸는지 — ① scrollWidth ② 폰트 실측(캔버스 글자 폭).
    캔버스 실측은 배율과 무관하게 "이 글자가 몇 px 인지"를 직접 재므로 기기 폰트가 달라도 정확합니다. */
 let mpCvsCtx = null;
@@ -6840,21 +7190,29 @@ function mpFontCss(cs) {
   return (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' + cs.fontSize + ' ' + cs.fontFamily;
 }
 function mpTextW(el) {
-  if (!mpCvsCtx) mpCvsCtx = document.createElement('canvas').getContext('2d');
   let w = 0;
   const cs = getComputedStyle(el);
   const font = mpFontCss(cs);
   for (let i = 0; i < el.childNodes.length; i++) {
     const n = el.childNodes[i];
-    if (n.nodeType === 3) { mpCvsCtx.font = font; w += mpCvsCtx.measureText(n.nodeValue).width; }
-    else if (n.nodeType === 1) { mpCvsCtx.font = mpFontCss(getComputedStyle(n)); w += mpCvsCtx.measureText(n.textContent).width; }
+    if (n.nodeType === 3) w += mpCvsW(n.nodeValue, font);
+    else if (n.nodeType === 1) w += mpCvsW(n.textContent, mpFontCss(getComputedStyle(n)));
   }
   return w;
 }
+/* 글자 폭 실측 캐시 — 같은 글씨·같은 폰트는 다시 재지 않습니다(이름·팀 머리글 반복 측정 비용 절감).
+   폰트가 바뀌면(글씨 크기 단계 변경·폰트 로드) 키가 달라져 자동으로 새로 잽니다. */
+const MP_W_CACHE = new Map();
 function mpCvsW(text, font) {
+  const key = font + '|' + text;
+  const hit = MP_W_CACHE.get(key);
+  if (hit != null) return hit;
   if (!mpCvsCtx) mpCvsCtx = document.createElement('canvas').getContext('2d');
   mpCvsCtx.font = font;
-  return mpCvsCtx.measureText(text).width;
+  const w = mpCvsCtx.measureText(text).width;
+  if (MP_W_CACHE.size > 4000) MP_W_CACHE.clear();
+  MP_W_CACHE.set(key, w);
+  return w;
 }
 function mpClamped(el, slack) {
   if (!el) return false;
@@ -7018,8 +7376,10 @@ function mpTabFit(pg, body, p) {
   const nmax = Math.max(8, Math.min(cap.name, nameFit(cap.name)));
   const tmax = Math.max(8, Math.min(cap.team, teamFit(cap.team)));
   let v = {};
-  Object.keys(cap).forEach(function (k) { v[k] = Math.max(7, cap[k] / 1.22 * mult); });
-  v.name = Math.max(7, nmax / 1.22 * mult);
+  /* 꽉차게 — 이름·점수 상한을 조금 더 열어 칸에 꽉 차게(넘치면 아래 루프가 그 부분만 줄입니다) */
+  const boost = MP.font === 'full' ? 1.10 : 1;
+  Object.keys(cap).forEach(function (k) { v[k] = Math.max(7, cap[k] / 1.22 * mult * (k === 'name' || k === 'score' || k === 'tot' ? boost : 1)); });
+  v.name = Math.max(7, nmax / 1.22 * mult * boost);
   v.team = Math.max(7, tmax / 1.22 * mult);
   mpFsApply(pg, v);
   mpHeaderFit(pg);
@@ -7192,10 +7552,26 @@ function mpRotateGames() {
   }).join(' → ');
   mpToast('↻ 로테이션 · ' + txt);
 }
+/* 전원 출석 체크 완료 판정 — 미정('')이 하나도 없고, 출석·불참이 모두 정해졌는지 */
+function mpAllDecided(p) {
+  let total = 0;
+  for (let i = 0; i < p.teams.length; i++) {
+    const t = p.teams[i], m = p.att[i] || {};
+    for (let k = 0; k < t.players.length; k++) {
+      total++;
+      const v = m[t.players[k].name];
+      if (v !== 'in' && v !== 'out') return false;
+    }
+  }
+  return total > 0;
+}
 /* 3단계 출석 토글 — 기본(없음) → 출석 → 불참 → 기본 */
 function mpCycleAtt(slot, name) {
   const p = MP.preview;
   if (!p) return;
+  if (String(MP.att) === '0') {   /* 출석 표시 OFF — 이름 탭으로 출석/불참을 바꾸지 않습니다 */
+    return;
+  }
   if (MP.lock) {
     mpToast('🔒 출석·불참 변경이 잠겨 있습니다 · ⚙️ 설정에서 해제');
     return;
@@ -7212,6 +7588,12 @@ function mpCycleAtt(slot, name) {
   }
   mpPaintPills();
   try { if (navigator.vibrate) navigator.vibrate(next === 'out' ? 22 : next === 'in' ? 14 : 8); } catch (e) { }
+  /* 전원 출석 체크 완료 → 자동으로 출석 잠금 ON (출석 표시 OFF 일 때는 동작하지 않습니다) */
+  if (next && String(MP.att) !== '0' && !MP.lock && mpAllDecided(p)) {
+    MP.lock = true;
+    mpSave(); mpApplyTheme();
+    mpToast('✅ 전원 출석 체크 완료 · 출석 잠금이 자동으로 켜졌습니다');
+  }
 }
 function mpAttCount(p) {
   let inN = 0, outN = 0;
@@ -7310,9 +7692,10 @@ function mpResetAll() {
   p.scores = {}; p.rest = {}; p.restNo = {}; p.att = {}; p.started = {};
   p.teams.forEach(function (t, i) { p.order[i] = t.players.map(function (x) { return x.name; }); });
   MP_PICK = -1;
-  mpSave();
+  MP.lock = false;                 /* 초기화하면 출석·불참 잠금도 함께 풀립니다 */
+  mpSave(); mpApplyTheme();
   mpRender();
-  mpToast('점수·기록을 초기화했습니다.');
+  mpToast('점수·기록을 초기화했습니다 · 출석 잠금도 해제했습니다');
 }
 /* 확인 팝업 — 동작 구분(reset: 전체 초기화 / restore: 설정·정본 복원 / restore-ed: 편집 모달·정본 복원) */
 let MPCF = 'reset';
@@ -7396,15 +7779,15 @@ function mpInit() {
     const thb = e.target.closest('[data-mptheme]');
     if (thb) {
       const tv = thb.getAttribute('data-mptheme');
-      MP.theme = (tv === 'light' || tv === 'mid') ? tv : 'dark';
+      MP.theme = MP_THEME_LABEL[tv] ? tv : 'dark';
       mpSave(); mpApplyTheme(); mpRender();
-      mpToast('테마: ' + (MP.theme === 'mid' ? '중간' : MP.theme === 'light' ? '밝은' : '어두운'));
+      mpToast('테마: ' + MP_THEME_LABEL[MP.theme]);
       return;
     }
     const fob = e.target.closest('[data-mpfont]');
     if (fob) {
       const v = fob.getAttribute('data-mpfont');
-      MP.font = MP_QLABEL[v] ? v : 'normal';
+      MP.font = MP_QLABEL[v] ? v : 'large';
       mpSave(); mpApplyTheme(); mpApplyFit();
       mpToast('글씨 크기: ' + MP_QLABEL[MP.font]);
       return;
@@ -7412,9 +7795,10 @@ function mpInit() {
     const atb = e.target.closest('[data-mpatt]');
     if (atb) {
       const v = atb.getAttribute('data-mpatt');
-      MP.att = MP_ATT_LABEL[v] ? v : '1';
+      /* 이미 켜 둔 표시를 다시 누르면 해제(0안 = 표시 안 함) — 이름을 눌러도 출석/불참이 바뀌지 않습니다 */
+      MP.att = (String(MP.att) === v) ? '0' : (MP_ATT_LABEL[v] ? v : '1');
       mpSave(); mpApplyTheme();
-      mpToast('출석 표시: ' + MP_ATT_LABEL[MP.att]);
+      mpToast(MP.att === '0' ? '출석 표시: 표시 안 함 (이름을 눌러도 출석/불참이 바뀌지 않습니다)' : '출석 표시: ' + MP_ATT_LABEL[MP.att]);
       return;
     }
     const qb = e.target.closest('[data-mpq2]');
@@ -8257,6 +8641,12 @@ function tbRedraw() {
     ctx.stroke();
   });
 }
+/* 그리기 프레임 스로틀 — 손가락 이동마다 캔버스를 다시 그리지 않고 다음 프레임에 한 번만 그립니다 */
+let TB_RAF = 0;
+function tbRedrawSoon() {
+  if (TB_RAF) return;
+  TB_RAF = requestAnimationFrame(function () { TB_RAF = 0; tbRedraw(); });
+}
 function tbPt(e) {
   const c = $('#tbCourt');
   if (!c) return { x: 0, y: 0 };
@@ -8378,7 +8768,7 @@ function tbBind() {
     const last = s.pts[s.pts.length - 1];
     if (Math.abs(last[0] - p.x) + Math.abs(last[1] - p.y) < 0.004) return;
     s.pts.push([p.x, p.y]);
-    tbRedraw();
+    tbRedrawSoon();
   }, { passive: true });
   function tbEnd(e) {
     if (TB.drag && TB.drag.id === e.pointerId) {
@@ -8525,477 +8915,795 @@ document.addEventListener('keydown', function (e) {
 mpInit();
 tbResetToks();
 
-/* ============================ 🎮 미니게임 허브 (2026-11-29) ============================
-   팀의 실제 기록·로스터로만 노는 4가지 미니게임. 결과는 이 기기(localStorage)에만 저장합니다.
-   ① 🏀 타이밍 3점·자유투 ② 🃏 5인 드래프트 vs AI ③ 🧠 우리 팀 기록 퀴즈 ④ ⚡ 30초 패스·블록 */
+/* ============================ 🎮 미니게임 허브 v2 (2026-11-30) ============================
+   7종 미니게임 · 개인전 / 팀전(이벤트) 모드.
+   ① 🏀 타이밍 3점·자유투  ② 🎯 버저비터 0.00초  ③ 💨 10초 속공 연타  ④ 🏹 아케이드 콤보 슈팅
+   ⑤ 🃏 5인 드래프트 vs AI  ⑥ 🧠 우리 팀 기록 퀴즈  ⑦ ⚡ 30초 패스·블록
+   · 개인전: 혼자 플레이 + 최고 기록(이 기기 localStorage)
+   · 팀전: 정회원만 골라 순서대로 진행 → 1등부터 순위표 → 동점자는 2차전 → 🏆 결과 카톡 복사
+   · 외부로 아무것도 보내지 않습니다. */
 (function () {
-  const G_KEY = 'stepback-games-v1';
-  const G_INFO = {
-    shoot: { ico: '🏀', name: '타이밍 3점·자유투', unit: '개', max: 5, better: function (v, b) { return v > b; } },
-    draft: { ico: '🃏', name: '5인 드래프트 vs AI', unit: '승', max: 20, better: function (v, b) { return v > b; } },
-    quiz: { ico: '🧠', name: '우리 팀 기록 퀴즈', unit: '문제', max: 5, better: function (v, b) { return v > b; } },
-    reflex: { ico: '⚡', name: '30초 패스·블록', unit: '점', max: null, better: function (v, b) { return v > b; } }
-  };
-  let GB = {};
-  try { GB = JSON.parse(localStorage.getItem(G_KEY) || '{}') || {}; } catch (e) { GB = {}; }
-  let cur = '', raf = 0, timer = 0, G = {};
-  function gSave() { try { localStorage.setItem(G_KEY, JSON.stringify(GB)); } catch (e) { } }
-  function gSet(k, v) {
-    const inf = G_INFO[k];
-    const isNew = GB[k] == null || (v > GB[k]);
-    if (isNew) { GB[k] = v; gSave(); }
-    return isNew;
-  }
-  function gBestText(k) {
-    if (GB[k] == null) return '최고 –';
-    return '최고 ' + GB[k] + (G_INFO[k] ? G_INFO[k].unit : '');
-  }
-  function gPaintBests() {
-    ['shoot', 'draft', 'quiz', 'reflex'].forEach(function (k) {
-      const el = $('#gb' + k.charAt(0).toUpperCase() + k.slice(1));
-      if (el) el.textContent = gBestText(k);
-    });
-  }
-  function gStop() {
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    if (timer) { clearInterval(timer); timer = 0; }
-  }
-  function gPane(html) { const el = $('#gamePane'); if (el) el.innerHTML = html; }
-  function gShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  const BODY = document.querySelector('#gamePane') || document.querySelector('#gmBody');
+  const MODAL = document.querySelector('#gameModal');
+  const BTN = document.querySelector('#gameBtn');
+  if (!BODY || !MODAL || !BTN) return;
+  const BRAND = BODY.id === 'gmBody' ? '리버스' : '스텝백';
+  const KEY = BODY.id === 'gmBody' ? 'reverse-games-v2' : 'stepback-games-v2';
+  const $g = (s, r) => (r || BODY).querySelector(s);
+  const $$g = (s, r) => Array.from((r || BODY).querySelectorAll(s));
+  const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------- ① 타이밍 슛 ---------- */
-  function gShoot(mode) {
-    gStop();
-    G.shoot = { mode: mode || 'three', shots: 0, made: 0, pin: 0, dir: 1, last: 0, zone: [0, 0] };
-    const conf = mode === 'ft' ? { half: 0.105, speed: 0.62, label: '자유투', pts: '자유투 5개' } : { half: 0.055, speed: 0.95, label: '3점슛', pts: '3점슛 5개' };
-    G.shoot.conf = conf;
-    G.shoot.zone = [0.30 + Math.random() * 0.40, conf.half];
-    gPane('<div class="gph"><b>🏀 타이밍 ' + conf.label + ' 챌린지</b><span class="gps" id="gShootRun">0/5</span></div>'
-      + '<p class="gl">움직이는 바늘이 <b>초록 존</b>에 들어올 때 슛을 누르세요. ' + conf.pts + ' · ' + (mode === 'ft' ? '존이 넓고 느립니다.' : '존이 좁고 빠릅니다.') + '</p>'
-      + '<div class="gpick"><button type="button" data-gshoot="three" aria-pressed="' + (mode !== 'ft') + '">3점슛</button>'
-      + '<button type="button" data-gshoot="ft" aria-pressed="' + (mode === 'ft') + '">자유투</button></div>'
-      + '<div class="gmeter" id="gMeter"><div class="zone" id="gZone"><b>정확</b></div><div class="pin" id="gPin"></div></div>'
-      + '<button type="button" class="gbtn" id="gShootBtn">슛!</button>'
-      + '<div class="gres" id="gShootRes"></div><p class="gnote" id="gShootNote"></p>');
-    gShootZonePaint();
-    G.shoot.last = performance.now();
-    const step = function (t) {
-      if (!G.shoot || G.shoot.done) return;
-      const dt = Math.min(0.05, (t - G.shoot.last) / 1000);
-      G.shoot.last = t;
-      G.shoot.pin += G.shoot.dir * G.shoot.conf.speed * dt;
-      if (G.shoot.pin >= 1) { G.shoot.pin = 1; G.shoot.dir = -1; }
-      if (G.shoot.pin <= 0) { G.shoot.pin = 0; G.shoot.dir = 1; }
-      const pin = $('#gPin');
-      if (pin) pin.style.left = (G.shoot.pin * 100).toFixed(2) + '%';
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    gShootResPaint();
+  const GAMES = [
+    { id: 'shoot', ico: '🏀', name: '타이밍 3점·자유투', desc: '스위트 스팟 · 5구', unit: '개', better: 1 },
+    { id: 'buzzer', ico: '🎯', name: '버저비터 0.00초', desc: '블라인드 샷클락', unit: 'ms', better: -1 },
+    { id: 'rush', ico: '💨', name: '10초 속공 연타', desc: '연타 + 보너스 3점', unit: '점', better: 1 },
+    { id: 'arcade', ico: '🏹', name: '아케이드 콤보 슈팅', desc: '포물선 드래그 · 콤보', unit: '점', better: 1 },
+    { id: 'draft', ico: '🃏', name: '5인 드래프트 vs AI', desc: '실제 승률·포지션', unit: '승', better: 1 },
+    { id: 'quiz', ico: '🧠', name: '우리 팀 기록 퀴즈', desc: '기록 자동 출제', unit: '문제', better: 1 },
+    { id: 'reflex', ico: '⚡', name: '30초 패스·블록', desc: '패스 +1 · 블록 −1', unit: '점', better: 1 }
+  ];
+  const gOf = id => GAMES.filter(x => x.id === id)[0];
+
+  let GX = null, GB = {};
+  try { GB = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { GB = {}; }
+  function saveBest() { try { localStorage.setItem(KEY, JSON.stringify(GB)); } catch (e) { } }
+  function bestOf(id) { return typeof GB[id] === 'number' ? GB[id] : null; }
+  function fmtScore(id, v) {
+    if (v == null) return '–';
+    if (id === 'buzzer') return (v / 1000).toFixed(2) + '초 오차';
+    return v + gOf(id).unit;
   }
-  function gShootZonePaint() {
-    const z = $('#gZone');
-    if (!z || !G.shoot) return;
-    const c = G.shoot.zone;
-    z.style.left = ((c[0] - c[1]) * 100).toFixed(2) + '%';
-    z.style.width = (c[1] * 200).toFixed(2) + '%';
-    const run = $('#gShootRun');
-    if (run) run.textContent = G.shoot.shots + '/5';
+  function betterThan(id, v, cur) {
+    if (cur == null) return true;
+    return gOf(id).better > 0 ? v > cur : v < cur;
   }
-  function gShootResPaint() {
-    const box = $('#gShootRes');
-    if (!box || !G.shoot) return;
-    let h = '';
-    for (let i = 0; i < 5; i++) {
-      const r = G.shoot.marks && G.shoot.marks[i];
-      h += '<span class="' + (r === 1 ? 'hit' : r === 0 ? 'miss' : '') + '"><i>' + (r === 1 ? '●' : r === 0 ? '✕' : '·') + '</i>' + (i + 1) + '구</span>';
-    }
-    box.innerHTML = h;
-  }
-  function gShootFire() {
-    if (!G.shoot || G.shoot.done) return;
-    const c = G.shoot.zone, pin = G.shoot.pin;
-    const hit = Math.abs(pin - c[0]) <= c[1];
-    G.shoot.marks = G.shoot.marks || [];
-    G.shoot.marks[G.shoot.shots] = hit ? 1 : 0;
-    if (hit) G.shoot.made++;
-    G.shoot.shots++;
-    G.shoot.zone = [0.24 + Math.random() * 0.52, c[1]];
-    gShootZonePaint();
-    gShootResPaint();
-    try { if (navigator.vibrate) navigator.vibrate(hit ? 16 : 26); } catch (e) { }
-    if (G.shoot.shots >= 5) {
-      G.shoot.done = true;
-      gStop();
-      const made = G.shoot.made;
-      const isNew = gSet('shoot', made);
-      gPaintBests();
-      const note = $('#gShootNote');
-      if (note) note.innerHTML = (isNew ? '🏆 <b>신기록!</b> ' : '') + '이번 기록 <b>' + made + '/5</b> · 최고 <b>' + GB.shoot + '/5</b> — '
-        + (made === 5 ? '완벽한 슛감!' : made >= 3 ? '좋습니다. 한 번 더!' : '타이밍을 조금만 더 노려 보세요.');
-      const btn = $('#gShootBtn');
-      if (btn) { btn.textContent = '다시 도전'; btn.onclick = null; }
-    }
+  function setBest(id, v) {
+    const cur = bestOf(id);
+    if (!betterThan(id, v, cur)) return false;
+    GB[id] = v; saveBest(); return true;
   }
 
-  /* ---------- ② 5인 드래프트 vs AI ---------- */
-  function gDraftPool() {
-    const pool = [];
-    ((DATA && DATA.members) || []).forEach(function (m) { pool.push({ name: m.name, rate: m.rate }); });
-    ((DATA && DATA.outsiders) || []).forEach(function (m) { if (m.rate != null) pool.push({ name: m.name, rate: m.rate }); });
-    pool.forEach(function (p) { p.pos = (typeof posTokens === 'function' ? posTokens(p.name) : []) || []; });
-    return pool.filter(function (p) { return p.rate != null; });
-  }
-  /* 포지션 밸런스 — 가드(PG·SG)와 포워드/센터(SF·PF·C)가 둘 다 있고 한쪽에 몰리지 않은 정도 */
-  function gDraftBal(list) {
-    const by = {};
-    gDraftPool().forEach(function (p) { by[p.name] = p.pos || []; });
-    let g = 0, b = 0;
-    (list || []).forEach(function (n) {
-      const toks = by[n] || [];
-      const mg = toks.indexOf('PG') >= 0 || toks.indexOf('SG') >= 0;
-      const mb = toks.indexOf('SF') >= 0 || toks.indexOf('PF') >= 0 || toks.indexOf('C') >= 0;
-      if (mg && !mb) g++; else if (mb && !mg) b++; else { g += 0.5; b += 0.5; }
-    });
-    let sc = 0;
-    if (g > 0) sc += 1;
-    if (b > 0) sc += 1;
-    if (g >= 4) sc -= 1;
-    if (b >= 4) sc -= 1;
-    return sc;   /* -1 ~ 2 */
-  }
-  function gDraft() {
-    gStop();
-    const pool = gDraftPool();
-    G.draft = { pool: pool, mine: [], ai: [], round: 0, done: false };
-    gDraftPaint();
-  }
-  function gDraftOffers() {
-    const d = G.draft;
-    const left = d.pool.filter(function (p) { return d.mine.indexOf(p.name) < 0 && d.ai.indexOf(p.name) < 0; });
-    return gShuffle(left.slice()).slice(0, 5);
-  }
-  function gDraftPaint() {
-    const d = G.draft;
-    if (!d) return;
-    const offers = d.done ? [] : gDraftOffers();
-    G.draft.offers = offers;
-    const myAvg = gAvg(d.mine), aiAvg = gAvg(d.ai);
-    let h = '<div class="gph"><b>🃏 5인 드래프트 vs AI</b><span class="gps" id="gDraftRun">' + d.round + '/5</span></div>'
-      + '<p class="gl">한 명씩 골라 5인 팀을 만드세요. AI는 남은 선수 중 <b>승률 + 비어 있는 포지션</b>을 함께 보고 가져가고, 결과에는 <b>포지션 밸런스</b>까지 반영됩니다.</p>'
-      + '<div class="gsel" id="gDraftMine">' + (d.mine.length ? d.mine.map(function (n) { return '<b>' + esc(n) + '</b>'; }).join('') : '<span style="font-size:10.5px;color:var(--tx3);font-weight:800">아직 고른 선수가 없습니다</span>') + '</div>';
-    if (!d.done) {
-      h += '<div class="ggrid" id="gDraftOffers">' + offers.map(function (p) {
-        return '<button type="button" data-gdraft="' + esc(p.name) + '">' + esc(p.name) + ' <span style="color:var(--tx3);font-weight:900">' + p.rate.toFixed(1) + '%</span></button>';
-      }).join('') + '</div>';
-      h += '<div class="gvs"><div><b>내 팀 평균</b><span id="gMyAvg">' + (d.mine.length ? myAvg.toFixed(1) + '%' : '–') + '</span></div>'
-        + '<div><b>AI 팀 평균</b><span id="gAiAvg">' + (d.ai.length ? aiAvg.toFixed(1) + '%' : '–') + '</span></div></div>';
-    } else {
-      h += gDraftResultHtml();
-    }
-    gPane(h);
-  }
-  function gAvg(list) {
-    if (!list || !list.length) return NaN;
-    const pool = gDraftPool();
-    const by = {};
-    pool.forEach(function (p) { by[p.name] = p.rate; });
-    let s = 0;
-    list.forEach(function (n) { s += (by[n] == null ? 50 : by[n]); });
-    return s / list.length;
-  }
-  function gDraftPick(name) {
-    const d = G.draft;
-    if (!d || d.done) return;
-    if (d.mine.indexOf(name) >= 0 || d.ai.indexOf(name) >= 0) return;
-    d.mine.push(name);
-    /* AI 차례 — 남은 선수 중 승률 + '비어 있는 포지션' 가점으로 고릅니다 */
-    const left = d.pool.filter(function (p) { return d.mine.indexOf(p.name) < 0 && d.ai.indexOf(p.name) < 0; });
-    const byName = {};
-    d.pool.forEach(function (p) { byName[p.name] = p; });
-    let aiG = 0, aiB = 0;
-    d.ai.forEach(function (n) {
-      const t = (byName[n] || {}).pos || [];
-      if (t.indexOf('PG') >= 0 || t.indexOf('SG') >= 0) aiG++;
-      if (t.indexOf('SF') >= 0 || t.indexOf('PF') >= 0 || t.indexOf('C') >= 0) aiB++;
-    });
-    const needG = aiG < 2, needB = aiB < 2;
-    function gDraftBonus(p) {
-      let b = 0;
-      const t = p.pos || [];
-      if (needG && (t.indexOf('PG') >= 0 || t.indexOf('SG') >= 0)) b += 6;
-      if (needB && (t.indexOf('SF') >= 0 || t.indexOf('PF') >= 0 || t.indexOf('C') >= 0)) b += 6;
-      return b;
-    }
-    left.sort(function (a, b) { return (b.rate + gDraftBonus(b)) - (a.rate + gDraftBonus(a)); });
-    if (left.length) d.ai.push(left[0].name);
-    d.round = d.mine.length;
-    if (d.round >= 5) { d.done = true; gDraftFinish(); }
-    gDraftPaint();
-  }
-  function gDraftResultHtml() {
-    const d = G.draft;
-    return '<div class="gvs"><div><b>내 팀</b><span>' + d.mine.map(function (n) { return esc(n); }).join(', ') + '</span></div>'
-      + '<div><b>AI 팀</b><span>' + d.ai.map(function (n) { return esc(n); }).join(', ') + '</span></div></div>'
-      + '<p class="gnote" id="gDraftNote"></p>';
-  }
-  function gDraftFinish() {
-    const d = G.draft;
-    const my = gAvg(d.mine), ai = gAvg(d.ai);
-    const myBal = gDraftBal(d.mine), aiBal = gDraftBal(d.ai);
-    const p = 1 / (1 + Math.exp(-((my - ai) / 7 + (myBal - aiBal) * 0.22)));
-    let wins = 0;
-    for (let i = 0; i < 20; i++) if (Math.random() < p) wins++;
-    d.wins = wins;
-    const isNew = gSet('draft', wins);
-    gPaintBests();
-    setTimeout(function () {
-      if (cur !== 'draft' || G.draft !== d) return;
-      const note = $('#gDraftNote');
-      if (!note) return;
-      note.innerHTML = (isNew ? '🏆 <b>신기록!</b> ' : '')
-        + '내 팀 평균 <b>' + my.toFixed(1) + '%</b> · AI <b>' + ai.toFixed(1) + '%</b>'
-        + ' · 포지션 밸런스 <b>' + (myBal > aiBal ? '내 팀 우위' : myBal < aiBal ? 'AI 우위' : '동률') + '</b>'
-        + ' → 예상 승률 <b>' + (p * 100).toFixed(1) + '%</b><br>'
-        + '20경기 시뮬레이션 결과 <b>' + wins + '승 ' + (20 - wins) + '패</b> · 최고 <b>' + GB.draft + '승</b>'
-        + '<br><span style="color:var(--tx3);font-weight:700">다시 하려면 위 버튼을 눌러 새 드래프트를 시작하세요.</span>';
-    }, 30);
-  }
-
-  /* ---------- ③ 우리 팀 기록 퀴즈 ---------- */
-  function gQuizPool() {
-    const out = [];
-    const wks = ((DATA && DATA.weeks) || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-    wks.slice(0, 12).forEach(function (wk) {
-      const sh = (wk.sheets || [])[0];
-      if (!sh) return;
-      const gone = (sh.games || []).filter(function (g) { return g.as_ != null && g.bs != null; })[0];
-      const st = (sh.standings || []).filter(function (s) { return (s.w + s.d + s.l) > 0; });
-      if (gone) {
-        const right = gone.as_ + ' : ' + gone.bs;
-        const opts = [right];
-        const base = Math.abs(gone.as_ - gone.bs) || 3;
-        [1, 2, 3].forEach(function (k) {
-          const delta = base * k;
-          opts.push((gone.as_ + delta) + ' : ' + gone.bs, gone.as_ + ' : ' + (gone.bs + delta));
-        });
-        out.push({
-          q: wk.date.slice(5).replace('-', '.') + ' ' + wk.type + ' — <b>' + gone.a + ' vs ' + gone.b + '</b> 스코어는?',
-          a: right, opts: gShuffle(opts.slice(0, 4))
-        });
-      }
-      if (st.length >= 2) {
-        const top = st.slice().sort(function (a, b) { return (b.w - a.w) || (b.d - a.d) || (b.diff - a.diff); })[0];
-        const others = st.filter(function (s) { return s.team !== top.team; }).map(function (s) { return s.team; });
-        const decoy = ['형광', '블랙', '레드', '화이트', '백업'];
-        let opts = [top.team].concat(others);
-        decoy.forEach(function (t) { if (opts.length < 4 && opts.indexOf(t) < 0) opts.push(t); });
-        out.push({
-          q: wk.date.slice(5).replace('-', '.') + ' ' + wk.type + ' — 팀 성적 1위는?',
-          a: top.team, opts: gShuffle(opts.slice(0, 4))
-        });
-      }
-    });
-    const mem = ((DATA && DATA.members) || []).slice().sort(function (a, b) { return b.rate - a.rate; });
-    if (mem.length >= 4) {
-      out.push({ q: '시즌 누적 승률 1위 선수는?', a: mem[0].name, opts: gShuffle([mem[0].name, mem[1].name, mem[2].name, mem[3].name]) });
-      const byW = mem.slice().sort(function (a, b) { return b.w - a.w; });
-      out.push({ q: '정규 순위 안에서 <b>최다승</b> 선수는?', a: byW[0].name, opts: gShuffle([byW[0].name, byW[1].name, byW[2].name, byW[3].name]) });
-    }
-    const hl = (DATA && DATA.highlight) || null;
-    if (hl && hl.mostWeeks) {
-      const names = mem.slice(0, 8).map(function (m) { return m.name; });
-      out.push({ q: '이번 시즌 <b>최다 참여</b> 선수는?', a: hl.mostWeeks.name, opts: gShuffle([hl.mostWeeks.name].concat(gShuffle(names.filter(function (n) { return n !== hl.mostWeeks.name; })).slice(0, 3))) });
-    }
+  /* ---------- 정회원 명단 ---------- */
+  function regularNames() {
+    const out = [], seen = new Set();
+    const push = n => { if (n && !seen.has(n)) { seen.add(n); out.push(n); } };
+    ((DATA && DATA.members) || []).forEach(m => push(m.name));
+    ((DATA && DATA.outsiders) || []).forEach(m => push(m.name));
+    ((DATA && DATA.absent) || []).forEach(n => push(typeof n === 'string' ? n : n && n.name));
     return out;
   }
-  function gQuiz() {
-    gStop();
-    const pool = gShuffle(gQuizPool()).slice(0, 5);
-    G.quiz = { list: pool, i: 0, correct: 0, done: false };
-    gQuizPaint();
+  function playerRate(n) {
+    let p = ((DATA && DATA.members) || []).concat((DATA && DATA.outsiders) || []).filter(x => x.name === n)[0];
+    return p ? p.rate : null;
   }
-  function gQuizPaint() {
-    const q = G.quiz;
-    if (!q) return;
-    if (!q.list.length) { gPane('<p class="gl">퀴즈를 만들 기록이 부족합니다.</p>'); return; }
-    if (q.done) {
-      const isNew = gSet('quiz', q.correct);
-      gPaintBests();
-      gPane('<div class="gph"><b>🧠 우리 팀 기록 퀴즈</b><span class="gps">' + q.correct + '/5</span></div>'
-        + '<p class="gnote">' + (isNew ? '🏆 <b>신기록!</b> ' : '') + '정답 <b>' + q.correct + '/5</b> · 최고 <b>' + GB.quiz + '/5</b> — '
-        + (q.correct === 5 ? '기록 담당자 인정!' : q.correct >= 3 ? '팀을 잘 알고 있네요.' : '주간 결과를 다시 훑어 보세요.') + '</p>'
-        + '<button type="button" class="gbtn ghost" data-gquiz="again">다시 풀기</button>');
+
+  /* ---------- 화면 ---------- */
+  function head(title, sub) {
+    return '<div class="gxh"><button type="button" class="gxb" data-gxback="1" aria-label="게임 목록으로">‹ 목록</button>'
+      + '<b>' + esc2(title) + '</b>' + (sub ? '<span class="gxs">' + esc2(sub) + '</span>' : '') + '</div>';
+  }
+  function hub() {
+    stopAll();
+    GX = { view: 'hub', mode: (GX && GX.mode) || 'solo', sel: (GX && GX.sel) || [], results: {}, turn: 0, game: null };
+    paintHub();
+  }
+  function paintHub() {
+    const mode = GX.mode;
+    let h = '<div class="gxtabs" role="tablist" aria-label="게임 모드">'
+      + '<button type="button" role="tab" data-gxmode="solo" aria-pressed="' + (mode === 'solo') + '">개인전</button>'
+      + '<button type="button" role="tab" data-gxmode="team" aria-pressed="' + (mode === 'team') + '">팀전 (이벤트)</button></div>'
+      + '<p class="gxlede">' + (mode === 'solo'
+        ? '혼자 플레이하고 최고 기록을 남깁니다. 결과는 이 기기에만 저장됩니다.'
+        : '팀 <b>정회원</b>만 골라 순서대로 겨루고 1등부터 순위표를 만듭니다. 동점자가 나오면 <b>2차전</b>으로 최종 순위를 정합니다.') + '</p>';
+    if (mode === 'team') {
+      h += '<div class="gxsel"><div class="gxselh"><b>참가 인원</b><span>' + GX.sel.length + '명 선택</span>'
+        + '<button type="button" class="gxmini" data-gxselall="1">정회원 전체</button>'
+        + '<button type="button" class="gxmini" data-gxselnone="1">선택 초기화</button></div>'
+        + '<div class="gxchips">' + regularNames().map(n =>
+          '<button type="button" class="gxchip' + (GX.sel.indexOf(n) >= 0 ? ' on' : '') + '" data-gxsel="' + esc2(n) + '">' + esc2(n) + '</button>').join('')
+        + '</div></div>';
+    }
+    h += '<div class="gxgrid">' + GAMES.map(g => {
+      const b = bestOf(g.id);
+      return '<button type="button" class="gxtile" data-gxgame="' + g.id + '">'
+        + '<span class="gxi">' + g.ico + '</span><b>' + g.name + '</b><span class="gxd">' + g.desc + '</span>'
+        + '<em class="gxr">' + (b == null ? '최고 기록 없음' : '최고 ' + fmtScore(g.id, b)) + '</em></button>';
+    }).join('') + '</div>'
+      + '<button type="button" class="gxshare" data-gxshare="1">🏆 내 기록 카톡 복사</button>';
+    BODY.innerHTML = h;
+  }
+
+  function setup(gameId) {
+    GX.game = gameId;
+    GX.view = 'setup';
+    if (GX.mode === 'solo') return startGame();
+    const g = gOf(gameId);
+    BODY.innerHTML = head(g.ico + ' ' + g.name, '팀전') 
+      + '<p class="gxlede">참가할 <b>정회원</b>을 순서대로 고르세요(2~8명). 고른 순서대로 한 명씩 플레이하고, 마지막에 순위표를 만듭니다.</p>'
+      + '<div class="gxchips">' + regularNames().map(n =>
+        '<button type="button" class="gxchip' + (GX.sel.indexOf(n) >= 0 ? ' on' : '') + '" data-gxsel="' + esc2(n) + '">' + esc2(n) + '</button>').join('') + '</div>'
+      + '<p class="gxnote" id="gxSetupNote">' + (GX.sel.length ? GX.sel.join(' → ') : '아직 고른 선수가 없습니다') + '</p>'
+      + '<button type="button" class="gxstart" data-gxstart="1"' + (GX.sel.length >= 2 ? '' : ' disabled') + '>'
+      + (GX.sel.length >= 2 ? '시작 · ' + GX.sel.length + '명' : '2명 이상 선택') + '</button>';
+  }
+
+  function startGame() {
+    GX.view = 'play';
+    GX.results = GX.results || {};
+    GX.turn = 0;
+    paintTurn();
+  }
+  function paintTurn() {
+    const who = GX.mode === 'team' ? GX.sel[GX.turn] : null;
+    GX.turnWho = who;
+    const g = gOf(GX.game);
+    const sub = GX.mode === 'team' ? (GX.turn + 1) + '/' + GX.sel.length + ' · ' + who : null;
+    const wrap = document.createElement('div');
+    wrap.className = 'gxplay';
+    wrap.innerHTML = head(g.ico + ' ' + g.name, sub) + '<div id="gxStage"></div>';
+    BODY.innerHTML = '';
+    BODY.appendChild(wrap);
+    const stage = $g('#gxStage');
+    if (GX.game === 'shoot') gxShoot(stage);
+    else if (GX.game === 'buzzer') gxBuzzer(stage);
+    else if (GX.game === 'rush') gxRush(stage);
+    else if (GX.game === 'arcade') gxArcade(stage);
+    else if (GX.game === 'draft') gxDraft(stage);
+    else if (GX.game === 'quiz') gxQuiz(stage);
+    else if (GX.game === 'reflex') gxReflex(stage);
+  }
+  function finishTurn(score) {
+    const id = GX.game;
+    if (GX.mode === 'solo') {
+      const rec = setBest(id, score);
+      const b = bestOf(id);
+      const g = gOf(id);
+      BODY.innerHTML = head(g.ico + ' ' + g.name, '개인전 결과')
+        + '<div class="gxres"><b class="gxbig">' + esc2(fmtScore(id, score)) + '</b>'
+        + (rec ? '<em class="gxnew">🏆 신기록!</em>' : '<em>최고 ' + esc2(fmtScore(id, b)) + '</em>') + '</div>'
+        + '<button type="button" class="gxstart" data-gxagain="1">다시 도전</button>'
+        + '<button type="button" class="gxghost" data-gxhub="1">다른 게임 고르기</button>'
+        + '<button type="button" class="gxshare" data-gxshare="1">🏆 기록 카톡 복사</button>';
       return;
     }
-    const item = q.list[q.i];
-    gPane('<div class="gph"><b>🧠 우리 팀 기록 퀴즈</b><span class="gps">' + (q.i + 1) + '/5</span></div>'
-      + '<p class="gl">' + item.q + '</p>'
-      + '<div class="ggrid" id="gQuizOpts">' + item.opts.map(function (o) {
-        return '<button type="button" data-gquiz="' + esc(o) + '">' + esc(o) + '</button>';
-      }).join('') + '</div>'
-      + '<p class="gnote" id="gQuizNote"></p>');
+    GX.results[GX.turnWho] = score;
+    GX.turn++;
+    if (GX.turn < GX.sel.length) {
+      BODY.innerHTML = head(gOf(id).ico + ' ' + gOf(id).name, '다음 선수')
+        + '<div class="gxres"><b>' + esc2(GX.turnWho) + ' · ' + esc2(fmtScore(id, score)) + '</b>'
+        + '<span>다음은 <b>' + esc2(GX.sel[GX.turn]) + '</b> 차례입니다</span></div>'
+        + '<button type="button" class="gxstart" data-gxnext="1">' + esc2(GX.sel[GX.turn]) + ' 시작</button>';
+      return;
+    }
+    if (GX.tieMode) { endTieBreak(); return; }
+    paintRanking(null);
   }
-  function gQuizAnswer(v) {
-    const q = G.quiz;
-    if (!q || q.done) return;
-    const item = q.list[q.i];
-    const ok = v === item.a;
-    if (ok) q.correct++;
-    const btns = $$('#gQuizOpts button');
-    btns.forEach(function (b) {
-      b.disabled = true;
-      const t = b.getAttribute('data-gquiz');
-      if (t === item.a) b.classList.add('ok');
-      else if (t === v) b.classList.add('no');
+  function paintRanking(tiedNames) {
+    const id = GX.game, g = gOf(id);
+    const rows = GX.sel.map(n => ({ name: n, score: GX.results[n] }))
+      .filter(r => r.score != null)
+      .sort((a, b) => g.better > 0 ? b.score - a.score : a.score - b.score);
+    const tied = [];
+    rows.forEach((r, i) => {
+      if (i > 0 && r.score === rows[i - 1].score) tied.push(r.name);
     });
-    const note = $('#gQuizNote');
-    if (note) note.textContent = ok ? '정답입니다!' : '정답은 ' + item.a;
-    setTimeout(function () {
-      if (!G.quiz || G.quiz !== q || cur !== 'quiz') return;
-      q.i++;
-      if (q.i >= q.list.length) { q.done = true; gQuizPaint(); }
-      else gQuizPaint();
-    }, 900);
+    if (rows.length > 1 && rows[0].score === rows[1].score) tied.unshift(rows[0].name);
+    const tieSet = Array.from(new Set(tied));
+    GX.tiedNames = tieSet;
+    let h = head(g.ico + ' ' + g.name, '팀전 결과')
+      + '<div class="gxrank"><div class="gxrh"><span>#</span><span>선수</span><span>기록</span></div>'
+      + rows.map((r, i) => {
+        const same = i > 0 && r.score === rows[i - 1].score;
+        const pos = same ? rows.findIndex(x => x.score === r.score) + 1 : i + 1;
+        return '<div class="gxrr' + (pos === 1 ? ' top' : '') + '"><span>' + (same ? '=' + pos : pos) + '</span><span>' + esc2(r.name) + '</span><span>' + esc2(fmtScore(id, r.score)) + '</span></div>';
+      }).join('') + '</div>';
+    if (tieSet.length >= 2 && !GX.tieDone) {
+      h += '<p class="gxnote">🤝 동점자: <b>' + tieSet.map(esc2).join(', ') + '</b> — 2차전으로 최종 순위를 정하세요.</p>'
+        + '<button type="button" class="gxstart" data-gxtie="1">동점자 2차전 (' + tieSet.length + '명)</button>';
+    }
+    h += '<button type="button" class="gxghost" data-gxhub="1">다른 게임 고르기</button>'
+      + '<button type="button" class="gxshare" data-gxshare="1">🏆 결과 카톡 복사</button>';
+    BODY.innerHTML = h;
+  }
+  function startTieBreak() {
+    const tied = (GX.tiedNames || []).slice();
+    if (tied.length < 2) return;
+    GX.selBackup = GX.sel.slice();
+    GX.sel = tied;
+    GX.resultsBackup = Object.assign({}, GX.results);
+    GX.results = {};
+    GX.turn = 0;
+    GX.tieMode = true;
+    startGame();
+  }
+  function endTieBreak() {
+    /* 2차전 결과를 1차전에 합쳐 최종 순위를 만듭니다(동점자는 2차전 기록으로 확정) */
+    const merged = Object.assign({}, GX.resultsBackup, GX.results);
+    GX.sel = GX.selBackup.slice();
+    GX.results = merged;
+    GX.tieMode = false;
+    GX.tieDone = true;
+    paintRanking(null);
+    GX.tieDone = false;
   }
 
-  /* ---------- ④ 30초 패스·블록 ---------- */
-  function gReflex() {
-    gStop();
-    G.reflex = { t: 30, score: 0, hits: 0, blocks: 0, done: false, tgt: null };
-    gPane('<div class="gph"><b>⚡ 30초 패스·블록</b><span class="gps"><span class="gtimer" id="gTimer">30.0</span>초</span></div>'
-      + '<p class="gl">파란 <b>패스</b>를 누르면 +1, 빨간 <b>블록</b>을 누르면 −1. 30초 동안 최대한 많이!</p>'
-      + '<div class="gpad" id="gPad"></div>'
-      + '<p class="gnote" id="gReflexNote">준비… 시작합니다!</p>');
+  /* ---------- ① 타이밍 3점·자유투 ---------- */
+  function gxShoot(stage) {
+    const team = GX.mode === 'team';
+    const conf = team
+      ? { shots: 7, half: 0.038, speed: 1.25, label: '3점슛', zone: [0.3 + Math.random() * 0.4, 0.038] }
+      : { shots: 5, half: 0.055, speed: 0.95, label: '3점슛', zone: [0.3 + Math.random() * 0.4, 0.055] };
+    const S = { shots: 0, made: 0, pin: 0, dir: 1, last: 0, conf, zone: conf.zone, done: false, marks: [] };
+    GX.live = S;
+    stage.innerHTML = '<div class="gxph"><b>움직이는 바늘이 초록 존에 들어올 때 슛!</b><span id="gxRun">0/' + conf.shots + '</span></div>'
+      + '<div class="gxpsub"><button type="button" data-gxshootmode="three" aria-pressed="true">3점슛</button>'
+      + '<button type="button" data-gxshootmode="ft" aria-pressed="false">자유투</button>'
+      + (team ? '<span class="gxbadge">팀전 7구 · 좁은 존 · 빠른 바늘</span>' : '') + '</div>'
+      + '<div class="gxmeter"><div class="gxzone" id="gxZone"><b>정확</b></div><div class="gxpin" id="gxPin"></div></div>'
+      + '<button type="button" class="gxstart" id="gxShootBtn">슛!</button>'
+      + '<div class="gxmarks" id="gxMarks"></div><p class="gxnote" id="gxShootNote"></p>';
+    function paintZone() {
+      const z = $g('#gxZone'); if (!z) return;
+      z.style.left = ((S.zone[0] - S.zone[1]) * 100).toFixed(2) + '%';
+      z.style.width = (S.zone[1] * 200).toFixed(2) + '%';
+      const r = $g('#gxRun'); if (r) r.textContent = S.shots + '/' + conf.shots;
+    }
+    function paintMarks() {
+      const box = $g('#gxMarks'); if (!box) return;
+      let h = '';
+      for (let i = 0; i < conf.shots; i++) {
+        const r = S.marks[i];
+        h += '<span class="' + (r === 1 ? 'hit' : r === 0 ? 'miss' : '') + '"><i>' + (r === 1 ? '●' : r === 0 ? '✕' : '·') + '</i>' + (i + 1) + '</span>';
+      }
+      box.innerHTML = h;
+    }
+    function fire() {
+      if (S.done) return;
+      const hit = Math.abs(S.pin - S.zone[0]) <= S.zone[1];
+      S.marks[S.shots] = hit ? 1 : 0;
+      if (hit) S.made++;
+      S.shots++;
+      S.zone = [0.24 + Math.random() * 0.52, conf.half];
+      paintZone(); paintMarks();
+      try { if (navigator.vibrate) navigator.vibrate(hit ? 16 : 26); } catch (e) { }
+      if (S.shots >= conf.shots) {
+        S.done = true; cancelAnimationFrame(S.raf);
+        const note = $g('#gxShootNote');
+        if (note) note.innerHTML = '이번 기록 <b>' + S.made + '/' + conf.shots + '</b> — ' + (S.made === conf.shots ? '완벽한 슛감!' : S.made >= conf.shots - 2 ? '좋습니다!' : '타이밍을 조금만 더 노려 보세요.');
+        setTimeout(() => finishTurn(S.made), 700);
+      }
+    }
+    function step(t) {
+      if (!GX.live || GX.live !== S || S.done) return;
+      const dt = Math.min(0.05, (t - S.last) / 1000); S.last = t;
+      S.pin += S.dir * conf.speed * dt;
+      if (S.pin >= 1) { S.pin = 1; S.dir = -1; }
+      if (S.pin <= 0) { S.pin = 0; S.dir = 1; }
+      const pin = $g('#gxPin'); if (pin) pin.style.left = (S.pin * 100).toFixed(2) + '%';
+      S.raf = requestAnimationFrame(step);
+    }
+    stage.addEventListener('click', e => {
+      const b = e.target.closest('#gxShootBtn'); if (b) { fire(); return; }
+      const m = e.target.closest('[data-gxshootmode]');
+      if (m) {
+        const ft = m.getAttribute('data-gxshootmode') === 'ft';
+        conf.half = ft ? (team ? 0.075 : 0.105) : (team ? 0.038 : 0.055);
+        conf.speed = ft ? (team ? 0.85 : 0.62) : (team ? 1.25 : 0.95);
+        conf.label = ft ? '자유투' : '3점슛';
+        $$g('[data-gxshootmode]', stage).forEach(x => x.setAttribute('aria-pressed', String(x === m)));
+        S.zone = [S.zone[0], conf.half]; paintZone();
+        return;
+      }
+    });
+    paintZone(); paintMarks(); S.last = performance.now();
+    S.raf = requestAnimationFrame(step);
+  }
+
+  /* ---------- ② 버저비터 0.00초 ---------- */
+  function gxBuzzer(stage) {
+    const START = 5.0, HIDE = 2.0;
+    const S = { t0: 0, stop: null, done: false };
+    GX.live = S;
+    stage.innerHTML = '<div class="gxph"><b>샷클락을 0.00초에 가장 가깝게 멈추세요</b><span class="gxbadge">마지막 2초는 숨김</span></div>'
+      + '<p class="gxlede">5초에서 시작합니다. <b>2.00초 아래로 내려가면 시간이 보이지 않습니다</b> — 감으로 0.00초를 노리세요. 오차가 작을수록 좋습니다(0.01초 단위).</p>'
+      + '<div class="gxclock" id="gxClock">5.00</div>'
+      + '<button type="button" class="gxstart" id="gxBuzBtn">멈추기</button>'
+      + '<p class="gxnote" id="gxBuzNote">준비되면 멈추기!</p>';
+    const t0 = performance.now(); S.t0 = t0;
+    function tick() {
+      if (S.done) return;
+      const left = START - (performance.now() - t0) / 1000;
+      const el = $g('#gxClock');
+      if (el) {
+        if (left <= HIDE) { el.textContent = '─.──'; el.classList.add('hidden'); }
+        else el.textContent = left.toFixed(2);
+      }
+      if (left <= HIDE - 2.4) { stopNow(); return; }   /* 0.00 아래로 2.4초 더 지나면 자동 종료 */
+      S.raf = requestAnimationFrame(tick);
+    }
+    function stopNow() {
+      if (S.done) return;
+      S.done = true; cancelAnimationFrame(S.raf);
+      const left = START - (performance.now() - t0) / 1000;
+      const ms = Math.round(Math.abs(left) * 1000);
+      const el = $g('#gxClock'); if (el) { el.textContent = (left > 0 ? left.toFixed(2) : '0.00'); el.classList.remove('hidden'); }
+      const note = $g('#gxBuzNote');
+      if (note) note.innerHTML = '버저까지 <b>' + ms + 'ms</b> 차이 · ' + (ms <= 20 ? '완벽에 가깝습니다!' : ms <= 80 ? '좋은 감각!' : '한 번 더!');
+      const b = $g('#gxBuzBtn'); if (b) { b.disabled = true; b.textContent = '결과'; }
+      setTimeout(() => finishTurn(ms), 900);
+    }
+    stage.addEventListener('click', e => { if (e.target.closest('#gxBuzBtn')) stopNow(); });
+    S.raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- ③ 10초 속공 연타 ---------- */
+  function gxRush(stage) {
+    const S = { score: 0, taps: 0, bonus: 0, done: false };
+    GX.live = S;
+    stage.innerHTML = '<div class="gxph"><b>10초 동안 최대한 빠르게!</b><span class="gxtimer" id="gxRushT">10.0</span></div>'
+      + '<p class="gxlede">터치 1번 = 1점, <b>5연속 터치마다 보너스 +3</b>.</p>'
+      + '<button type="button" class="gxrushbtn" id="gxRushBtn">터치!</button>'
+      + '<div class="gxrushstat"><span>터치 <b id="gxRushTap">0</b></span><span>보너스 <b id="gxRushBonus">0</b></span><span>점수 <b id="gxRushScore">0</b></span></div>';
     const t0 = performance.now();
-    timer = setInterval(function () {
-      if (!G.reflex || G.reflex.done) return;
-      const left = Math.max(0, 30 - (performance.now() - t0) / 1000);
-      G.reflex.t = left;
-      const te = $('#gTimer');
-      if (te) te.textContent = left.toFixed(1);
-      if (left <= 0) gReflexEnd();
-    }, 100);
-    gReflexSpawn();
-  }
-  function gReflexSpawn() {
-    const pad = $('#gPad');
-    if (!pad || !G.reflex || G.reflex.done) return;
-    const isBlock = Math.random() < 0.32;
-    const x = 12 + Math.random() * 76, y = 14 + Math.random() * 72;
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'gtgt ' + (isBlock ? 'block' : 'pass');
-    el.style.left = x + '%';
-    el.style.top = y + '%';
-    el.setAttribute('data-greflex', isBlock ? 'block' : 'pass');
-    el.textContent = isBlock ? '블록' : '패스';
-    pad.appendChild(el);
-    G.reflex.tgt = el;
-    G.reflex.timer = setTimeout(function () {
-      if (!el.parentNode) return;
-      el.remove();
-      if (G.reflex && !G.reflex.done) setTimeout(gReflexSpawn, 120 + Math.random() * 260);
-    }, 1150 - Math.min(600, G.reflex.hits * 25));
-  }
-  function gReflexHit(kind, el) {
-    const R = G.reflex;
-    if (!R || R.done) return;
-    if (el && el.parentNode) el.remove();
-    if (kind === 'pass') { R.score += 1; R.hits++; }
-    else { R.score = Math.max(0, R.score - 1); R.blocks++; }
-    const note = $('#gReflexNote');
-    if (note) note.textContent = '패스 ' + R.hits + ' · 블록 ' + R.blocks + ' · 점수 ' + R.score;
-    try { if (navigator.vibrate) navigator.vibrate(kind === 'pass' ? 8 : 18); } catch (e) { }
-    if (R.tgt === el) R.tgt = null;
-    setTimeout(gReflexSpawn, 130 + Math.random() * 320);
-  }
-  function gReflexEnd() {
-    const R = G.reflex;
-    if (!R || R.done) return;
-    R.done = true;
-    gStop();
-    const isNew = gSet('reflex', R.score);
-    gPaintBests();
-    const pad = $('#gPad');
-    if (pad) pad.innerHTML = '';
-    const note = $('#gReflexNote');
-    if (note) note.innerHTML = (isNew ? '🏆 <b>신기록!</b> ' : '') + '30초 결과 <b>' + R.score + '점</b> (패스 ' + R.hits + ' · 블록 ' + R.blocks + ') · 최고 <b>' + GB.reflex + '점</b>';
+    function tick() {
+      if (S.done) return;
+      const left = Math.max(0, 10 - (performance.now() - t0) / 1000);
+      const t = $g('#gxRushT'); if (t) t.textContent = left.toFixed(1);
+      if (left <= 0) { S.done = true; cancelAnimationFrame(S.raf); setTimeout(() => finishTurn(S.score), 500); return; }
+      S.raf = requestAnimationFrame(tick);
+    }
+    stage.addEventListener('pointerdown', e => {
+      if (!e.target.closest('#gxRushBtn') || S.done) return;
+      e.preventDefault();
+      S.taps++; S.score++;
+      if (S.taps % 5 === 0) { S.bonus += 3; S.score += 3; }
+      $g('#gxRushTap').textContent = S.taps;
+      $g('#gxRushBonus').textContent = S.bonus;
+      $g('#gxRushScore').textContent = S.score;
+      try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { }
+    });
+    S.raf = requestAnimationFrame(tick);
   }
 
-  /* ---------- 공통 ---------- */
-  function gOpen(which) {
-    cur = which || cur || 'shoot';
-    $$('#gameHub button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-g') === cur ? 'true' : 'false'); });
-    gPaintBests();
-    if (cur === 'shoot') gShoot('three');
-    else if (cur === 'draft') gDraft();
-    else if (cur === 'quiz') gQuiz();
-    else if (cur === 'reflex') { gPane('<p class="gl">30초 반응속도 게임을 시작하려면 아래 버튼을 누르세요.</p><button type="button" class="gbtn" id="gReflexStart">시작</button>'); }
+  /* ---------- ④ 아케이드 콤보 슈팅 ---------- */
+  function gxArcade(stage) {
+    const team = GX.mode === 'team';
+    const duel = team && GX.sel.length === 2;
+    const SECS = duel ? 20 : 30;
+    const panels = duel ? ['A', 'B'] : ['A'];
+    stage.innerHTML = '<div class="gxph"><b>' + (duel ? '1:1 동시 대결 — 좌우에서 함께!' : '아케이드 콤보 슈팅') + '</b>'
+      + '<span class="gxtimer" id="gxArcT">' + SECS.toFixed(1) + '</span></div>'
+      + '<p class="gxlede">공을 <b>드래그해 림으로</b> 던지세요. 연속 성공은 콤보 <b>×2 · ×4</b>, 성공마다 <b>+200</b> 팝업.</p>'
+      + '<div class="gxarenas' + (duel ? ' duel' : '') + '" id="gxArenas">' + panels.map((p, i) =>
+        '<div class="gxarc" data-p="' + p + '"><canvas data-gxc="' + p + '"></canvas>'
+        + '<div class="gxarcHud"><span>' + (duel ? (GX.sel[i] || p) : '나') + '</span><b data-gxscore="' + p + '">0</b>'
+        + (duel ? '' : '<em>AI <b data-gxai>0</b></em>') + '</div></div>').join('') + '</div>'
+      + '<p class="gxnote" id="gxArcNote">' + (duel ? '두 선수가 각자 화면 절반을 잡고 동시에 슛을 던집니다(멀티터치).' : '30초 타임어택 · AI 봇과 점수 대결') + '</p>';
+    const states = {};
+    const t0 = performance.now();
+    let ai = 0;
+    panels.forEach((p, i) => { states[p] = arcInit(p, i, duel); });
+    function arcInit(p, idx, duelMode) {
+      const cv = $g('[data-gxc="' + p + '"]');
+      const st = { cv, ctx: null, score: 0, combo: 0, balls: [], drag: null, done: false, idx, duel: duelMode };
+      st.ctx = cv.getContext('2d');
+      const fit = () => {
+        const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.max(80, Math.round(r.width * dpr)); cv.height = Math.max(120, Math.round(r.height * dpr));
+        st.W = r.width; st.H = r.height; st.dpr = dpr;
+        const mir = idx === 1;   /* 1:1 대결 두 번째 선수는 좌우를 뒤집어 각자 자기 림으로 */
+        st.mir = mir;
+        st.hoop = { x: r.width * (mir ? 0.2 : 0.8), y: r.height * 0.24, r: Math.max(13, r.width * 0.05), dir: mir ? -1 : 1 };
+        st.ballHome = { x: r.width * (mir ? 0.78 : 0.22), y: r.height * 0.82, r: Math.max(10, r.width * 0.035) };
+        draw(st);
+      };
+      st.fit = fit;
+      setTimeout(fit, 30);
+      function pos(e) {
+        const r = cv.getBoundingClientRect();
+        return { x: (e.clientX - r.left), y: (e.clientY - r.top) };
+      }
+      cv.addEventListener('pointerdown', e => {
+        if (st.done) return;
+        e.preventDefault();
+        try { cv.setPointerCapture(e.pointerId); } catch (err) { }
+        const pt = pos(e);
+        st.drag = { id: e.pointerId, x0: pt.x, y0: pt.y, x: pt.x, y: pt.y };
+        draw(st);
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!st.drag || st.drag.id !== e.pointerId) return;
+        e.preventDefault();
+        const pt = pos(e); st.drag.x = pt.x; st.drag.y = pt.y;
+      });
+      cv.addEventListener('pointerup', e => {
+        if (!st.drag || st.drag.id !== e.pointerId) return;
+        const d = st.drag; st.drag = null;
+        const dx = d.x0 - d.x, dy = d.y0 - d.y;
+        const pw = Math.min(1, Math.hypot(dx, dy) / (st.W * 0.42));
+        if (pw < 0.08) { draw(st); return; }
+        const b = st.ballHome, hp = st.hoop;
+        const ideal = Math.atan2(hp.y - b.y, hp.x - b.x);
+        /* 림 쪽으로 밀어 던지는 스와이프와, 반대로 당겼다 놓는 슬링샷 둘 다 받아 줍니다 */
+        const angSwipe = Math.atan2(-dy, -dx), angPull = Math.atan2(dy, dx);
+        const norm = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+        const ang = Math.abs(norm(angSwipe - ideal)) <= Math.abs(norm(angPull - ideal)) ? angSwipe : angPull;
+        let err = ang - ideal;
+        while (err > Math.PI) err -= Math.PI * 2;
+        while (err < -Math.PI) err += Math.PI * 2;
+        const dist = Math.hypot(hp.x - b.x, hp.y - b.y);
+        const off = Math.tan(Math.max(-0.42, Math.min(0.42, err))) * dist * 0.85;
+        const tx = hp.x + off, ty = hp.y - 4;
+        const T = 0.62 + (1 - pw) * 0.12;
+        const GRAV = 1500;
+        st.balls.push({
+          x: b.x, y: b.y, vx: (tx - b.x) / T,
+          vy: (ty - b.y - 0.5 * GRAV * T * T) / T, scored: false, flight: 0
+        });
+      });
+      cv.addEventListener('pointercancel', () => { st.drag = null; });
+      return st;
+    }
+    function draw(st) {
+      const c = st.ctx, W = st.W, H = st.H, dpr = st.dpr;
+      if (!c || !W) return;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* 야간 아케이드 코트 배경 */
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#0b1020'); g.addColorStop(0.6, '#131a30'); g.addColorStop(1, '#1b2238');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(120,160,255,.18)'; c.lineWidth = 1;
+      for (let x = 0; x < W; x += 26) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y < H; y += 26) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      /* 코트 바닥 */
+      c.fillStyle = 'rgba(255,170,60,.10)';
+      c.fillRect(0, H * 0.86, W, H * 0.14);
+      /* 백보드·림 */
+      const hp = st.hoop;
+      c.fillStyle = 'rgba(220,235,255,.16)';
+      c.fillRect(hp.dir > 0 ? W - 6 : 0, hp.y - H * 0.09, 6, H * 0.18);
+      c.strokeStyle = '#ff9d3c'; c.lineWidth = Math.max(2, hp.r * 0.18);
+      c.beginPath(); c.arc(hp.x, hp.y, hp.r, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.22)';
+      c.beginPath(); c.moveTo(hp.x, hp.y + hp.r); c.lineTo(hp.x, hp.y + hp.r + H * 0.14); c.stroke();
+      /* 공 */
+      const b = st.ballHome;
+      if (!st.drag) {
+        c.fillStyle = '#e8621a';
+        c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(b.x - b.r, b.y); c.lineTo(b.x + b.r, b.y); c.stroke();
+      } else {
+        c.strokeStyle = 'rgba(255,209,102,.75)'; c.lineWidth = 2; c.setLineDash([5, 4]);
+        c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(st.drag.x, st.drag.y); c.stroke(); c.setLineDash([]);
+      }
+      st.balls.forEach(x => {
+        c.fillStyle = '#ffb347';
+        c.beginPath(); c.arc(x.x, x.y, b.r, 0, Math.PI * 2); c.fill();
+      });
+    }
+    function loop() {
+      const left = Math.max(0, SECS - (performance.now() - t0) / 1000);
+      const te = $g('#gxArcT'); if (te) te.textContent = left.toFixed(1);
+      if (!duel && Math.random() < 0.012 && left > 1) {
+        ai += 1 + Math.floor(Math.random() * 2);
+        const ae = $g('[data-gxai]'); if (ae) ae.textContent = ai;
+      }
+      panels.forEach(p => {
+        const st = states[p];
+        if (!st || !st.ctx) return;
+        const dt = 1 / 60;
+        st.balls.forEach(x => {
+          x.flight += dt;
+          x.vy += 1500 * dt;
+          x.x += x.vx * dt; x.y += x.vy * dt;
+          const hp = st.hoop;
+          const d = Math.hypot(x.x - hp.x, x.y - hp.y);
+          if (!x.scored && d < hp.r * 1.05 && x.vy > 0) {
+            x.scored = true;
+            st.combo++;
+            let pts = 2;
+            if (st.combo >= 4) pts = 8; else if (st.combo >= 2) pts = 4;
+            st.score += pts * 100;
+            st.pop = { x: hp.x, y: hp.y, t: performance.now(), txt: '+' + (pts * 100) + (st.combo >= 4 ? ' ×4' : st.combo >= 2 ? ' ×2' : '') };
+            const se = $g('[data-gxscore="' + p + '"]'); if (se) se.textContent = st.score;
+            try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) { }
+          }
+          if (x.y > st.H + 60 || x.x < -60 || x.x > st.W + 60) x.dead = true;
+          if (x.flight > 2.2) x.dead = true;
+        });
+        st.balls = st.balls.filter(x => !x.dead);
+        draw(st);
+        if (st.pop && Date.now() - st.pop.t < 700) {
+          const c = st.ctx;
+          c.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
+          c.fillStyle = 'rgba(255,209,102,' + (1 - (Date.now() - st.pop.t) / 700).toFixed(2) + ')';
+          c.font = '900 ' + Math.round(st.W * 0.055) + 'px system-ui,sans-serif';
+          c.textAlign = 'center';
+          c.fillText(st.pop.txt, st.pop.x, st.pop.y - st.H * 0.05 - (Date.now() - st.pop.t) / 12);
+        } else st.pop = null;
+      });
+      if (left <= 0) {
+        panels.forEach(p => { states[p].done = true; });
+        const A = states.A.score;
+        if (duel) {
+          const B = states.B ? states.B.score : 0;
+          finishArcade([{ name: GX.sel[0], score: A }, { name: GX.sel[1], score: B }]);
+        } else {
+          finishTurn(A);
+        }
+        return;
+      }
+      GX.live = { raf: requestAnimationFrame(loop) };
+    }
+    GX.live = { raf: requestAnimationFrame(loop) };
+    window.addEventListener('resize', () => panels.forEach(p => states[p].fit && states[p].fit()), { passive: true });
+    function finishArcade(list) {
+      /* 1:1 동시 대결 결과 — 두 사람 기록을 바로 순위표로 */
+      GX.results = GX.results || {};
+      list.forEach(r => { GX.results[r.name] = r.score; });
+      GX.sel = list.map(r => r.name);
+      GX.turn = GX.sel.length;
+      paintRanking(null);
+    }
+    GX.finishArcade = finishArcade;
   }
-  function gShare() {
-    const lines = ['[스텝백 미니게임 기록]'];
-    lines.push('🏀 타이밍 슛: ' + (GB.shoot == null ? '–' : GB.shoot + '/5'));
-    lines.push('🃏 5인 드래프트: ' + (GB.draft == null ? '–' : GB.draft + '승 ' + (20 - GB.draft) + '패'));
-    lines.push('🧠 기록 퀴즈: ' + (GB.quiz == null ? '–' : GB.quiz + '/5'));
-    lines.push('⚡ 30초 반응: ' + (GB.reflex == null ? '–' : GB.reflex + '점'));
-    copyText(lines.join('\n')).then(function (ok) {
-      const b = $('#gCopy');
-      if (!b) return;
-      const old = b.textContent;
-      b.textContent = ok ? '✅ 복사했습니다 · 카톡방에 붙여넣기' : '자동 복사가 막혔습니다 — 길게 눌러 복사해 주세요';
-      setTimeout(function () { b.textContent = old; }, 2200);
+
+  /* ---------- ⑤ 5인 드래프트 vs AI ---------- */
+  function gxDraft(stage) {
+    const pool = [];
+    ((DATA && DATA.members) || []).concat((DATA && DATA.outsiders) || [])
+      .forEach(m => { if (m.rate != null) pool.push({ name: m.name, rate: m.rate }); });
+    if (!pool.length) { stage.innerHTML = '<p class="gxnote">드래프트할 선수 기록이 없습니다.</p>'; return; }
+    const S = { pool, mine: [], ai: [], done: false };
+    GX.live = S;
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    function offers() {
+      const left = S.pool.filter(p => S.mine.indexOf(p.name) < 0 && S.ai.indexOf(p.name) < 0);
+      return shuffle(left.slice()).slice(0, 5);
+    }
+    function paint() {
+      const off = S.done ? [] : offers(); S.offers = off;
+      const avg = l => l.length ? l.reduce((a, n) => a + ((S.pool.filter(p => p.name === n)[0] || {}).rate || 50), 0) / l.length : NaN;
+      let h = '<div class="gxph"><b>한 명씩 골라 5인 팀을 만드세요</b><span>' + S.mine.length + '/5</span></div>'
+        + '<div class="gxsel">' + (S.mine.length ? S.mine.map(n => '<b>' + esc2(n) + '</b>').join('') : '<span class="gxnote">아직 고른 선수가 없습니다</span>') + '</div>';
+      if (!S.done) {
+        h += '<div class="gxoffers">' + off.map(p => '<button type="button" data-gxdraft="' + esc2(p.name) + '">' + esc2(p.name) + ' <span>' + p.rate.toFixed(1) + '%</span></button>').join('') + '</div>'
+          + '<div class="gxvs"><div><b>내 팀 평균</b><span>' + (S.mine.length ? avg(S.mine).toFixed(1) + '%' : '–') + '</span></div>'
+          + '<div><b>AI 평균</b><span>' + (S.ai.length ? avg(S.ai).toFixed(1) + '%' : '–') + '</span></div></div>';
+      } else {
+        h += '<div class="gxvs"><div><b>내 팀</b><span>' + S.mine.map(esc2).join(', ') + '</span></div><div><b>AI 팀</b><span>' + S.ai.map(esc2).join(', ') + '</span></div></div>'
+          + '<p class="gxnote">' + (S.note || '') + '</p>';
+      }
+      stage.innerHTML = h;
+    }
+    function pick(name) {
+      if (S.done) return;
+      if (S.mine.indexOf(name) >= 0 || S.ai.indexOf(name) >= 0) return;
+      S.mine.push(name);
+      const left = S.pool.filter(p => S.mine.indexOf(p.name) < 0 && S.ai.indexOf(p.name) < 0);
+      left.sort((a, b) => b.rate - a.rate);
+      if (left.length) S.ai.push(left[0].name);
+      if (S.mine.length >= 5) {
+        S.done = true;
+        const avg = l => l.reduce((a, n) => a + ((S.pool.filter(p => p.name === n)[0] || {}).rate || 50), 0) / l.length;
+        const p = 1 / (1 + Math.exp(-((avg(S.mine) - avg(S.ai)) / 7)));
+        let wins = 0; for (let i = 0; i < 20; i++) if (Math.random() < p) wins++;
+        S.note = '내 팀 ' + avg(S.mine).toFixed(1) + '% · AI ' + avg(S.ai).toFixed(1) + '% → 20경기 시뮬레이션 <b>' + wins + '승 ' + (20 - wins) + '패</b>';
+        paint();
+        setTimeout(() => finishTurn(wins), 1100);
+        return;
+      }
+      paint();
+    }
+    stage.addEventListener('click', e => {
+      const b = e.target.closest('[data-gxdraft]');
+      if (b) pick(b.getAttribute('data-gxdraft'));
     });
+    paint();
   }
-  const modal = $('#gameModal'), btn = $('#gameBtn');
-  if (!modal || !btn) return;
-  let lastFocus = null;
-  function gClose() {
-    gStop();
-    G = {};
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    const pane = $('#gamePane');
-    if (pane) pane.innerHTML = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+
+  /* ---------- ⑥ 우리 팀 기록 퀴즈 ---------- */
+  function gxQuiz(stage) {
+    const qs = [];
+    const wks = ((DATA && DATA.weeks) || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    wks.forEach(wk => {
+      const sh = (wk.sheets || [])[0];
+      if (!sh) return;
+      const g0 = (sh.games || []).filter(g => g.as_ != null && g.bs != null)[0];
+      if (g0) {
+        const right = g0.as_ + ' : ' + g0.bs;
+        const base = Math.abs(g0.as_ - g0.bs) || 3;
+        const opts = [right, (g0.as_ + base) + ' : ' + g0.bs, g0.as_ + ' : ' + (g0.bs + base), (g0.as_ - base) + ' : ' + g0.bs];
+        qs.push({ q: wk.date.slice(5).replace('-', '.') + ' ' + (wk.type || '') + ' — ' + g0.a + ' vs ' + g0.b + ' 스코어는?', a: right, opts: shuffle(opts) });
+      }
+      const st = (sh.standings || []).filter(s => (s.w + s.d + s.l) > 0);
+      if (st.length >= 2) {
+        const top = st.slice().sort((a, b) => (b.w - a.w) || (b.d - a.d))[0];
+        const opts = shuffle(Array.from(new Set([top.team].concat(st.map(s => s.team), ['형광', '블랙', '레드', '화이트'])))).slice(0, 4);
+        if (opts.indexOf(top.team) < 0) opts[0] = top.team;
+        qs.push({ q: wk.date.slice(5).replace('-', '.') + ' ' + (wk.type || '') + ' — 팀 성적 1위는?', a: top.team, opts });
+      }
+    });
+    const mem = ((DATA && DATA.members) || []).slice().sort((a, b) => b.rate - a.rate);
+    if (mem.length >= 4) {
+      qs.push({ q: '누적 승률 1위 선수는?', a: mem[0].name, opts: shuffle([mem[0].name, mem[1].name, mem[2].name, mem[3].name]) });
+    }
+    const list = shuffle(qs).slice(0, 5);
+    if (!list.length) { stage.innerHTML = '<p class="gxnote">퀴즈를 만들 기록이 부족합니다.</p>'; return; }
+    const S = { list, i: 0, correct: 0, done: false };
+    GX.live = S;
+    function paint() {
+      if (S.done) {
+        stage.innerHTML = '<div class="gxph"><b>결과</b><span>' + S.correct + '/5</span></div>'
+          + '<p class="gxnote">정답 <b>' + S.correct + '/5</b> — ' + (S.correct === 5 ? '기록 담당자 인정!' : S.correct >= 3 ? '팀을 잘 알고 있네요.' : '주간 결과를 다시 훑어 보세요.') + '</p>';
+        setTimeout(() => finishTurn(S.correct), 800);
+        return;
+      }
+      const it = S.list[S.i];
+      stage.innerHTML = '<div class="gxph"><b>' + esc2(it.q) + '</b><span>' + (S.i + 1) + '/5</span></div>'
+        + '<div class="gxopts">' + it.opts.map(o => '<button type="button" data-gxans="' + esc2(o) + '">' + esc2(o) + '</button>').join('') + '</div>'
+        + '<p class="gxnote" id="gxQNote"></p>';
+    }
+    stage.addEventListener('click', e => {
+      const b = e.target.closest('[data-gxans]');
+      if (!b || S.done) return;
+      const it = S.list[S.i], v = b.getAttribute('data-gxans');
+      const ok = v === it.a;
+      if (ok) S.correct++;
+      $$g('.gxopts button', stage).forEach(x => {
+        x.disabled = true;
+        if (x.getAttribute('data-gxans') === it.a) x.classList.add('ok');
+        else if (x === b) x.classList.add('no');
+      });
+      const n = $g('#gxQNote'); if (n) n.textContent = ok ? '정답입니다!' : '정답은 ' + it.a;
+      setTimeout(() => {
+        if (GX.live !== S) return;
+        S.i++;
+        if (S.i >= S.list.length) { S.done = true; paint(); } else paint();
+      }, 850);
+    });
+    paint();
   }
-  btn.addEventListener('click', function () {
-    lastFocus = document.activeElement;
-    modal.hidden = false;
+
+  /* ---------- ⑦ 30초 패스·블록 ---------- */
+  function gxReflex(stage) {
+    const S = { score: 0, hits: 0, blocks: 0, done: false, spawn: null };
+    GX.live = S;
+    stage.innerHTML = '<div class="gxph"><b>30초 패스·블록</b><span class="gxtimer" id="gxRefT">30.0</span></div>'
+      + '<p class="gxlede">파란 <b>패스</b> +1, 빨간 <b>블록</b> −1. 30초 동안 최대한 많이!</p>'
+      + '<div class="gxpad" id="gxPad"></div>'
+      + '<p class="gxnote" id="gxRefNote">준비… 시작합니다!</p>';
+    const pad = $g('#gxPad');
+    const t0 = performance.now();
+    function spawn() {
+      if (S.done || !pad) return;
+      const block = Math.random() < 0.32;
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'gxtgt ' + (block ? 'block' : 'pass');
+      el.textContent = block ? '블록' : '패스';
+      el.style.left = (12 + Math.random() * 74) + '%';
+      el.style.top = (14 + Math.random() * 68) + '%';
+      el.addEventListener('pointerdown', e => { e.preventDefault(); hit(block, el); });
+      pad.appendChild(el);
+      const life = Math.max(560, 1150 - S.hits * 25);
+      S.spawn = setTimeout(() => {
+        if (el.parentNode) el.remove();
+        if (!S.done) setTimeout(spawn, 130 + Math.random() * 250);
+      }, life);
+    }
+    function hit(block, el) {
+      if (S.done) return;
+      if (el && el.parentNode) el.remove();
+      if (block) { S.blocks++; S.score = Math.max(0, S.score - 1); } else { S.hits++; S.score++; }
+      const n = $g('#gxRefNote'); if (n) n.textContent = '패스 ' + S.hits + ' · 블록 ' + S.blocks + ' · 점수 ' + S.score;
+      try { if (navigator.vibrate) navigator.vibrate(block ? 18 : 8); } catch (e) { }
+      setTimeout(spawn, 120 + Math.random() * 300);
+    }
+    function tick() {
+      if (S.done) return;
+      const left = Math.max(0, 30 - (performance.now() - t0) / 1000);
+      const t = $g('#gxRefT'); if (t) t.textContent = left.toFixed(1);
+      if (left <= 0) {
+        S.done = true; clearTimeout(S.spawn);
+        if (pad) pad.innerHTML = '';
+        const n = $g('#gxRefNote'); if (n) n.innerHTML = '30초 결과 <b>' + S.score + '점</b> (패스 ' + S.hits + ' · 블록 ' + S.blocks + ')';
+        setTimeout(() => finishTurn(S.score), 800);
+        return;
+      }
+      S.raf = requestAnimationFrame(tick);
+    }
+    S.raf = requestAnimationFrame(tick);
+    spawn();
+  }
+
+  /* ---------- 공통 정지 ---------- */
+  function stopAll() {
+    const L = GX && GX.live;
+    if (L) {
+      try { if (L.raf) cancelAnimationFrame(L.raf); } catch (e) { }
+      try { if (L.spawn) clearTimeout(L.spawn); } catch (e) { }
+    }
+    if (GX) GX.live = null;
+  }
+
+  /* ---------- 카톡 복사 ---------- */
+  function shareText() {
+    const lines = ['[' + BRAND + ' 미니게임 기록]'];
+    if (GX && GX.view === 'play' && GX.game) {
+      const rst = GX.results || {};
+      const rows = Object.keys(rst).map(n => ({ n, s: rst[n] }));
+      if (rows.length) {
+        rows.sort((a, b) => gOf(GX.game).better > 0 ? b.s - a.s : a.s - b.s);
+        lines.push(gOf(GX.game).ico + ' ' + gOf(GX.game).name + ' — 팀전 결과');
+        rows.forEach((r, i) => lines.push('  ' + (i + 1) + '. ' + r.n + ' · ' + fmtScore(GX.game, r.s)));
+      }
+    }
+    GAMES.forEach(g => { const b = bestOf(g.id); if (b != null) lines.push(g.ico + ' ' + g.name + ': ' + fmtScore(g.id, b)); });
+    return lines.join('\n');
+  }
+  function doShare() {
+    const t = shareText();
+    const done = ok => {
+      BODY.insertAdjacentHTML('beforeend', '<p class="gxnote" id="gxCopyMsg">' + (ok ? '✅ 복사했습니다 · 카톡방에 붙여넣기' : '자동 복사가 막혔습니다 — 길게 눌러 복사해 주세요') + '</p>');
+      setTimeout(() => { const m = $g('#gxCopyMsg'); if (m) m.remove(); }, 2400);
+    };
+    try { copyText(t).then(done); } catch (e) { done(false); }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  MODAL.addEventListener('click', e => {
+    if (e.target.closest('[data-gclose],[data-gmclose],[data-gxclose]')) { closeAll(); return; }
+    if (!GX) return;
+    if (e.target.closest('[data-gxmode]')) { GX.mode = e.target.closest('[data-gxmode]').getAttribute('data-gxmode'); paintHub(); return; }
+    if (e.target.closest('[data-gxselall]')) { GX.sel = regularNames().slice(0, 8); paintHub(); return; }
+    if (e.target.closest('[data-gxselnone]')) { GX.sel = []; paintHub(); return; }
+    const sel = e.target.closest('[data-gxsel]');
+    if (sel) {
+      const n = sel.getAttribute('data-gxsel');
+      const i = GX.sel.indexOf(n);
+      if (i >= 0) GX.sel.splice(i, 1); else if (GX.sel.length < 8) GX.sel.push(n);
+      if (GX.view === 'setup') setup(GX.game); else paintHub();
+      return;
+    }
+    const g = e.target.closest('[data-gxgame]');
+    if (g) { setup(g.getAttribute('data-gxgame')); return; }
+    if (e.target.closest('[data-gxstart]')) { startGame(); return; }
+    if (e.target.closest('[data-gxnext]')) { paintTurn(); return; }
+    if (e.target.closest('[data-gxagain]')) { startGame(); return; }
+    if (e.target.closest('[data-gxhub]')) { hub(); return; }
+    if (e.target.closest('[data-gxback]')) {
+      if (GX.mode === 'team' && GX.view !== 'hub') { stopAll(); GX.view = 'setup'; setup(GX.game); return; }
+      hub(); return;
+    }
+    if (e.target.closest('[data-gxtie]')) { startTieBreak(); return; }
+    if (e.target.closest('[data-gxshare]')) { doShare(); return; }
+    if (e.target.closest('[data-gxclose]')) { closeAll(); return; }
+  });
+
+  function openAll() {
+    stopAll();
+    GX = { view: 'hub', mode: 'solo', sel: [], results: {}, turn: 0, game: null };
+    MODAL.hidden = false;
     document.body.style.overflow = 'hidden';
-    gOpen('');
-    const x = modal.querySelector('.x');
-    if (x) x.focus();
+    paintHub();
+  }
+  function closeAll() {
+    stopAll();
+    GX = null;
+    MODAL.hidden = true;
+    document.body.style.overflow = '';
+    BODY.innerHTML = '';
+  }
+  BTN.addEventListener('click', openAll);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !MODAL.hidden) closeAll();
   });
-  modal.addEventListener('click', function (e) {
-    if (e.target.closest('[data-gclose]')) { gClose(); return; }
-    const gb = e.target.closest('[data-g]');
-    if (gb) { gOpen(gb.getAttribute('data-g')); return; }
-    if (e.target.closest('#gShootBtn')) {
-      if (G.shoot && G.shoot.done) { gShoot(G.shoot.mode); return; }
-      gShootFire(); return;
-    }
-    const sm = e.target.closest('[data-gshoot]');
-    if (sm) { gShoot(sm.getAttribute('data-gshoot')); return; }
-    const dp = e.target.closest('[data-gdraft]');
-    if (dp) { gDraftPick(dp.getAttribute('data-gdraft')); return; }
-    const qz = e.target.closest('[data-gquiz]');
-    if (qz) {
-      if (qz.getAttribute('data-gquiz') === 'again') { gQuiz(); return; }
-      gQuizAnswer(qz.getAttribute('data-gquiz')); return;
-    }
-    if (e.target.closest('#gReflexStart')) { gReflex(); return; }
-    const rf = e.target.closest('[data-greflex]');
-    if (rf) { gReflexHit(rf.getAttribute('data-greflex'), rf); return; }
-    if (e.target.closest('#gCopy')) { gShare(); return; }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) gClose();
-  });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && !modal.hidden) { gStop(); }
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !MODAL.hidden) stopAll(); });
 })();
+
 
 /* ---------- 👀 방문자 카운터 (무료 카운터 API · 팀 ENC 와 분리) ----------
    · 팀 이름과 무관한 익명 네임스페이스 `sb-live-261129` — 복호화 데이터와도 완전히 분리.

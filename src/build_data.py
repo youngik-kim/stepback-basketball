@@ -503,6 +503,17 @@ h = dict(best=dict(name=best["name"], rate=best["rate"], w=best["w"], d=best["d"
          mostWeeks=dict(name=most_weeks["name"], weeks=most_weeks["weeks"]),
          perfect=perfect)
 
+# ---------------------------------------------------------------- 연도별 분기
+# weeks[].year · weeks[].weekNo — 연도별 보기(2026 · 전체 누적)의 기준값.
+# 새 해(2027 등) 기록이 들어오면 자동으로 years 에 추가되고 그 해 1주차부터 다시 셉니다.
+years = sorted({w["date"][:4] for w in weeks})
+_wk = {}
+for w in weeks:
+    y = w["date"][:4]
+    _wk[y] = _wk.get(y, 0) + 1
+    w["year"], w["weekNo"] = y, _wk[y]
+print("연도:", ", ".join(f"{y} {_wk[y]}주차" for y in years))
+
 data = dict(
     team="스텝백", teamEn="STEPBACK", venue="시흥 SH스포츠센터", day="일요일",
     period=dict(start=weeks[0]["date"], end=weeks[-1]["date"], weeks=len(weeks),
@@ -519,8 +530,10 @@ data = dict(
                             label=e["date"][5:7] + "." + e["date"][8:10] + " 경기" + (" " + e["tag"] if e["tag"] else ""),
                             rows=e["rows"]) for e in events]),
     highlight=h,
+    years=years,
     weeks=[dict(date=w["date"], type=w["type"], note=w["note"], sheets=w["sheets"],
-                youtube=w.get("youtube"), preview=previews.get(w["date"]))
+                youtube=w.get("youtube"), preview=previews.get(w["date"]),
+                year=w["year"], weekNo=w["weekNo"])
            for w in weeks],
     upcomingPreviews=upcoming,
 )

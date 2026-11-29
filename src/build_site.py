@@ -10,7 +10,7 @@
 배포물: index.html, robots.txt, .nojekyll
 절대 올리면 안 되는 파일: src/data.json(평문 명단), .entry-code(입장 코드)
 """
-import argparse, base64, hashlib, io, json, os, secrets, sys
+import argparse, base64, gzip, hashlib, io, json, os, secrets, sys
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -39,12 +39,15 @@ def get_code(arg):
 
 
 def encrypt(payload: dict, code: str) -> dict:
-    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    plain = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    # C) ENC 데이터 압축 — 암호화 전 gzip(브라우저 DecompressionStream 으로 해제)
+    raw = gzip.compress(plain, 9)
     salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
     key = hashlib.pbkdf2_hmac("sha256", code.encode("utf-8"), salt, ITER, dklen=32)
     ct = AESGCM(key).encrypt(iv, raw, None)
-    return {"v": 1, "kdf": "PBKDF2-SHA256", "iter": ITER, "cipher": "AES-GCM",
-            "salt": b64(salt), "iv": b64(iv), "ct": b64(ct)}
+    return {"v": 1, "kdf": "PBKDF2-SHA256", "iter": ITER, "cipher": "AES-GCM", "zip": "gzip",
+            "salt": b64(salt), "iv": b64(iv), "ct": b64(ct),
+            "raw": len(plain)}
 
 
 def main():

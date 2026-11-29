@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070a12">
+<title>🏆 스텝백 이벤트 · STEPBACK</title>
+<style>
+:root{
+  --bg:#070a12;--bg2:#0b1120;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
+  --tx:#eef3fa;--tx2:#a7b5c7;--tx3:#71819a;
+  --acc:#33e0c4;--gold:#ffd166;--green:#4ee39a;--red:#ff7b7b;
+  --lime:#8ef0bd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(900px 520px at 50% -10%,rgba(51,224,196,.14),transparent 62%),var(--bg);
+  color:var(--tx);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%;line-height:1.5;padding-bottom:34px}
+body.locked{overflow:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 0}
+a{color:inherit}
+/* ---------- 잠금 ---------- */
+.lock{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(760px 460px at 50% 8%,rgba(51,224,196,.16),transparent 64%),var(--bg)}
+.lock[hidden]{display:none}
+.lockcard{width:100%;max-width:360px;text-align:center;background:rgba(12,18,28,.92);border:1px solid var(--line2);
+  border-radius:20px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.lockcard.shake{animation:shk .32s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.leyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--acc);margin:0 0 6px}
+.lockcard h1{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.lockcard .sub{margin:0 0 16px;font-size:11.5px;color:var(--tx3);font-weight:700;line-height:1.55}
+.lockform{display:flex;gap:7px}
+.lockform input{flex:1 1 auto;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx);font-size:16px;font-weight:800;text-align:center;letter-spacing:.35em;padding:0 10px}
+.lockform input:focus{outline:none;border-color:rgba(51,224,196,.7);box-shadow:0 0 0 3px rgba(51,224,196,.16)}
+.lockform button{flex:0 0 auto;height:44px;padding:0 18px;border-radius:12px;border:0;
+  background:linear-gradient(96deg,#33e0c4,#8ef0bd);color:#04170f;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer}
+.lerr{min-height:16px;margin:10px 0 0;font-size:11px;font-weight:800;color:#ffb3b3}
+.lerr.ok{color:var(--lime)}
+.lfoot{margin:12px 0 0;font-size:10.5px;color:var(--tx3);font-weight:700;line-height:1.55}
+/* ---------- 헤더 ---------- */
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--tx2);font-size:11.5px;font-weight:900;
+  text-decoration:none}
+.back:active{transform:translateY(1px)}
+.top .when{margin-left:auto;font-size:10px;font-weight:800;color:var(--tx3)}
+h1.hero{margin:0 0 2px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900;margin-left:6px}
+.lede{margin:0 0 12px;font-size:11.5px;color:var(--tx2);font-weight:700;line-height:1.6;word-break:keep-all}
+/* ---------- 요약 ---------- */
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.sums div{padding:9px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center}
+.sums b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.sums span{font-size:9.5px;font-weight:800;color:var(--tx3)}
+.sums .gold b{color:var(--gold)}
+/* ---------- 랭킹 ---------- */
+.sec{margin:0 0 16px}
+.sech{display:flex;align-items:baseline;gap:7px;margin:0 0 8px}
+.sech h2{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+.sech .n{font-size:10.5px;font-weight:800;color:var(--tx3)}
+.rank{display:flex;flex-direction:column;gap:7px}
+.pr{border:1px solid var(--line);border-radius:14px;padding:10px 11px;background:var(--card)}
+.pr.top{border-color:rgba(255,209,102,.55);background:linear-gradient(180deg,rgba(255,209,102,.12),rgba(255,209,102,.03))}
+.pr .h{display:flex;align-items:center;gap:7px}
+.pr .rk{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;background:rgba(255,255,255,.08);color:var(--tx2)}
+.pr.top .rk{background:var(--gold);color:#20140a}
+.pr .nm{font-size:14px;font-weight:900}
+.pr .gd{font-size:10px;font-weight:800;color:var(--tx3);margin-left:2px}
+.pr .pt{margin-left:auto;font-size:14px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.pr .pt small{font-size:9.5px;color:var(--tx3);font-weight:800}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 0}
+.bdg{font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;border:1px solid}
+.bdg.w2{color:#ffb3b3;border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.12)}
+.bdg.cond{color:#ffe6a8;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.12)}
+.gauge{display:flex;gap:2px;margin:8px 0 0}
+.gauge i{flex:1 1 auto;height:5px;border-radius:2px;background:rgba(255,255,255,.09)}
+.gauge i.on{background:linear-gradient(90deg,#ffd166,#ffe6a8)}
+.pr .dt{font-size:10px;font-weight:800;color:var(--tx3);margin:6px 0 0}
+.pr .it{font-size:10.5px;font-weight:700;color:var(--tx2);margin:4px 0 0;line-height:1.55;word-break:keep-all}
+.pr .it b{color:var(--tx);font-weight:900}
+/* ---------- 0점 / 회차 / 규칙 ---------- */
+.zero{display:flex;flex-wrap:wrap;gap:5px}
+.zero span{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--tx2)}
+.zero span em{font-style:normal;color:var(--tx3)}
+.rd{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 6px;overflow:hidden}
+.rd summary{display:flex;align-items:center;gap:7px;padding:9px 11px;cursor:pointer;list-style:none;font-size:12px;font-weight:900}
+.rd summary::-webkit-details-marker{display:none}
+.rd summary .no{color:var(--gold)}
+.rd summary .kk{font-size:9.5px;font-weight:800;color:var(--tx3)}
+.rd summary .chev{margin-left:auto;color:var(--tx3);font-size:10px;transition:transform .15s}
+.rd[open] summary .chev{transform:rotate(180deg)}
+.rd .bd{padding:0 11px 10px;border-top:1px solid var(--line)}
+.win{display:flex;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:11px}
+.win:last-child{border-bottom:0}
+.win .p{flex:0 0 44px;font-weight:900;color:var(--acc);font-size:10px}
+.win .n{font-weight:900}
+.win .g{color:var(--tx2);font-weight:700}
+.win .s{margin-left:auto;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.rules{display:flex;flex-direction:column;gap:6px}
+.rule{display:flex;gap:8px;padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:11px;line-height:1.55}
+.rule .k{flex:0 0 auto;font-weight:900;color:var(--gold);font-size:11.5px}
+.rule .t{color:var(--tx2);font-weight:700;word-break:keep-all}
+.rule .t b{color:var(--tx)}
+.note{font-size:10px;color:var(--tx3);font-weight:700;line-height:1.6;margin:8px 0 0;word-break:keep-all}
+.share{width:100%;height:40px;border-radius:11px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);
+  color:#ffe6a8;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;margin:4px 0 14px}
+footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding:10px 0 0}
+</style>
+</head>
+<body class="locked">
+
+<div class="lock" id="lock">
+  <div class="lockcard" id="lockCard">
+    <div class="leyebrow">STEPBACK · EVENTS</div>
+    <h1>🏆 스텝백 이벤트</h1>
+    <p class="sub">공식 이벤트 누적 기록<br>팀 전용 · 입장 코드가 필요합니다</p>
+    <form class="lockform" id="lockForm" autocomplete="off" novalidate>
+      <label class="sr" for="code" style="position:absolute;left:-9999px">입장 코드</label>
+      <input id="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="입장 코드" autocomplete="off">
+      <button id="go" type="submit">입장하기</button>
+    </form>
+    <p class="lerr" id="lerr" role="alert" aria-live="polite"></p>
+    <p class="lfoot">메인 홈페이지에서 한 번 입장한 기기라면<br>다시 묻지 않고 바로 열립니다.</p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <a class="back" href="index.html">← 스텝백 홈으로</a>
+    <span class="when" id="when"></span>
+  </div>
+  <h1 class="hero">🏆 스텝백 이벤트<span class="en">EVENTS</span></h1>
+  <p class="lede" id="lede"></p>
+  <div class="sums" id="sums"></div>
+  <div class="sec">
+    <div class="sech"><h2>누적 순위</h2><span class="n" id="cntRank"></span></div>
+    <div class="rank" id="rank"></div>
+    <button type="button" class="share" id="shareBtn">🏆 순위 카톡 복사</button>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>0개 · 0점</h2><span class="n">다음 이벤트를 노립니다</span></div>
+    <div class="zero" id="zeros"></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>회차별 수상 내역</h2><span class="n" id="cntRounds"></span></div>
+    <div id="rounds"></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>공식 규칙</h2><span class="n">2026-11-23 개정</span></div>
+    <div class="rules" id="rules"></div>
+    <p class="note" id="foot"></p>
+  </div>
+  <footer>스텝백 · 시흥 SH스포츠센터 · 일요일<br>이 페이지의 기록은 팀 입장 코드로 암호화되어 있습니다.</footer>
+</div>
+
+<script>
+const ENC = {"v":1,"kdf":"PBKDF2-SHA256","iter":200000,"cipher":"AES-GCM","zip":"gzip","salt":"JRRGYHtyBRQuaw5dFKJBSA==","iv":"1fRyslmgxDwz7KPa","ct":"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","raw":6406};
+const LS_KEY = 'stepback-lock-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64buf = s => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+let FAILS = 0, DATA = null;
+
+function err(msg, ok) {
+  const el = $('#lerr');
+  el.textContent = msg || '';
+  el.className = 'lerr' + (ok ? ' ok' : '');
+}
+function shake(msg) {
+  const c = $('#lockCard');
+  c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  err(msg);
+  try { $('#code').select(); } catch (e) { }
+}
+async function deriveKey(pin) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64buf(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function inflate(buf) {
+  if (ENC.zip !== 'gzip') return buf;
+  if (typeof DecompressionStream === 'undefined') throw new Error('no-deflate');
+  const st = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(st).arrayBuffer());
+}
+async function decrypt(key) {
+  const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64buf(ENC.iv) }, key, b64buf(ENC.ct));
+  return JSON.parse(new TextDecoder().decode(await inflate(buf)));
+}
+async function trySaved() {
+  let saved = null;
+  try { saved = localStorage.getItem(LS_KEY); } catch (e) { }
+  if (!saved) return false;
+  try {
+    const key = await crypto.subtle.importKey('raw', b64buf(saved), { name: 'AES-GCM' }, true, ['decrypt']);
+    const d = await decrypt(key);
+    render(d); return true;
+  } catch (e) { return false; }
+}
+async function tryCode(pin) {
+  err('');
+  try {
+    const key = await deriveKey(pin);
+    const d = await decrypt(key);
+    render(d);
+    return true;
+  } catch (e) {
+    if (e && e.message === 'no-deflate') { err('이 브라우저에서는 열 수 없습니다 — 크롬·삼성 인터넷·사파리 최신 버전으로 열어 주세요.'); return false; }
+    FAILS++;
+    shake(FAILS >= 2 ? '제한된 공간입니다. 관리자에게 입장코드를 문의해 주세요.' : '입장 코드가 올바르지 않습니다. 단톡방 공지를 다시 확인해 주세요.');
+    return false;
+  }
+}
+
+function gauge(points, max) {
+  let h = '<div class="gauge">';
+  for (let i = 1; i <= max; i++) h += '<i class="' + (i <= points ? 'on' : '') + '"></i>';
+  return h + '</div>';
+}
+function render(d) {
+  DATA = d;
+  document.body.classList.remove('locked');
+  $('#lock').hidden = true;
+  $('#app').hidden = false;
+  $('#when').textContent = '기준 ' + d.updated.replace(/-/g, '.');
+  const t = d.total;
+  $('#lede').innerHTML = '카운트 적용은 <b>6회 대회(2026.03.01)</b>부터 — ' + esc(t.rounds) + ' · 총 <b>' + t.goods + '건</b> · 수상자 <b>' + t.players + '명</b> · 누적 <b>' + t.points + '점</b>. 최대 상품 수령 가능 총점은 <b>' + t.max + '점</b>입니다.';
+  $('#sums').innerHTML = [['선수', t.players + '명'], ['상품', t.goods + '건'], ['누적', t.points + '점'], ['상한', t.max + '점']]
+    .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+  $('#cntRank').textContent = d.players.length + '명 · 포인트 → 상품 수 → 1등 횟수 순';
+  $('#rank').innerHTML = d.players.map(p => {
+    const b = [];
+    if (p.limit === 'w2') b.push('<span class="bdg w2">' + esc(d.badges.w2) + '</span>');
+    if (p.limit === 'cond') b.push('<span class="bdg cond">' + esc(d.badges.cond) + '</span>');
+    return '<div class="pr' + (p.rank === 1 ? ' top' : '') + '">'
+      + '<div class="h"><span class="rk">' + p.rank + '</span><span class="nm">' + esc(p.name) + '</span>'
+      + '<span class="gd">상품 ' + p.goods + '개</span>'
+      + '<span class="pt">' + p.points + '<small>/' + d.total.max + '점</small></span></div>'
+      + (b.length ? '<div class="badges">' + b.join('') + '</div>' : '')
+      + gauge(p.points, d.total.max)
+      + '<div class="dt">' + esc(p.detail) + '</div>'
+      + '<div class="it">' + p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') + '</div></div>';
+  }).join('');
+  $('#zeros').innerHTML = d.zeros.map(z => '<span>' + esc(z.name) + ' <em>' + esc(z.cheer) + '</em></span>').join('')
+    + '<span style="border-style:dashed;color:var(--tx3)">그 외 정회원 0개: ' + d.zerosOther.map(esc).join(' · ') + '</span>';
+  $('#cntRounds').textContent = d.rounds.length + '개 회차';
+  $('#rounds').innerHTML = d.rounds.slice().reverse().map(r => {
+    const sum = r.winners.map(w => '[' + w[0] + ' ' + w[1] + ']').join(' ');
+    return '<details class="rd"><summary><span class="no">' + r.no + '회</span>'
+      + '<span>' + esc(r.date.slice(5).replace('-', '.')) + '</span>'
+      + '<span class="kk">' + esc(r.week) + '</span><span class="chev">▼</span></summary>'
+      + '<div class="bd"><p class="note" style="margin:6px 0">' + esc(r.kind) + '</p>'
+      + r.winners.map(w => '<div class="win"><span class="p">' + esc(String(w[1])) + '</span>'
+        + '<span class="n">' + esc(w[0]) + '</span><span class="g">' + esc(w[2]) + '</span>'
+        + '<span class="s">' + w[3] + '점</span></div>').join('')
+      + '</div></details>';
+  }).join('');
+  $('#rules').innerHTML = d.rules.map(r => '<div class="rule"><span class="k">' + esc(r.no || '·') + '</span>'
+    + '<span class="t">' + (r.label ? '<b>' + esc(r.label) + '</b> — ' : '') + esc(r.text) + '</span></div>').join('');
+  $('#foot').innerHTML = d.footnotes.map(esc).join('<br>');
+}
+
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = ($('#code').value || '').trim();
+  if (!v) { err('입장 코드를 입력해 주세요.'); return; }
+  await tryCode(v);
+});
+$('#shareBtn').addEventListener('click', () => {
+  if (!DATA) return;
+  const lines = ['[스텝백 공식 이벤트 누적]'];
+  DATA.players.slice(0, 8).forEach((p, i) => lines.push((i + 1) + '. ' + p.name + ' · ' + p.points + '점 (' + p.goods + '개)'));
+  lines.push('· ' + DATA.total.rounds + ' · 총 ' + DATA.total.goods + '건 · ' + DATA.total.points + '점');
+  const t = lines.join('\n');
+  const done = ok => { const b = $('#shareBtn'); b.textContent = ok ? '✅ 복사했습니다 · 카톡방에 붙여넣기' : '자동 복사가 막혔습니다'; setTimeout(() => { b.textContent = '🏆 순위 카톡 복사'; }, 2200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => done(true)).catch(() => done(false));
+  else done(false);
+});
+(async function () {
+  if (!(await trySaved())) {
+    document.body.classList.add('locked');
+    setTimeout(() => { try { $('#code').focus(); } catch (e) { } }, 150);
+  }
+})();
+</script>
+</body>
+</html>
