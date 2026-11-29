@@ -867,6 +867,15 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
   border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.14);color:var(--gold);
   font-family:inherit;font-size:9.5px;font-weight:900;white-space:nowrap}
 .mpwbtn:active{transform:translateY(1px)}
+/* ▶ 경기 영상 보기 — 회차별 유튜브 링크(data.json week.youtube) */
+.ytbtn{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(255,64,74,.55);background:rgba(255,45,55,.16);color:#ff8d93;text-decoration:none;
+  font-family:inherit;font-size:10px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
+.ytbtn:hover{background:rgba(255,45,55,.26);color:#ffaeb2}
+.ytbtn:active{transform:translateY(1px)}
+.ytbtn .tri{font-size:8px;line-height:1;color:#ff5a62}
+.ytrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.ytrow .ytnote{font-size:10px;color:var(--tx3)}
 /* ---- 매치 프리뷰 카드 — 리버스(.pvcard)와 동일 ---- */
 .pvcard-mp{background:linear-gradient(165deg,rgba(255,122,24,.12),rgba(24,34,48,.92));
   border:1px solid rgba(255,122,24,.34);border-radius:16px;padding:14px;margin:0 0 10px}
@@ -2922,6 +2931,17 @@ function chip(n) {
   const g = GUEST_SET().has(n) || ROLE_OF(n) === '게스트';
   return `<button class="chip" data-person="${esc(n)}">${esc(n)}${g ? '<span class="st">G</span>' : ''}</button>`;
 }
+/* ▶ 경기 영상 보기 — 회차에 유튜브 링크(data.json `week.youtube`)가 있을 때만 표시 */
+function ytBtnHtml(url) {
+  if (!url) return '';
+  return '<a class="ytbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="tri">▶</span>경기 영상 보기</a>';
+}
+function ytRowHtml(url, note) {
+  if (!url) return '';
+  return '<div class="ytrow">' + ytBtnHtml(url)
+    + (note ? '<span class="ytnote">' + esc(note) + '</span>' : '') + '</div>';
+}
 function renderResult() {
   const CH = CHRONO();
   const w = CH.find(x => x.date === curDate);
@@ -2950,6 +2970,7 @@ function renderResult() {
       <div class="t"><div class="ttl">${esc(w.type)} ${badge}${mpBadge}</div>
         <div class="sub">${esc(DATA.venue)} · ${nP}명${multi ? ' · 기록지 ' + w.sheets.length + '장' : ''}</div></div>
     </div>
+    ${w.youtube ? ytRowHtml(w.youtube, (i + 1) + '회차 경기 영상') : ''}
     ${w.preview ? pvBoxHtml(w.preview, { open: true, week: w, acts: true, date: w.date }) : ''}
     ${w.sheets.map((sh, k) => sheetHtml(sh, multi, k)).join('')}
     <details class="mini"><summary><span class="chev">▶</span> 팀 명단 · 특이사항</summary>
@@ -3271,7 +3292,7 @@ function renderWeeks() {
         <div class="dbox"><div class="m">${+w.date.slice(5, 7)}월</div><div class="d">${w.date.slice(8, 10)}</div></div>
         <div class="wmeta"><div class="t">${esc(w.type)}
           ${w.sheets.length > 1 ? '' : tied.length > 1 ? `<span class="champ tie">동률 ${tied.map(t => esc(t.team)).join('·')}</span>` : `<span class="champ">1위 ${esc(top.team)}</span>`}${w.preview ? '<span class="pvtag">프리뷰</span>' : ''}</div>
-          <div class="s"><span>${idx}회차 · ${esc(DATA.venue)}</span><span>${nP}명</span>${w.sheets.length > 1 ? `<span>기록지 ${w.sheets.length}장</span>` : ''}</div></div>
+          <div class="s"><span>${idx}회차 · ${esc(DATA.venue)}</span><span>${nP}명</span>${w.sheets.length > 1 ? `<span>기록지 ${w.sheets.length}장</span>` : ''}</div>${w.youtube ? `<div class="s wky">${ytBtnHtml(w.youtube)}</div>` : ''}</div>
         <span class="chev">▼</span>
       </summary>
       <div class="body">
@@ -3773,6 +3794,10 @@ const CHANGELOG = [
     '<b>5명 이하 팀은 알약 1줄</b> — 쉬는 사람이 없어 `출전 N` 만 표시하고, 눌러도 휴식이 늘지 않습니다(6명 이상은 출전/휴식 2줄)',
     '<b>`가상` → `게스트(첫출전)` 표기 통일</b> — 매치 프리뷰 카드·팀 구성·경기 진행 명단·안내 문구 모두. 기록이 있는 기존 게스트는 <b>`게스트`</b> 그대로입니다',
     '로스터에 <b>첫 출전 게스트 2명</b>(C · 194cm · 193cm) 등록 — 11/29 매치 프리뷰에 함께 들어갑니다',
+  ] },
+  { date: '2026-11-29', tag: '기능', items: [
+    '<b>▶ 경기 영상 보기</b> — <b>46회차(11/29)</b> 경기 결과 카드와 <b>주간 전체</b> 회차 카드에 <b>유튜브 재생목록 버튼</b>(새 탭 · `noopener`)을 넣었습니다. 링크가 등록된 회차에만 보입니다',
+    '<b>확정 회차 기기 프리뷰 정리</b> — 이미 정식 경기 결과가 등록된 회차에 기기에 저장해 둔 매치 프리뷰 카드가 <b>결과 화면 위에 더 이상 뜨지 않습니다</b> (결과 카드가 맨 위). 결과가 없는 다음 경기 날짜의 프리뷰는 그대로 표시되고, 새 프리뷰의 기본 날짜도 다음 경기일로 잡힙니다',
   ] },
   { date: '2026-11-28', tag: '기능', items: [
     '<b>매치업 ⇄ 좌우 바꾸기</b> — 매치업 머리글의 ◀▶ 줄을 없애고 팀명 배지 사이 <b>⇄</b> 버튼으로. 누르면 <b>세 경기의 좌우 팀과 점수(1Q~4Q·합계·승리팀)</b>가 한번에 뒤집히고 3파전 꼬리물기(<b>A:B → B:C → C:A</b>)가 유지됩니다. 세로 공간이 생겨 <b>팀명 글씨가 더 커졌습니다</b>',
@@ -5569,6 +5594,17 @@ function mpNextSunday() {
   const z = function (n) { return (n < 10 ? '0' : '') + n; };
   return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
 }
+/* 새 기기 프리뷰의 기본 날짜 — 오늘(일)이 이미 경기 결과가 등록된 회차면 다음 경기일(7일 뒤)로 */
+function mpNextGameDate() {
+  let d = new Date(mpNextSunday() + 'T00:00:00');
+  const z = function (n) { return (n < 10 ? '0' : '') + n; };
+  for (let i = 0; i < 8; i++) {
+    const s = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+    if (!mpWeekConfirmed(s)) return s;
+    d.setDate(d.getDate() + 7);
+  }
+  return mpNextSunday();
+}
 function mpClone(o) { return JSON.parse(JSON.stringify(o)); }
 function mpGameList(type) {
   /* 3파전 꼬리물기(2연속·1휴식) — A:B → B:C → C:A (형광:블랙 → 블랙:레드 → 레드:형광) */
@@ -5579,7 +5615,7 @@ function mpGameList(type) {
 function mpNew(type, quarters) {
   const names = MP_TN[type];
   return {
-    at: new Date().toISOString(), date: mpNextSunday(), type: type, quarters: quarters || (type === '3' ? 4 : 3),
+    at: new Date().toISOString(), date: mpNextGameDate(), type: type, quarters: quarters || (type === '3' ? 4 : 3),
     teams: names.map(function (n) { return { name: n, players: [] }; }),
     tOrder: names.map(function (_, i) { return i; }),
     games: mpGameList(type),
@@ -5965,11 +6001,19 @@ function mpOpenHist(date) {
 }
 
 /* ---------- 메인 화면 카드 ---------- */
+/* 기기 저장 프리뷰 중 경기 결과 화면 위에 올릴 것 — 이미 정식 경기 결과가 등록된 날짜(확정 주차)는
+   정본 결과 카드가 최상단에 오도록 카드를 올리지 않습니다. 결과가 아직 없는 다음 경기 날짜는 그대로 표시합니다. */
+function mpHomePreview() {
+  const p = MP.preview;
+  if (!p || !p.date) return null;
+  if (mpWeekConfirmed(p.date)) return null;
+  return p;
+}
 function mpPaintHome() {
   const slot = $('#mpSlot');
   if (!slot) return;
-  const p = MP.preview;
-  if (!p) { slot.innerHTML = ''; return; }
+  const p = mpHomePreview();
+  if (!p) { slot.innerHTML = ''; if (DATA && curDate && typeof renderResult === 'function') renderResult(); return; }
   slot.innerHTML = mpPvCardHtml({ local: p, venue: (DATA && DATA.venue) || '' });
   /* 주간 경기 결과 카드의 🔮 매치 프리뷰 배지도 함께 갱신 */
   if (DATA && curDate && typeof renderResult === 'function') renderResult();
@@ -6218,7 +6262,7 @@ function mpSaveEditor(go) {
     && prev.teams.length === p.teams.length;
   const dEl = $('#mpDate');
   if (dEl && dEl.value) p.date = dEl.value;
-  if (!p.date) p.date = mpNextSunday();
+  if (!p.date) p.date = mpNextGameDate();
   mpNormalize(p);
   if (!sameShape) { p.scores = {}; p.rest = {}; p.restNo = {}; }
   if (prevDate && prevDate !== p.date) {
@@ -6229,7 +6273,9 @@ function mpSaveEditor(go) {
   mpCloseEditor();
   if (go) { mpOpenScreen(); mpToast('🏀 ' + p.type + '파전 매치 프리뷰로 경기를 시작합니다.'); return true; }
   if ($('#mpScreen') && !$('#mpScreen').hidden) mpRender();
-  mpToast(prev ? '매치 프리뷰를 저장했습니다.' : (p.type + '파전 매치 프리뷰를 등록했습니다.'));
+  /* 이미 정식 경기 결과가 등록된 날짜는 카드를 올리지 않으므로 그 이유를 알려 줍니다 */
+  if (mpWeekConfirmed(p.date)) mpToast('이미 ' + short(p.date) + ' 경기 결과가 등록된 날짜입니다 — 기기 프리뷰는 결과 화면 위에 표시하지 않습니다.');
+  else mpToast(prev ? '매치 프리뷰를 저장했습니다.' : (p.type + '파전 매치 프리뷰를 등록했습니다.'));
   return true;
 }
 /* 🏀 등록·편집 모달에서 바로 경기 진행 — 인원이 유효할 때만 */
@@ -6252,6 +6298,10 @@ function mpRegisterFromTeams(mode, names, teams) {
   mpNormalize(p);
   mpUpsert(p);
   mpPaintHome();
+  if (mpWeekConfirmed(p.date)) {
+    mpToast('이미 ' + short(p.date) + ' 경기 결과가 등록된 날짜입니다 — 기기 프리뷰는 결과 화면 위에 표시하지 않습니다.');
+    return true;
+  }
   mpToast('📝 ' + mode + '파전 매치 프리뷰를 등록했습니다. 카드에서 🏀 경기 진행하기를 누르세요.');
   setTimeout(function () { const c = $('#mpCard'); if (c) scrollToTarget(c); }, 60);
   return true;

@@ -131,11 +131,15 @@ for b in blocks:
     body = "\n".join(lines[1:])
     memos = []
     stat_line = None
+    youtube = None
     score_lines, roster_line = [], None
     mode = None
     for ln in lines[1:]:
         if "**팀 성적**" in ln:
             stat_line = ln.split("**팀 성적**:")[1].strip(); mode = None
+        elif "**유튜브**" in ln or "**경기 영상**" in ln:
+            v = ln.split("**:", 1)[1].strip() if "**:" in ln else ""
+            youtube = v or youtube; mode = None
         elif "**메모**" in ln:
             memos.append(ln.split("**메모**:")[1].strip()); mode = None
         elif "**스코어**" in ln:
@@ -205,7 +209,7 @@ for b in blocks:
 
     sheet = dict(standings=standings, games=games, rosters=rosters,
                  labeled=bool(rosters), note=memos[-1] if memos else "")
-    weeks.append(dict(date=date, type=wtype, sheets=[sheet],
+    weeks.append(dict(date=date, type=wtype, sheets=[sheet], youtube=youtube,
                       note=memos[0] if memos else ""))
 
 # 같은 날짜(2/15) 두 장은 한 회차로 합친다 — 개인 집계는 장별 팀 성적을 따로 적용
@@ -217,6 +221,7 @@ for wk in weeks:
     else:
         merged.append(wk)
 weeks = merged
+
 
 def label(d):
     return d[5:7] + "/" + d[8:10]
@@ -515,7 +520,7 @@ data = dict(
                             rows=e["rows"]) for e in events]),
     highlight=h,
     weeks=[dict(date=w["date"], type=w["type"], note=w["note"], sheets=w["sheets"],
-                preview=previews.get(w["date"]))
+                youtube=w.get("youtube"), preview=previews.get(w["date"]))
            for w in weeks],
     upcomingPreviews=upcoming,
 )

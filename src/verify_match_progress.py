@@ -185,9 +185,19 @@ with sync_playwright() as pw:
         ok('%s: 3파전 팀당 최대 6명 제한' % tag, '최대 6명' in txt(page, '#mpMsg'), txt(page, '#mpMsg'))
         page.fill('#mpDate', '2026-11-22')
         page.click('#mpSave')
-        page.wait_for_timeout(320)
-        ok('%s: 등록 완료 → 매치 프리뷰 카드' % tag,
-           page.locator('#mpCard').count() == 1 and '3파전' in txt(page, '#mpCard'),
+        page.wait_for_timeout(340)
+        # 2026-11-29 수정 — 이미 정식 경기 결과가 등록된 날짜는 기기 카드를 결과 화면 위에 올리지 않습니다
+        ok('%s: 확정 회차(11/22) 등록 → 카드 대신 안내(결과 화면 가리지 않음)' % tag,
+           page.locator('#mpCard').count() == 0
+           and '이미 11/22' in txt(page, '#mpToast'),
+           txt(page, '#mpToast')[:80])
+        page.screenshot(path='%s/%s_2_hidden_1122.png' % (OUT, tag))
+        # 카드 표시·내용은 결과가 아직 없는 다음 경기 날짜(2026-12-06)에서 확인
+        page.evaluate("""() => { const p = mpClone(MP.previews.filter(x => x.date === '2026-11-22')[0]);
+              p.date = '2026-12-06'; MP.previews.push(p); MP.preview = p; mpSave(); mpPaintHome(); }""")
+        page.wait_for_timeout(260)
+        ok('%s: 결과 없는 날짜(12/06)는 매치 프리뷰 카드 표시' % tag,
+           page.locator('#mpCard').count() == 1 and '2026-12-06' in txt(page, '#mpCard'),
            txt(page, '#mpCard').replace('\n', ' ')[:90])
         card = txt(page, '#mpCard')
         exp = sorted([(avg_rate(g), nm) for g, nm in zip(teams3, ['형광', '블랙', '레드'])], reverse=True)
@@ -196,6 +206,10 @@ with sync_playwright() as pw:
            ('예상 1위' in card) and (top in card.split('예상 1위')[1][:12]), card.split('★')[0][-20:])
         ok('%s: 카드에 평균 승률 %% 표시' % tag, '%' in card and '명' in card)
         page.screenshot(path='%s/%s_2_card.png' % (OUT, tag))
+        # 등록한 11/22(확정 회차)는 이력·경기 진행 기준으로 되돌려 둡니다
+        page.evaluate("""() => { MP.previews = MP.previews.filter(x => x.date !== '2026-12-06');
+              MP.preview = MP.previews.filter(x => x.date === '2026-11-22')[0]; mpSave(); mpPaintHome(); }""")
+        page.wait_for_timeout(200)
 
         # ---- 이력 목록 + 지난 주차 실제 결과 비교 ----
         page.click('#mpHeroBtn')
@@ -222,9 +236,11 @@ with sync_playwright() as pw:
         page.click('#mpModal .x')
         page.wait_for_timeout(200)
 
-        # ---- 경기 진행 화면 ----
-        page.click('[data-mpgo]')
-        page.wait_for_timeout(320)
+        # ---- 경기 진행 화면 (확정 회차 카드는 숨겨지므로 편집기 하단 🏀 버튼으로 진입) ----
+        page.click('#mpHeroBtn')
+        page.wait_for_timeout(300)
+        page.click('#mpEdStart')
+        page.wait_for_timeout(420)
         ok('%s: 🏀 경기 진행하기 → 진행 화면' % tag, page.locator('#mpScreen').is_visible())
         ok('%s: 진행 화면 제목(날짜·3파전)' % tag, '3파전' in txt(page, '#mpGameTitle') and '경기 진행' in txt(page, '#mpGameTitle')
            and '2026-11-22' in txt(page, '#mpGameTitle'), txt(page, '#mpGameTitle'))
@@ -772,6 +788,8 @@ with sync_playwright() as pw:
         page.wait_for_timeout(100)
         ok('%s: 2파전 팀당 7명 구성' % tag,
            page.eval_on_selector_all('#mpTeams .cnt', 'els => els.map(e => e.textContent)') == ['7/8명', '7/8명'])
+        # 확정 회차(11/22)는 카드가 숨겨지므로 카드·진행 확인은 결과 없는 날짜(12/13)로 등록합니다
+        page.fill('#mpDate', '2026-12-13')
         page.click('#mpSave')
         page.wait_for_timeout(360)
         page.click('#mpClose')
