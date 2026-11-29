@@ -186,7 +186,7 @@ PV_WEEK = {
     'note': '검증용 프리뷰 · 가드라인 균등 배분',
 }
 PV_NEXT = {
-    'date': '2026-11-29', 'type': '3파전', 'written': '2026-11-27',
+    'date': '2026-12-06', 'type': '3파전', 'written': '2026-12-04',
     'expected': {'team': _PV_ST[0]['team'], 'rate': 55.5},
     'teams': [{'team': s['team'], 'rate': 55.5 - 6 * i,
                'players': _PV_ROST.get(s['team'], [])[:3]} for i, s in enumerate(_PV_ST)],
@@ -610,7 +610,7 @@ with sync_playwright() as p:
         # 7) 다음/이전 버튼
         page.click("#prevBtn")
         page.wait_for_timeout(300)
-        ok(f"{tag}: ‹ 이전 회차", "44회차" in page.inner_text("#resWeek"), page.inner_text("#resWeek"))
+        ok(f"{tag}: ‹ 이전 회차", "45회차" in page.inner_text("#resWeek"), page.inner_text("#resWeek"))
         page.click("#latestBtn"); page.wait_for_timeout(300)
 
         # 8) 검색

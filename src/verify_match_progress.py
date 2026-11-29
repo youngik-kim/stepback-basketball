@@ -129,10 +129,14 @@ with sync_playwright() as pw:
         page.click('#chgBtn')
         page.wait_for_timeout(260)
         first = txt(page, '#chgList .cl.top')
-        ok('%s: 주요 변경점 최상단 2026-11-29 · 미니게임 · 사진 저장' % tag,
-           '2026-11-29' in first and '기능' in first and '미니게임' in first
-           and '다중 선택' in first,
+        ok('%s: 주요 변경점 최상단 2026-11-29 기록(46회차)' % tag,
+           '2026-11-29' in first and '기록' in first and '46회차' in first,
            first[:80].replace('\n', ' '))
+        second = txt(page, '#chgList .cl:nth-of-type(2)')
+        ok('%s: 주요 변경점 2번째 2026-11-29 기능 · 미니게임 · 사진 저장' % tag,
+           '2026-11-29' in second and '기능' in second and '미니게임' in second
+           and '다중 선택' in second,
+           second[:80].replace('\n', ' '))
         page.click('#chgModal .x')
         page.wait_for_timeout(200)
 
@@ -213,7 +217,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(320)
         ok('%s: 🔮 배지 → 그 날짜 매치 프리뷰 열기' % tag,
            page.locator('#mpModal').is_visible()
-           and page.locator('#mpHistList .mphrow[open][data-hdate="2026-11-22"]').count() == 1)
+           and page.locator('#mpHistList .mphrow[open][data-hdate="2026-11-29"]').count() == 1)
         page.screenshot(path='%s/%s_2c_weekbadge.png' % (OUT, tag))
         page.click('#mpModal .x')
         page.wait_for_timeout(200)
@@ -947,20 +951,20 @@ with sync_playwright() as pw:
     cdata = json.loads(json.dumps(DATA))
     cnames = POOL[:18]
     cdata['upcomingPreviews'] = [{
-        'date': '2026-11-29', 'type': '3파전',
+        'date': '2026-12-06', 'type': '3파전',
         'teams': [{'team': '레드', 'rate': 48.0, 'players': cnames[0:6]},
                   {'team': '블랙', 'rate': 50.0, 'players': cnames[6:12]},
-                  {'team': '형광', 'rate': 52.0, 'players': cnames[12:18]}],
+                  {'team': '형광', 'rate': 52.0, 'players': cnames[12:17] + ['안재윤']}],
         'expected': {'team': '형광', 'rate': 52.0}, 'written': '2026-11-27', 'note': '',
-        'fakes': {cnames[0]: 50.0, cnames[1]: 50.0}}]
-    # 경기 결과가 이미 확정된 주차(2026-11-22)에도 정본 프리뷰를 넣어 우선순위를 검증
+        'fakes': {'안재윤': 50.0}}]
+    # 경기 결과가 이미 확정된 주차(2026-11-29)에도 정본 프리뷰를 넣어 우선순위를 검증
     cnames2 = POOL[20:38]
     cdata['weeks'][-1]['preview'] = {
         'type': '3파전',
         'teams': [{'team': '블랙', 'rate': 41.0, 'players': cnames2[0:6]},
                   {'team': '레드', 'rate': 46.5, 'players': cnames2[6:12]},
                   {'team': '형광', 'rate': 55.0, 'players': cnames2[12:18]}],
-        'expected': {'team': '형광', 'rate': 55.0}, 'written': '2026-11-22', 'note': ''}
+        'expected': {'team': '형광', 'rate': 55.0}, 'written': '2026-11-29', 'note': ''}
     io.open(os.path.join(tmp, 'src', 'data.json'), 'w', encoding='utf-8').write(json.dumps(cdata, ensure_ascii=False))
     r = subprocess.run([sys.executable, 'src/build_site.py', '--code', CODE], cwd=tmp, capture_output=True, text=True)
     ok('canon: 정본 프리뷰 포함 임시 빌드', r.returncode == 0, (r.stdout or r.stderr)[-120:])
@@ -997,7 +1001,7 @@ with sync_playwright() as pw:
         page.screenshot(path='%s/c_2_canonmodal.png' % OUT)
         page.click('#mpModal .x')
         page.wait_for_timeout(200)
-        page.click('#previewSlot [data-mpcanon="start:2026-11-29"]')
+        page.click('#previewSlot [data-mpcanon="start:2026-12-06"]')
         page.wait_for_timeout(420)
         ok('canon: 정본 카드 🏀 → 경기 진행 화면', page.locator('#mpScreen').is_visible()
            and page.locator('#mpBody [data-sc]').count() == 24
@@ -1007,7 +1011,7 @@ with sync_playwright() as pw:
               const k = r.querySelector('.pgnk'); return [r.querySelector('.pgnm').textContent, k ? k.textContent.trim() : ''];
             })""")
         first_badges = [n for n, t in cb if t == '게스트(첫출전)']
-        ok('canon: 11/29 첫 출전 게스트 2명이 게스트(첫출전) 배지', len(first_badges) == 2
+        ok('canon: 다음 경기 첫 출전 게스트 1명이 게스트(첫출전) 배지', len(first_badges) == 1
            and all(t in ('', '게스트', '게스트(첫출전)') for _, t in cb), cb)
         ok('canon: 정본 명단 알약 N 자동(점수 전 0)', page.locator('#mpBody .pgpill[data-n="0"]').count() == 18)
         # 5명 팀 — 알약은 `출전 N` 1줄만, 누르면 휴식이 늘지 않음
@@ -1033,12 +1037,12 @@ with sync_playwright() as pw:
 
         # ---- 확정된 주차 — 기기 등록분보다 서버 정본 프리뷰 우선 ----
         page.evaluate("""() => {
-          const c = { date: '2026-11-22', type: '3파전', pv: DATA.weeks[DATA.weeks.length - 1].preview };
+          const c = { date: '2026-11-29', type: '3파전', pv: DATA.weeks[DATA.weeks.length - 1].preview };
           const p = mpFromCanonical(c);
           const a = p.teams[0].players, b = p.teams[1].players;
           p.teams[0].players = b; p.teams[1].players = a;   /* 기기에 다른 구성이 임시 저장된 상황 */
           localStorage.setItem('stepback-mpgame-v1', JSON.stringify({
-            previews: [p], activeDate: '2026-11-22', theme: 'dark', font: 'large' }));
+            previews: [p], activeDate: '2026-11-29', theme: 'dark', font: 'large' }));
         }""")
         page.reload(wait_until='load')
         page.wait_for_timeout(320)
@@ -1050,16 +1054,16 @@ with sync_playwright() as pw:
               .map(t => t.team + ':' + t.players.join(','))""")
         cur22 = page.evaluate("""() => (MP.preview ? MP.preview.teams
               .map(t => t.name + ':' + t.players.map(x => x.name).join(',')) : null)""")
-        ok('canon: 확정 주차(2026-11-22) 경기 진행 초기값 = 서버 정본', cur22 == can22,
+        ok('canon: 확정 주차(2026-11-29) 경기 진행 초기값 = 서버 정본', cur22 == can22,
            '%s / %s' % (str(cur22)[:60], str(can22)[:60]))
         saved22 = page.evaluate("""() => { const o = JSON.parse(localStorage.getItem('stepback-mpgame-v1') || '{}');
-              const p = (o.previews || []).filter(x => x.date === '2026-11-22')[0];
+              const p = (o.previews || []).filter(x => x.date === '2026-11-29')[0];
               return p ? p.teams.map(t => t.name + ':' + t.players.map(x => x.name).join(',')) : null; }""")
         ok('canon: 기기에 남은 그 날짜 프리뷰도 정본으로 정리', saved22 == can22, str(saved22)[:60])
         hidden_badge = page.locator('.mpwbtn').count()
         page.click('#mpHeroBtn')
         page.wait_for_timeout(320)
-        row22 = page.evaluate("""() => { const r = document.querySelector('#mpHistList .mphrow[data-hdate="2026-11-22"]');
+        row22 = page.evaluate("""() => { const r = document.querySelector('#mpHistList .mphrow[data-hdate="2026-11-29"]');
               if (!r) return null;
               return { tag: ((r.querySelector('.tag.site') || {}).textContent || '').trim(),
                        loc: !!r.querySelector('.tag.loc'),
@@ -1075,7 +1079,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(320)
         opened = page.evaluate("""() => { const r = document.querySelector('#mpHistList .mphrow[open]');
               return r ? { d: r.dataset.hdate, site: !!r.querySelector('.tag.site') } : null; }""")
-        ok('canon: 🔮 배지가 연 행 = 2026-11-22 정본', bool(opened) and opened['d'] == '2026-11-22'
+        ok('canon: 🔮 배지가 연 행 = 2026-11-29 정본', bool(opened) and opened['d'] == '2026-11-29'
            and opened['site'], opened)
         page.screenshot(path='%s/c_5_weekbadge.png' % OUT)
         page.click('#mpModal .x')
@@ -1083,12 +1087,12 @@ with sync_playwright() as pw:
 
         # ---- 🧩 매치 프리뷰 초기화 (서버 정본 복원) ----
         page.evaluate("""() => {
-          const c = mpFindCanonical('2026-11-29');
+          const c = mpFindCanonical('2026-12-06');
           const p = mpFromCanonical(c);
           const a = p.teams[0].players, b = p.teams[1].players;
           p.teams[0].players = b; p.teams[1].players = a;
           localStorage.setItem('stepback-mpgame-v1', JSON.stringify({
-            previews: [p], activeDate: '2026-11-29', theme: 'dark', font: 'large' }));
+            previews: [p], activeDate: '2026-12-06', theme: 'dark', font: 'large' }));
         }""")
         page.reload(wait_until='load')
         page.wait_for_timeout(320)
@@ -1109,7 +1113,7 @@ with sync_playwright() as pw:
         page.click('#mpCfOk')
         page.wait_for_timeout(320)
         gone = page.evaluate("""() => { const o = JSON.parse(localStorage.getItem('stepback-mpgame-v1') || '{}');
-              return (o.previews || []).filter(x => x.date === '2026-11-29').length; }""")
+              return (o.previews || []).filter(x => x.date === '2026-12-06').length; }""")
         up29 = page.evaluate("""() => DATA.upcomingPreviews[0].teams
               .map(t => t.team + ':' + t.players.join(','))""")
         now29 = page.evaluate("""() => (MP.preview ? MP.preview.teams

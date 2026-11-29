@@ -8,3 +8,6 @@ live.html
 
 # 로컬 측정 스크립트 산출물
 _measure/
+
+# 로컬 검증 로그
+*.log
