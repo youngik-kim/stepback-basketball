@@ -2288,6 +2288,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .qbrow .qbq span{font-size:9.5px;font-weight:800;background:rgba(255,255,255,.06);border:1px solid var(--line);
   border-radius:5px;padding:1px 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qbrow .qbq span b{color:var(--tx3);font-weight:900;margin-right:2px}
+.qbrow .qbg{font-style:normal;font-size:8.5px;font-weight:900;color:var(--tx3);margin-right:4px;letter-spacing:-.02em}
 .qbrow .qbq span.win{background:rgba(51,224,196,.14);border-color:rgba(51,224,196,.4)}
 .qbrow .qbq span.lose{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.3)}
 .qbnote{font-size:9.5px;color:var(--tx3);font-weight:700;margin:4px 0 0;line-height:1.45}
@@ -3471,7 +3472,15 @@ function renderHero() {
 function scrollToTarget(el) {
   if (!el) return;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const go = function () { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+  go();
+  /* 지연 렌더(주간 카드·로스터)가 스크롤 도중 높이를 바꾸면 목표에서 어긋납니다 —
+     잠시 뒤 위치를 확인해 24px 이상 벌어졌을 때만 한 번 더 맞춥니다(사용자 스크롤과 다투지 않게). */
+  clearTimeout(el.__stT);
+  el.__stT = setTimeout(function () {
+    const t = el.getBoundingClientRect().top;
+    if (t < 24 || t > 96) go();
+  }, 380);
 }
 function heroJump(kind) {
   if (kind === 'rank') { renderSection('rank'); return scrollToTarget($('#secRank')); }
@@ -11151,11 +11160,16 @@ function qBreakHtml(sh) {
   if (!gs.length) return '';
   let maxQ = 0;
   gs.forEach(function (g) { maxQ = Math.max(maxQ, g.quarters.length); });
-  const rows = gs.map(function (g) {
+  /* 같은 매치업이 여러 경기(2파전 3경기제)로 반복되면 `1G·2G·3G` 를 붙여 구분합니다 */
+  const dupKey = {}, dup = {};
+  gs.forEach(function (g) { const k = g.a + '|' + g.b; dupKey[k] = (dupKey[k] || 0) + 1; });
+  gs.forEach(function (g) { dup[g.a + '|' + g.b] = dupKey[g.a + '|' + g.b] > 1; });
+  const rows = gs.map(function (g, gi) {
     const cells = g.quarters.map(function (q, i) {
       return '<span><b>' + (i + 1) + 'Q</b>' + q[0] + ':' + q[1] + '</span>';
     }).join('');
-    return '<div class="qbrow"><span class="qbteams">' + esc(g.a) + ' ' + g.as_ + ' : ' + g.bs + ' ' + esc(g.b) + '</span>'
+    return '<div class="qbrow"><span class="qbteams">' + (dup[g.a + '|' + g.b] ? '<i class="qbg">' + (gi + 1) + 'G</i>' : '')
+      + esc(g.a) + ' ' + g.as_ + ' : ' + g.bs + ' ' + esc(g.b) + '</span>'
       + '<div class="qbq">' + cells + '</div></div>';
   }).join('');
   return '<details class="qbreak" open><summary><span class="chev">▶</span> 쿼터별 점수 (1Q~' + maxQ + 'Q)</summary>'
@@ -11198,13 +11212,15 @@ function openRecModal(date) {
       let head = '<tr><th class="mt">매치업</th>';
       for (let i = 0; i < maxQ; i++) head += '<th>' + (i + 1) + 'Q</th>';
       head += '<th>합계</th></tr>';
-      const body = gs.map(function (g) {
+      const dk = {}; gs.forEach(function (g) { const k = g.a + '|' + g.b; dk[k] = (dk[k] || 0) + 1; });
+      const body = gs.map(function (g, gi) {
         let cells = '';
         for (let i = 0; i < maxQ; i++) {
           const q = g.quarters[i];
           cells += '<td>' + (q ? q[0] + ':' + q[1] : '–') + '</td>';
         }
-        return '<tr><td class="mt">' + esc(g.a) + ' vs ' + esc(g.b) + '</td>' + cells
+        const pre = dk[g.a + '|' + g.b] > 1 ? (gi + 1) + 'G ' : '';
+        return '<tr><td class="mt">' + pre + esc(g.a) + ' vs ' + esc(g.b) + '</td>' + cells
           + '<td>' + g.as_ + ':' + g.bs + '</td></tr>';
       }).join('');
       h += '<table class="recQT"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';

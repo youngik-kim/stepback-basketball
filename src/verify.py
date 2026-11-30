@@ -515,7 +515,8 @@ with sync_playwright() as p:
         # 정회원 → 로스터 섹션
         to_top(); cards.nth(2).click(); page.wait_for_timeout(1000)
         t = near_top("#secRoster")
-        ok(f"{tag}: '정회원' 카드 → 로스터 정보 섹션", page.evaluate("window.scrollY") > 100 and -2 <= t <= 70,
+        # 페이지 끝에 가까운 섹션은 최대 스크롤에 걸려 헤더(62px)+12px 정도 아래에서 멈출 수 있습니다
+        ok(f"{tag}: '정회원' 카드 → 로스터 정보 섹션", page.evaluate("window.scrollY") > 100 and -2 <= t <= 90,
            f"top={t:.0f} scroll={page.evaluate('window.scrollY')}")
 
         # 게스트 → 접혀 있으면 펼치고 게스트 섹션
