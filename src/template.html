@@ -566,6 +566,50 @@ body.locked .wrap{display:none}
 .gxrr span:last-child{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:900}
 .gxrr.top{background:rgba(255,209,102,.10)}
 
+/* ---------- 🎮 미니게임 터치 반응성 · 즉시 피드백 (2026-11-30) ----------
+   · 모든 게임 버튼: touch-action:manipulation — 더블탭 확대·스크롤에 터치가 씹히지 않습니다
+   · 캔버스 드래그 영역은 none, 누르면 바로 눌림/판정 피드백을 보여 줍니다 */
+.gxtabs button,.gxchip,.gxmini,.gxtile,.gxstart,.gxghost,.gxshare,.gxb,
+.gxpsub button,.gxoffers button,.gxopts button,.gxtgt{touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#gameModal{touch-action:manipulation;overscroll-behavior:contain}
+#gameModal .gxarc canvas,#gameModal .gxpad{touch-action:none}
+.gxstart,.gxghost,.gxshare,.gxchip,.gxoffers button,.gxopts button,.gxtile{
+  transition:transform .07s ease,background .12s ease,filter .07s ease}
+.gxchip:active,.gxtile:active{transform:scale(.97);filter:brightness(1.12)}
+.gxstart:active{transform:scale(.985);filter:brightness(1.12)}
+.gxghost:active,.gxshare:active{transform:scale(.99);filter:brightness(1.15)}
+.gxoffers button:active,.gxopts button:active{transform:scale(.99);filter:brightness(1.18);
+  background:rgba(91,156,255,.2)}
+.gxstart.hit{background:linear-gradient(96deg,#4ee39a,#b6f7d6);color:#04210f}
+.gxstart.miss{background:linear-gradient(96deg,#ff9a9a,#ffd6d6);color:#2a0608}
+.gxrushbtn{position:relative;transition:transform .06s ease,filter .06s ease}
+.gxrushbtn.tap{transform:scale(.955);filter:brightness(1.2)}
+.gxrushpop{position:absolute;right:10px;top:8px;font-size:12px;font-weight:900;color:#ffe6a8;
+  opacity:0;pointer-events:none}
+.gxrushpop.on{animation:gxPop .42s ease-out}
+@keyframes gxPop{0%{opacity:0;transform:translateY(6px) scale(.8)}30%{opacity:1;transform:translateY(0) scale(1.06)}
+  100%{opacity:0;transform:translateY(-10px) scale(1)}}
+.gxmeter .gxflash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;opacity:0;font-size:14px;font-weight:900;letter-spacing:.08em}
+.gxmeter .gxflash.hit{color:#a8f7cd;text-shadow:0 0 12px rgba(78,227,154,.95)}
+.gxmeter .gxflash.miss{color:#ffb3b3;text-shadow:0 0 12px rgba(255,107,107,.8)}
+.gxmeter .gxflash.on{animation:gxFlash .44s ease-out}
+@keyframes gxFlash{0%{opacity:0;transform:scale(.72)}22%{opacity:1;transform:scale(1.14)}
+  64%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.gxclock.hit{color:#8ef0bd}
+.gxclock.miss{color:#ff9b9b}
+.gxtgt{animation:gxSpawn .16s ease-out}
+.gxtgt:active{transform:scale(.86);filter:brightness(1.15)}
+@keyframes gxSpawn{0%{transform:scale(.55);opacity:.25}100%{transform:scale(1);opacity:1}}
+.gxpad .gxring{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  pointer-events:none;animation:gxRing .38s ease-out forwards}
+.gxpad .gxring.hit{border:2px solid rgba(78,227,154,.9)}
+.gxpad .gxring.miss{border:2px solid rgba(255,107,107,.9)}
+@keyframes gxRing{0%{transform:scale(.7);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.gxsel b:last-child{animation:gxPick .26s ease-out}
+@keyframes gxPick{0%{transform:scale(.82);background:rgba(91,156,255,.6)}100%{transform:scale(1)}}
+
 /* ---------- 연도별 보기 (2026 · 전체 누적) ---------- */
 .yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:9px 0 0;padding:0 0 2px;scrollbar-width:none}
 .yearbar::-webkit-scrollbar{display:none}
@@ -8932,6 +8976,16 @@ tbResetToks();
   const $g = (s, r) => (r || BODY).querySelector(s);
   const $$g = (s, r) => Array.from((r || BODY).querySelectorAll(s));
   const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* 터치 시각 — 이벤트의 DOMHighResTimeStamp 가 performance.now() 와 같은 시계일 때만 씁니다.
+     포인터가 닿은 순간의 시각으로 판정해 렌더 프레임(최대 16ms) 지연을 없앱니다. */
+  function nowOf(e) {
+    const p = performance.now();
+    try {
+      const t = e && e.timeStamp;
+      if (typeof t === 'number' && t > 0 && Math.abs(t - p) < 1000) return t;
+    } catch (err) { }
+    return p;
+  }
 
   const GAMES = [
     { id: 'shoot', ico: '🏀', name: '타이밍 3점·자유투', desc: '스위트 스팟 · 5구', unit: '개', better: 1 },
@@ -9139,7 +9193,8 @@ tbResetToks();
       + '<div class="gxpsub"><button type="button" data-gxshootmode="three" aria-pressed="true">3점슛</button>'
       + '<button type="button" data-gxshootmode="ft" aria-pressed="false">자유투</button>'
       + (team ? '<span class="gxbadge">팀전 7구 · 좁은 존 · 빠른 바늘</span>' : '') + '</div>'
-      + '<div class="gxmeter"><div class="gxzone" id="gxZone"><b>정확</b></div><div class="gxpin" id="gxPin"></div></div>'
+      + '<div class="gxmeter" id="gxMeter"><div class="gxzone" id="gxZone"><b>정확</b></div><div class="gxpin" id="gxPin"></div>'
+      + '<span class="gxflash" id="gxFlash" aria-live="polite"></span></div>'
       + '<button type="button" class="gxstart" id="gxShootBtn">슛!</button>'
       + '<div class="gxmarks" id="gxMarks"></div><p class="gxnote" id="gxShootNote"></p>';
     function paintZone() {
@@ -9157,14 +9212,41 @@ tbResetToks();
       }
       box.innerHTML = h;
     }
-    function fire() {
+    function advance(dt) {
+      S.pin += S.dir * conf.speed * dt;
+      if (S.pin >= 1) { S.pin = 1; S.dir = -1; }
+      if (S.pin <= 0) { S.pin = 0; S.dir = 1; }
+    }
+    function paintPin() { const p = $g('#gxPin'); if (p) p.style.left = (S.pin * 100).toFixed(2) + '%'; }
+    /* 터치 인식 즉시 보이는 피드백 — 미터 HIT!/MISS 플래시 + 버튼 색 반전 */
+    function flash(hit) {
+      const f = $g('#gxFlash');
+      if (f) {
+        f.textContent = hit ? 'HIT!' : 'MISS';
+        f.classList.remove('hit', 'miss', 'on');
+        void f.offsetWidth;
+        f.classList.add(hit ? 'hit' : 'miss', 'on');
+      }
+      const b = $g('#gxShootBtn');
+      if (b) {
+        b.classList.remove('hit', 'miss');
+        void b.offsetWidth;
+        b.classList.add(hit ? 'hit' : 'miss');
+        setTimeout(() => { if (b) b.classList.remove('hit', 'miss'); }, 260);
+      }
+    }
+    function fire(ev) {
       if (S.done) return;
+      /* 마지막 렌더 이후 흐른 시간만큼 바늘을 보간해 '손가락이 닿은 순간'의 위치로 판정 */
+      const now = nowOf(ev);
+      const gap = (now - S.last) / 1000;
+      if (gap > 0.0005) { advance(Math.min(0.05, gap)); S.last = now; paintPin(); }
       const hit = Math.abs(S.pin - S.zone[0]) <= S.zone[1];
       S.marks[S.shots] = hit ? 1 : 0;
       if (hit) S.made++;
       S.shots++;
       S.zone = [0.24 + Math.random() * 0.52, conf.half];
-      paintZone(); paintMarks();
+      paintZone(); paintMarks(); flash(hit);
       try { if (navigator.vibrate) navigator.vibrate(hit ? 16 : 26); } catch (e) { }
       if (S.shots >= conf.shots) {
         S.done = true; cancelAnimationFrame(S.raf);
@@ -9175,15 +9257,20 @@ tbResetToks();
     }
     function step(t) {
       if (!GX.live || GX.live !== S || S.done) return;
-      const dt = Math.min(0.05, (t - S.last) / 1000); S.last = t;
-      S.pin += S.dir * conf.speed * dt;
-      if (S.pin >= 1) { S.pin = 1; S.dir = -1; }
-      if (S.pin <= 0) { S.pin = 0; S.dir = 1; }
-      const pin = $g('#gxPin'); if (pin) pin.style.left = (S.pin * 100).toFixed(2) + '%';
+      const dt = Math.min(0.05, Math.max(0, (t - S.last) / 1000)); S.last = t;
+      advance(dt); paintPin();
       S.raf = requestAnimationFrame(step);
     }
+    /* 슛 판정은 손가락이 닿는 순간(pointerdown) 0ms — click 은 더블탭 지연이 있어 뺐습니다.
+       키보드(Enter/Space)는 click 의 detail===0 으로만 받아 중복 판정을 막습니다.
+       모드 전환(3점슛/자유투)은 오작동 방지를 위해 click 유지. */
+    stage.addEventListener('pointerdown', e => {
+      if (S.done || !e.target.closest('#gxShootBtn')) return;
+      e.preventDefault();
+      fire(e);
+    });
     stage.addEventListener('click', e => {
-      const b = e.target.closest('#gxShootBtn'); if (b) { fire(); return; }
+      if (e.target.closest('#gxShootBtn')) { if (e.detail === 0) fire(e); return; }
       const m = e.target.closest('[data-gxshootmode]');
       if (m) {
         const ft = m.getAttribute('data-gxshootmode') === 'ft';
@@ -9221,18 +9308,34 @@ tbResetToks();
       if (left <= HIDE - 2.4) { stopNow(); return; }   /* 0.00 아래로 2.4초 더 지나면 자동 종료 */
       S.raf = requestAnimationFrame(tick);
     }
-    function stopNow() {
+    function stopNow(ev) {
       if (S.done) return;
       S.done = true; cancelAnimationFrame(S.raf);
-      const left = START - (performance.now() - t0) / 1000;
+      /* 터치가 닿은 순간의 시각으로 계산 — 다음 rAF 프레임까지 기다리지 않습니다 */
+      const left = START - (nowOf(ev) - t0) / 1000;
       const ms = Math.round(Math.abs(left) * 1000);
-      const el = $g('#gxClock'); if (el) { el.textContent = (left > 0 ? left.toFixed(2) : '0.00'); el.classList.remove('hidden'); }
+      const el = $g('#gxClock');
+      if (el) {
+        el.textContent = (left > 0 ? left.toFixed(2) : '0.00');
+        el.classList.remove('hidden');
+        el.classList.add(ms <= 80 ? 'hit' : 'miss');
+      }
       const note = $g('#gxBuzNote');
       if (note) note.innerHTML = '버저까지 <b>' + ms + 'ms</b> 차이 · ' + (ms <= 20 ? '완벽에 가깝습니다!' : ms <= 80 ? '좋은 감각!' : '한 번 더!');
-      const b = $g('#gxBuzBtn'); if (b) { b.disabled = true; b.textContent = '결과'; }
+      const b = $g('#gxBuzBtn');
+      if (b) { b.disabled = true; b.textContent = '결과'; b.classList.add(ms <= 80 ? 'hit' : 'miss'); }
+      try { if (navigator.vibrate) navigator.vibrate(ms <= 80 ? 14 : 26); } catch (e) { }
       setTimeout(() => finishTurn(ms), 900);
     }
-    stage.addEventListener('click', e => { if (e.target.closest('#gxBuzBtn')) stopNow(); });
+    /* 멈추기도 pointerdown 즉시 판정 — 키보드만 click(detail 0)으로 받습니다 */
+    stage.addEventListener('pointerdown', e => {
+      if (S.done || !e.target.closest('#gxBuzBtn')) return;
+      e.preventDefault();
+      stopNow(e);
+    });
+    stage.addEventListener('click', e => {
+      if (e.target.closest('#gxBuzBtn') && e.detail === 0) stopNow(e);
+    });
     S.raf = requestAnimationFrame(tick);
   }
 
@@ -9242,7 +9345,7 @@ tbResetToks();
     GX.live = S;
     stage.innerHTML = '<div class="gxph"><b>10초 동안 최대한 빠르게!</b><span class="gxtimer" id="gxRushT">10.0</span></div>'
       + '<p class="gxlede">터치 1번 = 1점, <b>5연속 터치마다 보너스 +3</b>.</p>'
-      + '<button type="button" class="gxrushbtn" id="gxRushBtn">터치!</button>'
+      + '<button type="button" class="gxrushbtn" id="gxRushBtn">터치!<span class="gxrushpop" id="gxRushPop"></span></button>'
       + '<div class="gxrushstat"><span>터치 <b id="gxRushTap">0</b></span><span>보너스 <b id="gxRushBonus">0</b></span><span>점수 <b id="gxRushScore">0</b></span></div>';
     const t0 = performance.now();
     function tick() {
@@ -9252,15 +9355,26 @@ tbResetToks();
       if (left <= 0) { S.done = true; cancelAnimationFrame(S.raf); setTimeout(() => finishTurn(S.score), 500); return; }
       S.raf = requestAnimationFrame(tick);
     }
+    const rbtn = $g('#gxRushBtn');
+    function tapFx(txt) {
+      if (rbtn) {
+        rbtn.classList.remove('tap'); void rbtn.offsetWidth; rbtn.classList.add('tap');
+        setTimeout(() => { if (rbtn) rbtn.classList.remove('tap'); }, 90);
+      }
+      const p = $g('#gxRushPop');
+      if (p) { p.textContent = txt; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
+    }
     stage.addEventListener('pointerdown', e => {
       if (!e.target.closest('#gxRushBtn') || S.done) return;
       e.preventDefault();
       S.taps++; S.score++;
-      if (S.taps % 5 === 0) { S.bonus += 3; S.score += 3; }
+      const bonus = S.taps % 5 === 0;
+      if (bonus) { S.bonus += 3; S.score += 3; }
       $g('#gxRushTap').textContent = S.taps;
       $g('#gxRushBonus').textContent = S.bonus;
       $g('#gxRushScore').textContent = S.score;
-      try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { }
+      tapFx(bonus ? '+3 보너스!' : '+1');
+      try { if (navigator.vibrate) navigator.vibrate(bonus ? 10 : 6); } catch (e) { }
     });
     S.raf = requestAnimationFrame(tick);
   }
@@ -9309,6 +9423,7 @@ tbResetToks();
         try { cv.setPointerCapture(e.pointerId); } catch (err) { }
         const pt = pos(e);
         st.drag = { id: e.pointerId, x0: pt.x, y0: pt.y, x: pt.x, y: pt.y };
+        st.fx = { x: pt.x, y: pt.y }; st.fxT = performance.now();
         draw(st);
       });
       cv.addEventListener('pointermove', e => {
@@ -9319,6 +9434,7 @@ tbResetToks();
       cv.addEventListener('pointerup', e => {
         if (!st.drag || st.drag.id !== e.pointerId) return;
         const d = st.drag; st.drag = null;
+        st.fx = { x: d.x, y: d.y }; st.fxT = performance.now();   /* 손 뗀 자리 링 = 터치 인식 피드백 */
         const dx = d.x0 - d.x, dy = d.y0 - d.y;
         const pw = Math.min(1, Math.hypot(dx, dy) / (st.W * 0.42));
         if (pw < 0.08) { draw(st); return; }
@@ -9381,6 +9497,14 @@ tbResetToks();
         c.fillStyle = '#ffb347';
         c.beginPath(); c.arc(x.x, x.y, b.r, 0, Math.PI * 2); c.fill();
       });
+      if (st.fx && st.fxT) {
+        const k = (performance.now() - st.fxT) / 320;
+        if (k < 1) {
+          c.strokeStyle = 'rgba(255,209,102,' + (1 - k).toFixed(2) + ')';
+          c.lineWidth = 2.5;
+          c.beginPath(); c.arc(st.fx.x, st.fx.y, 8 + k * 26, 0, Math.PI * 2); c.stroke();
+        } else { st.fx = null; st.fxT = 0; }
+      }
     }
     function loop() {
       const left = Math.max(0, SECS - (performance.now() - t0) / 1000);
@@ -9597,6 +9721,14 @@ tbResetToks();
     }
     function hit(block, el) {
       if (S.done) return;
+      if (el && pad) {
+        /* 터치 인식 즉시 피드백 — 같은 자리에 짧은 링 */
+        const ring = document.createElement('span');
+        ring.className = 'gxring ' + (block ? 'miss' : 'hit');
+        ring.style.left = el.style.left; ring.style.top = el.style.top;
+        pad.appendChild(ring);
+        setTimeout(() => { if (ring.parentNode) ring.remove(); }, 380);
+      }
       if (el && el.parentNode) el.remove();
       if (block) { S.blocks++; S.score = Math.max(0, S.score - 1); } else { S.hits++; S.score++; }
       const n = $g('#gxRefNote'); if (n) n.textContent = '패스 ' + S.hits + ' · 블록 ' + S.blocks + ' · 점수 ' + S.score;
