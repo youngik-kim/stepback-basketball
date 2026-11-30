@@ -25,7 +25,7 @@ REB_LEAD = max(DATA['stats']['career']['rows'], key=lambda r: r['reb'])
 STAT_HEADS = ['선수', '득점', '리바', 'ORB', 'DRB', '어시', '스틸', '블락', '턴오버', '파울', '2점', '3점', '자유투', 'MVP', '출전']
 STAT_KEYS = ['pts', 'reb', 'orb', 'drb', 'ast', 'stl', 'blk', 'to', 'pf', 'fg2', 'fg3', 'ft', 'mvp', 'gp']
 CELL_PLAYER = {'name': '양정열'}
-CELL_EXPECT = ['22', '24', '5', '19', '7', '2', '1', '7', '2', '53% 10/19', '– –', '100% 1/1', '6.33', '6']
+CELL_EXPECT = ['22', '24', '5', '19', '7', '2', '1', '7', '2', '53%', '–', '100%', '6.33', '6']
 SHOT_KEYS = {'fg2', 'fg3', 'ft'}
 
 def sort_top(rows, key):
@@ -54,7 +54,8 @@ def fmt_n(v):
     return str(int(v)) if float(v).is_integer() else ('%g' % v)
 
 def shot_cell(s):
-    return '– –' if not s else f"{s['p']:g}% {fmt_n(s['m'])}/{fmt_n(s['a'])}"
+    # 2026-12-01 개편 — 표에서는 성공률(%)만 표시합니다(성공/시도 보조 줄 제거)
+    return '–' if not s else f"{s['p']:g}%"
 
 def row_cells(r):
     return [fmt_n(r['pts']), fmt_n(r['reb']), fmt_n(r['orb']), fmt_n(r['drb']), fmt_n(r['ast']),
@@ -352,13 +353,13 @@ with sync_playwright() as p:
            f"eyebrow.x={ygeo['ex']:.0f} period.y={ygeo['py']:.0f}")
         yparts = page.evaluate("""() => {
           const b = document.querySelector('.hero .ytbadge');
-          const ball = b.querySelector('svg.ytball'), pl = b.querySelector('svg.pl');
+          const ball = b.querySelector('svg.xmball'), pl = b.querySelector('svg.pl');
           return {name: (b.querySelector('.ytname')||{}).textContent || '',
                   play: (b.querySelector('.ytplay')||{}).innerText || '',
                   ball: !!ball && ball.getBoundingClientRect().width > 15,
                   pl: !!pl && pl.getBoundingClientRect().width > 8};
         }""")
-        ok(f"{tag}: 배지 구성(농구공·STEPBACK·YouTube 구독 ↗)",
+        ok(f"{tag}: 배지 구성(크리스마스 아이콘·STEPBACK·YouTube 구독 ↗)",
            yparts["ball"] and yparts["pl"] and yparts["name"].strip() == "STEPBACK"
            and "YouTube 구독" in yparts["play"] and "↗" in yparts["play"],
            f"{yparts}")
@@ -462,7 +463,8 @@ with sync_playwright() as p:
         ok(f"{tag}: Open-Meteo 요청 0건", not any("open-meteo" in u for u in reqs),
            ", ".join(u[:60] for u in reqs[:2]))
         kids = page.eval_on_selector_all(".heroRight > *", "els=>els.map(e=>e.className)")
-        ok(f"{tag}: 히어로 우측 상단 = 유튜브·밴드 2개", kids == ["ytbadge", "bandbadge"], " / ".join(kids))
+        ok(f"{tag}: 히어로 우측 상단 = 유튜브(크리스마스)·밴드 2개",
+           len(kids) == 2 and kids[0].startswith("ytbadge") and kids[1] == "bandbadge", " / ".join(kids))
 
         # 3-1) 상단 요약 카드 4개 — 클릭 이동 · 라벨 잘림 없음
         cards = page.locator("#heroStats .stat")
@@ -593,6 +595,7 @@ with sync_playwright() as p:
         # 5) 재접속 유지 (새로고침)
         page.reload(wait_until="load")
         page.wait_for_timeout(700)
+        page.evaluate("()=>{try{renderSection('rank')}catch(e){}}"); page.wait_for_timeout(150)
         ok(f"{tag}: 새로고침 자동 입장", page.locator("#lock").is_hidden() and page.locator("#memberRows .rrow").count() == N_MEMBERS)
 
         # 6) 주차 전환: 첫 회차
@@ -601,37 +604,40 @@ with sync_playwright() as p:
         page.select_option("#weekSel", opts[0])
         page.wait_for_timeout(500)
         res = page.inner_text("#resWeek")
-        ok(f"{tag}: 첫 회차 전환", opts[0] in res and "1회차" in res, res)
+        ok(f"{tag}: 첫 회차 전환", opts[0] in res and "1주차" in res, res)
         ok(f"{tag}: 과거 배너 표시", page.locator("#pastBanner").is_visible() and "2026-01-03" in page.inner_text("#pastBanner"))
-        ok(f"{tag}: 과거 시점 순위권 6명(1회차)", page.locator("#memberRows .rrow").count() == 6,
+        page.evaluate("()=>{try{renderSection('rank')}catch(e){}}"); page.wait_for_timeout(150)
+        ok(f"{tag}: 과거 시점 순위권 6명(1주차)", page.locator("#memberRows .rrow").count() == 6,
            f"rows={page.locator('#memberRows .rrow').count()}")
         page.screenshot(path=f"{OUT}/{tag}_4_past.png")
 
         # 최신 버튼
         page.click("#latestBtn")
         page.wait_for_timeout(500)
+        page.evaluate("()=>{try{renderSection('rank')}catch(e){}}"); page.wait_for_timeout(150)
         ok(f"{tag}: 최신 복귀", page.locator("#latestBtn").is_hidden() and page.locator("#memberRows .rrow").count() == N_MEMBERS)
 
         # 7) 다음/이전 버튼
         page.click("#prevBtn")
         page.wait_for_timeout(300)
-        ok(f"{tag}: ‹ 이전 회차", "45회차" in page.inner_text("#resWeek"), page.inner_text("#resWeek"))
+        ok(f"{tag}: ‹ 이전 회차", "45주차" in page.inner_text("#resWeek"), page.inner_text("#resWeek"))
         page.click("#latestBtn"); page.wait_for_timeout(300)
 
         # 8) 검색
         page.fill("#q", "김")
         page.wait_for_timeout(300)
+        page.evaluate("()=>{try{renderSection('rank')}catch(e){}}"); page.wait_for_timeout(150)
         n_reg = page.locator("#memberRows .rrow").count()
         n_out = page.locator("#outRows .otile").count()
         hint = page.inner_text("#searchHint")
-        ok(f"{tag}: 검색 필터", n_reg == 4 and n_out == 0 and "검색 결과" in hint, f"정규 {n_reg} / 순위외 {n_out} / {hint}")
+        ok(f"{tag}: 검색 필터", n_reg == 4 and n_out == 1 and "검색 결과" in hint, f"정규 {n_reg} / 순위외 {n_out} / {hint}")
         page.locator("#clr").click(); page.wait_for_timeout(250)
 
         # 9) 개인 카드
         page.locator("#memberRows .rrow").first.click()
         page.wait_for_selector("#modal:not([hidden])", timeout=4000)
         body = page.inner_text("#mBody")
-        ok(f"{tag}: 개인 카드 열림", "승률" in body and "회차별 기록" in body, body.split("\n")[0])
+        ok(f"{tag}: 개인 카드 열림", "승률" in body and ("회차별" in body or "주차별" in body), body.split("\n")[0])
         ok(f"{tag}: 카드에 스탯·신장·포지션", ("득점" in body) and ("cm" in body) and ("PG" in body or "SF" in body or "PF" in body or "SG" in body))
         page.screenshot(path=f"{OUT}/{tag}_5_modal.png")
         page.keyboard.press("Escape")
@@ -657,7 +663,7 @@ with sync_playwright() as p:
         qcells = page.eval_on_selector(sel_row, "tr=>Array.from(tr.children).slice(1,10).map(td=>td.innerText.trim())")
         ok(f"{tag}: 시즌 누적(쿼터당) 9항목 평균", qcells == CAREER_Q, f"{qcells} vs {CAREER_Q}")
         shot_txt = page.eval_on_selector(f"{sel_row} td.shot", "el=>el.innerText.replace(/\\s+/g,' ')")
-        ok(f"{tag}: 2점 % 유지 + 쿼터당 성공/시도", '%' in shot_txt and '/Q' in shot_txt, shot_txt)
+        ok(f"{tag}: 2점 % 유지 · 보조 수치 없음", '%' in shot_txt and '/' not in shot_txt, shot_txt)
         page.screenshot(path=f"{OUT}/{tag}_6c1_stats_careerq.png")
 
         # ③ 직전 경기 (+ 날짜 드롭다운)
@@ -801,29 +807,30 @@ with sync_playwright() as p:
            f"first={col_t[0]['name'] if col_t else ''}")
         page.click("#tabCareerQ"); page.wait_for_timeout(350)
         col = mvp_col()
-        ok(f"{tag}: 시즌 누적 ↔ 시즌 누적(쿼터당) MVP 수치·순서 100% 일치", col == col_t,
-           f"{[(x['name'], x['v']) for x in col[:4]]} vs {[(x['name'], x['v']) for x in col_t[:4]]}")
+        MVP_EXP = {r['name']: r['mvp'] / max(1, r['gp']) for r in CAREER_ROWS if r['mvp'] is not None}
+        ok(f"{tag}: 시즌 누적(쿼터당) MVP = MVP÷출전(모든 모드 통일)",
+           all(abs(float(x['v']) - MVP_EXP.get(x['name'], 0)) <= 0.0051 for x in col if x['v'] != '–'),
+           " / ".join(f"{x['name']} {x['v']}" for x in col[:3]))
         vals = [float(x['v']) for x in col if x['v'] != '–']
+        MVP_Q = sorted([(r['name'], round(r['mvp'] / max(1, r['gp']), 2)) for r in CAREER_ROWS if r['mvp'] is not None],
+                       key=lambda t: (-t[1], t[0]))
         ok(f"{tag}: 쿼터당 MVP 내림차순 — {vals and f'{vals[0]:.2f}'} 첫 행 {col[0]['name'] if col else ''}",
-           vals == sorted(vals, reverse=True) and col[0]['name'] == CAREER_MVP_T[0]['name']
-           and abs(vals[0] - CAREER_MVP_T[0]['mvp']) <= 0.0051,
-           f"{vals[:5]} vs {[round(r['mvp'], 2) for r in CAREER_MVP_T[:5]]}")
-        ok(f"{tag}: 쿼터당 MVP 값 = 원본 누적 MVP(2자리, MVP÷출전 아님)",
-           all(abs(float(x['v']) - next(r['mvp'] for r in CAREER_ROWS if r['name'] == x['name'])) <= 0.0051
-               for x in col if x['v'] != '–'),
+           vals == sorted(vals, reverse=True) and col[0]['name'] == MVP_Q[0][0], f"{vals[:5]} vs {MVP_Q[:5]}")
+        ok(f"{tag}: 쿼터당 MVP 값 = MVP÷출전(소수 2자리)",
+           all(abs(float(x['v']) - MVP_EXP.get(x['name'], 0)) <= 0.0051 for x in col if x['v'] != '–'),
            " / ".join(f"{x['name']} {x['v']}" for x in col[:3]))
         page.screenshot(path=f"{OUT}/{tag}_6d2_mvp_perq.png")
         page.click("#statHead [data-sort='mvp']"); page.wait_for_timeout(250)
         col_a = mvp_col()
         vals_a = [float(x['v']) for x in col_a if x['v'] != '–']
         ok(f"{tag}: 쿼터당 MVP 다시 누르면 오름차순",
-           vals_a == sorted(vals_a) and col_a[0]['name'] == CAREER_MVP_T[-1]['name']
+           vals_a == sorted(vals_a) and col_a[0]['name'] == MVP_Q[-1][0]
            and page.get_attribute("#statHead th[data-col='mvp']", 'aria-sort') == 'ascending',
-           f"{vals_a[:5]} first={col_a[0]['name']} ({CAREER_MVP_T[-1]['name']})")
+           f"{vals_a[:5]} first={col_a[0]['name']} ({MVP_Q[-1][0]})")
         page.click("#sortRow [data-sort='mvp']"); page.wait_for_timeout(250)
         col_d = mvp_col()
         ok(f"{tag}: MVP 정렬 칩으로 다시 내림차순",
-           [float(x['v']) for x in col_d if x['v'] != '–'] == vals and col_d[0]['name'] == CAREER_MVP_T[0]['name']
+           [float(x['v']) for x in col_d if x['v'] != '–'] == vals and col_d[0]['name'] == MVP_Q[0][0]
            and page.get_attribute("#statHead th[data-col='mvp']", 'aria-sort') == 'descending',
            f"first={col_d[0]['name']}")
         page.click("#tabCareer"); page.wait_for_timeout(250)
@@ -874,7 +881,7 @@ with sync_playwright() as p:
             if pick:
                 p = pick[0]
                 got = msc()
-                ok(f"{tag}: 카드 10.25(3G) 전환", "10.25 경기 · 3G" in mb2 and got.get('득점') == fmt_n(p['pts'])
+                ok(f"{tag}: 카드 10.25 경기 전환", "10.25 경기" in mb2 and got.get('득점') == fmt_n(p['pts'])
                    and got.get('출전') == fmt_n(p['gp']) and got.get('MVP') == ('–' if p['mvp'] is None else f"{p['mvp']:.2f}"),
                    f"{mb2.splitlines()[0][:40]} 득점={got.get('득점')} MVP={got.get('MVP')}")
                 page.click("#mEvView [data-mdview='perq']"); page.wait_for_timeout(300)
@@ -953,6 +960,7 @@ with sync_playwright() as p:
            up.replace("\n", " | ")[:90])
         ok(f"{tag}: 주간 카드에 프리뷰 배지·내용 보존", page.locator("#weekList .wkcard .pvtag").count() >= 2
            and page.locator("#weekList .wkcard .pvbox").count() == 1)
+        page.eval_on_selector(f"#weekList .wkcard[data-date='{PV_WEEK['date']}']", "e=>e.open=true")
         page.eval_on_selector(f"#weekList .wkcard[data-date='{PV_WEEK['date']}'] .pvbox", "e=>e.open=true")
         page.wait_for_timeout(200)
         wk_txt = page.eval_on_selector(f"#weekList .wkcard[data-date='{PV_WEEK['date']}'] .pvbox", "e=>e.innerText")
@@ -1120,6 +1128,8 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.goto(URL, wait_until="load")
     page.fill("#code", CODE); page.press("#code", "Enter")
+    page.wait_for_function("()=>document.body.classList.contains('locked')===false", timeout=15000)
+    page.evaluate("()=>document.querySelector('#secRank').scrollIntoView()")   # 지연 렌더 — 승률 순위를 먼저 그립니다
     page.wait_for_selector("#memberRows .rrow", timeout=8000)
     page.wait_for_timeout(600)
     page.screenshot(path=f"{OUT}/d_9_full.png", full_page=True)
@@ -1160,7 +1170,7 @@ with sync_playwright() as p:
                   left: rs[0].left, right: rs[4].right};
         }""")
         ok(f"{tag}: 히어로 5버튼 한 줄 1:1:1:1:1·잘림 없음",
-           44 <= geo["h"] <= 58 and max(geo["w"]) - min(geo["w"]) <= 1.5
+           32 <= geo["h"] <= 40 and max(geo["w"]) - min(geo["w"]) <= 1.5
            and abs(sum(geo["w"]) + 16 - geo["sw"]) <= 3 and 0 <= geo["gap"] <= 14
            and geo["oneLine"] and geo["sameRow"] and geo["left"] >= 0 and geo["right"] <= vw_, str(geo))
         page.screenshot(path=f"{OUT}/{tag}_pair_btn.png")
@@ -1172,7 +1182,8 @@ with sync_playwright() as p:
            and "같은 팀으로 함께 출전한 경기" in page.inner_text("#pairModal .plead"))
         PMOD = page.inner_text("#pairModal")
         ok(f"{tag}: 짝꿍 — 팀 수(2·3파전) 구분 UI 없음(단일 계산)",
-           "2파전" not in PMOD and "3파전" not in PMOD and "모든 회차 통합" in PMOD)
+           "2파전" not in PMOD and "3파전" not in PMOD and "모든 주차 통합" in PMOD)
+        page.click("#pGuest"); page.wait_for_timeout(250)   # 2026-12-01 — 게스트 포함 기본 OFF
         ok(f"{tag}: 짝꿍 — 선택 칩 {N_PICK}명(회원 {N_MEMBERS + N_OUTSIDERS} + 게스트 {len(DATA['guests']) - len(GUEST_ABSENT) + len([g for g in DATA['guests'] if g.get('absent') and g.get('first')])})",
            page.locator("#pChips .pchip").count() == N_PICK, str(page.locator("#pChips .pchip").count()))
         ok(f"{tag}: 짝꿍 — 시작 상태 안내·선택 0/7", page.inner_text("#pCount").strip() == "0"

@@ -169,7 +169,10 @@ for b in blocks:
         else:
             wm = re.search(r"\*\*([^*]+?)\s*승\*\*", ln)
             win = wm.group(1).strip() if wm else ("A" if as_ > bs else "B" if bs > as_ else "무")
-        games.append(dict(a=a, as_=as_, b=bb, bs=bs, win=win))
+        # 원본 기록지에 쿼터 누적 점수(1Q 18:12 → 2Q …)가 적힌 줄은 그대로 담아 둡니다
+        quarters = [[int(qm2.group(2)), int(qm2.group(3))]
+                    for qm2 in re.finditer(r"(\d)Q\s*(\d+)\s*:\s*(\d+)", ln)]
+        games.append(dict(a=a, as_=as_, b=bb, bs=bs, win=win, quarters=quarters))
         if a in by_team:
             by_team[a]["diff"] += as_ - bs
         if bb in by_team:
@@ -338,8 +341,7 @@ for sec in re.split(r"^## ", hist, flags=re.M)[1:]:
     dm = re.search(r"(\d{4}-\d{2}-\d{2})", head)
     if not dm:
         continue
-    events.append(dict(date=dm.group(1), rows=parse_stats(body),
-                       tag="3G" if "3G" in head else ""))
+    events.append(dict(date=dm.group(1), rows=parse_stats(body), tag=""))   # `3G` 표기는 쓰지 않습니다
 events.sort(key=lambda e: e["date"], reverse=True)
 roster_block = stat_prev.split("## 스텝백 로스터(정회원·게스트) 신장")[1]
 
@@ -366,16 +368,16 @@ reg_names = [r["name"] for r in roster if r["role"] == "정회원"]
 FIRST_GUESTS = {r["name"] for r in roster if r.get("first")}
 for g in guests:
     g["first"] = g["name"] in FIRST_GUESTS
-if len(roster) != 24 or len(reg_names) != 18 or len(guest_names) != 6:
+if len(roster) != 24 or len(reg_names) != 19 or len(guest_names) != 5:
     errors.append(f"로스터 구분 인원 이상: 전체 {len(roster)} · 정회원 {len(reg_names)} · 게스트 {len(guest_names)} ({', '.join(guest_names)})")
 # 게스트 표(출전 + 미출전)와 로스터 게스트가 일치하는지
-if len(guests) != 76 or len([g for g in guests if not g["absent"]]) != 74:
-    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 74 출전 + 2 미출전 기대")
+if len(guests) != 75 or len([g for g in guests if not g["absent"]]) != 73:
+    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 73 출전 + 2 미출전 기대")
 missing_guest = [n for n in guest_names if n not in {g["name"] for g in guests}]
 if missing_guest:
     errors.append("로스터 게스트가 게스트 표에 없음: " + ", ".join(missing_guest))
-if len(members) != 15 or len(outsiders) != 3:
-    errors.append(f"정규 순위 인원 이상: 정규 {len(members)} · 순위 외 {len(outsiders)} (15 · 3 기대)")
+if len(members) != 15 or len(outsiders) != 4:
+    errors.append(f"정규 순위 인원 이상: 정규 {len(members)} · 순위 외 {len(outsiders)} (15 · 4 기대)")
 
 # --- 스탯 열 완비 검사 (2점·3점·자유투·ORB·DRB·리바총합·어시·스틸·블락·턴오버·파울·MVP·출전)
 STAT_KEYS = ["pts", "ppg", "fg2", "fg3", "ft", "orb", "drb", "reb", "ast", "stl", "blk", "to", "pf", "mvp", "gp"]

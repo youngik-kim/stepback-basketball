@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070a12">
+<title>스텝백 STEPBACK · 기록작성</title>
+<style>
+:root{--bg:#070a12;--bg2:#0b1120;--card:#111a2b;--card2:#162138;--line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.14);--tx:#eef4ff;--tx2:#9fb0cc;--tx3:#6b7c99;--acc:#33e0c4;--acc2:#5b9cff;
+  --gold:#ffd166;--amber:#ffb347;--lime:#c8ff3d;--red:#ff6b6b;--green:#38e08b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(900px 420px at 50% -180px,rgba(51,224,196,.16),transparent 70%),var(--bg);
+  color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font-family:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px 60px}
+/* lock */
+.lock{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(600px 380px at 50% 0%,rgba(51,224,196,.18),transparent 70%),#05070d}
+.lock[hidden]{display:none}
+.lockcard{width:100%;max-width:350px;text-align:center;padding:24px 18px;border-radius:20px;
+  background:linear-gradient(170deg,rgba(22,33,56,.96),rgba(11,17,32,.96));border:1px solid var(--line2)}
+.lockcard h1{margin:6px 0 4px;font-size:21px;font-weight:900}
+.lockcard .sub{font-size:11.5px;color:var(--tx2);line-height:1.6;margin:0 0 14px}
+.lockcard input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx);font-size:20px;font-weight:900;text-align:center;letter-spacing:.3em;outline:none}
+.lockcard button{width:100%;height:48px;margin-top:8px;border-radius:12px;border:0;
+  background:linear-gradient(96deg,var(--acc),#7ef0d8);color:#04120f;font-size:14px;font-weight:900;cursor:pointer}
+.lerr{font-size:11px;font-weight:800;color:#ff9a9a;margin:8px 0 0;min-height:14px}
+/* header */
+.hd{display:flex;align-items:center;gap:8px;padding:14px 0 8px;flex-wrap:wrap}
+.hd a.back{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--tx2);text-decoration:none;
+  font-size:11px;font-weight:900;white-space:nowrap}
+.hd h1{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.hd .who{margin-left:auto;font-size:10px;color:var(--tx3);font-weight:800}
+.sub{font-size:11px;color:var(--tx3);font-weight:700;line-height:1.55;margin:0 0 10px;word-break:keep-all}
+/* tabs */
+.tabs{display:flex;gap:5px;margin:2px 0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx2);font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:rgba(51,224,196,.18);border-color:rgba(51,224,196,.6);color:#bff6ec}
+.pane[hidden]{display:none}
+/* common bar */
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 9px}
+.bar label{font-size:10px;font-weight:900;color:var(--tx3);letter-spacing:.04em}
+.bar select,.bar input[type=date]{height:32px;border-radius:9px;border:1px solid var(--line2);
+  background:rgba(20,30,48,.92);color:var(--tx);font-size:11.5px;font-weight:800;padding:0 8px;max-width:100%}
+.qsel{display:flex;gap:4px;margin:0 0 10px;flex-wrap:wrap}
+.qsel button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-size:10.5px;font-weight:900;cursor:pointer}
+.qsel button[aria-pressed="true"]{background:rgba(91,156,255,.2);border-color:rgba(91,156,255,.65);color:#cfe1ff}
+/* roster pick + counters */
+.card{border:1px solid var(--line2);border-radius:13px;background:rgba(255,255,255,.035);padding:10px;margin:0 0 9px}
+.card h2{margin:0 0 6px;font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card h2 span{margin-left:auto;font-size:10px;color:var(--tx3);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:4px;max-height:132px;overflow-y:auto}
+.chips button{height:27px;padding:0 8px;border-radius:7px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-size:10.5px;font-weight:900;cursor:pointer}
+.chips button.on{background:rgba(91,156,255,.22);border-color:rgba(91,156,255,.65);color:#cfe1ff}
+.chips button i{font-style:normal;color:var(--gold);font-size:9px;margin-left:3px}
+.pname{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.pname select{height:34px;border-radius:9px;border:1px solid var(--line2);background:rgba(20,30,48,.92);color:var(--tx);
+  font-size:13px;font-weight:900;padding:0 9px;max-width:60%}
+.pname .tot{margin-left:auto;font-size:10.5px;color:var(--tx3);font-weight:800}
+.pname .tot b{color:var(--acc);font-size:13px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stats .st{position:relative;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.04);
+  padding:6px 4px;text-align:center;min-width:0}
+.stats .st .k{font-size:9px;font-weight:900;color:var(--tx3);letter-spacing:-.02em;white-space:nowrap}
+.stats .st .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.stats .st button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;border-radius:10px}
+.stats .st .minus{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:6px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.07);color:var(--tx2);font-size:11px;font-weight:900;line-height:1;cursor:pointer;z-index:2}
+.stats .st.plus{background:rgba(51,224,196,.12);border-color:rgba(51,224,196,.4)}
+.stats .st:active{transform:scale(.97)}
+.hint2{font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:6px 0 0;word-break:keep-all}
+/* auto */
+.micbtn{width:100%;height:46px;border-radius:12px;border:0;background:linear-gradient(96deg,#ff8fb1,#ffd0dd);color:#2a0713;
+  font-size:14px;font-weight:900;cursor:pointer;margin:0 0 7px}
+.micbtn.on{background:linear-gradient(96deg,#ff6b6b,#ffb3b3);color:#2a0608}
+.guide{border-left:3px solid rgba(255,209,102,.6);background:rgba(255,209,102,.07);border-radius:0 9px 9px 0;
+  padding:7px 9px;font-size:10.5px;color:var(--tx2);font-weight:700;line-height:1.6;margin:0 0 9px;word-break:keep-all}
+.guide b{color:#ffe6a8}
+.txlog{max-height:150px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;background:rgba(0,0,0,.22);
+  padding:7px 8px;font-size:10.5px;line-height:1.65;color:var(--tx2);margin:0 0 8px;min-height:52px}
+.txlog .it{display:flex;gap:5px;align-items:baseline}
+.txlog .it b{color:var(--acc);font-weight:900;white-space:nowrap}
+.txlog .it em{font-style:normal;color:var(--tx3);font-size:9px;margin-left:auto}
+.txlog .raw{color:var(--tx3)}
+.row2{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.row2 button{flex:1 1 auto;height:34px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-size:11px;font-weight:900;cursor:pointer}
+.row2 button.ok{background:rgba(78,227,154,.16);border-color:rgba(78,227,154,.55);color:#b8f5d2}
+.field{display:flex;gap:6px;align-items:center;margin:0 0 7px;flex-wrap:wrap}
+.field label{font-size:10px;font-weight:900;color:var(--tx3);white-space:nowrap}
+.field input{flex:1 1 140px;min-width:0;height:32px;border-radius:9px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx);font-size:11.5px;padding:0 9px;outline:none}
+.vidwrap{border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#05080f;margin:0 0 8px;min-height:170px}
+.vidwrap iframe,.vidwrap video{display:block;width:100%;height:190px;border:0;background:#000}
+.tagpad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 8px}
+.tagpad button{height:40px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx);font-size:10.5px;font-weight:900;cursor:pointer}
+.tagpad button:active{transform:scale(.96);background:rgba(91,156,255,.22)}
+/* summary */
+.sumhead{display:flex;align-items:center;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.sumhead h2{margin:0;font-size:13px;font-weight:900}
+.sumhead .btns{margin-left:auto;display:flex;gap:4px}
+.sumhead .btns button{height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx2);font-size:10px;font-weight:900;cursor:pointer}
+.sumhead .btns button.ok{background:rgba(78,227,154,.16);border-color:rgba(78,227,154,.55);color:#b8f5d2}
+.sumfit{position:relative;width:100%;border:1px solid var(--line2);border-radius:11px;background:#0a1120;overflow:hidden}
+.sumfit .inner{transform-origin:top left;padding:4px}
+.sumtbl{border-collapse:collapse;font-variant-numeric:tabular-nums;width:auto;table-layout:fixed}
+.sumtbl th,.sumtbl td{border:1px solid rgba(255,255,255,.14);text-align:center;padding:1px 0;white-space:nowrap;font-size:11px}
+.sumtbl col.c-nm{width:78px}.sumtbl col.c-st{width:30px}.sumtbl col.c-q{width:28px}
+.sumtbl th{background:#16213a;color:#cfe1ff}
+.sumtbl td.nm{text-align:left;font-weight:900;background:#101a2c}
+.sumtbl tr.tot td{background:rgba(51,224,196,.12);font-weight:900}
+.sumtbl .qsep{border-left:2px solid rgba(200,255,61,.55)}
+.note{font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);z-index:300;
+  background:rgba(10,16,28,.96);border:1px solid var(--line2);border-radius:11px;padding:9px 14px;
+  font-size:11.5px;font-weight:800;color:var(--tx);opacity:0;transition:.18s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div class="lockcard">
+    <div style="font-size:30px">✍️</div>
+    <h1>기록작성</h1>
+    <p class="sub">스텝백 입장 코드를 입력하면<br>메인과 같은 세션으로 열립니다.</p>
+    <form id="lockForm" novalidate>
+      <input id="code" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="입장 코드">
+      <button type="submit" id="go">입장하기</button>
+    </form>
+    <p class="lerr" id="lerr" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="hd">
+    <a class="back" href="index.html">← 스텝백 홈으로</a>
+    <h1>✍️ 개인기록지 작성</h1>
+    <span class="who" id="who"></span>
+  </div>
+  <p class="sub">한 경기의 개인 기록을 <b>수기</b>·<b>녹음(자동)</b>·<b>영상(자동)</b> 세 가지 방식으로 적고, 마지막에 <b>📸 캡쳐용 요약표</b> 한 장으로 정리합니다. 입력값은 이 기기에 자동 저장됩니다.</p>
+
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="manual" aria-pressed="true">① 수기 작성</button>
+    <button type="button" role="tab" data-tab="audio" aria-pressed="false">② 자동(녹음분석)</button>
+    <button type="button" role="tab" data-tab="video" aria-pressed="false">③ 자동(영상분석)</button>
+  </div>
+
+  <div class="bar">
+    <label for="rDate">경기일</label>
+    <select id="rDate" aria-label="경기일"></select>
+    <label>쿼터</label>
+    <div class="qsel" id="qSel" role="group" aria-label="쿼터 선택" style="margin:0"></div>
+  </div>
+
+  <!-- ① 수기 -->
+  <section class="pane" data-pane="manual">
+    <div class="card">
+      <h2>참석 선수 <span id="attCnt"></span></h2>
+      <div class="chips" id="attChips"></div>
+      <p class="hint2">정회원·게스트를 눌러 참석자를 고릅니다. 고른 선수만 아래 카운터와 요약표에 나옵니다(기본: 최근 경기 명단).</p>
+    </div>
+    <div class="card">
+      <h2>스탯 입력 <span id="qLabel"></span></h2>
+      <div class="pname">
+        <select id="pSel" aria-label="선수 선택"></select>
+        <span class="tot">이번 경기 <b id="pTot">0</b>점</span>
+      </div>
+      <div class="stats" id="stPad"></div>
+      <p class="hint2">칸을 누르면 +1, 오른쪽 아래 <b>−</b>로 하나 지웁니다. 선택한 쿼터에 쌓이고, 요약표는 쿼터별·합계를 함께 보여 줍니다.</p>
+    </div>
+  </section>
+
+  <!-- ② 녹음 -->
+  <section class="pane" data-pane="audio" hidden>
+    <div class="card">
+      <h2>현장 녹음 가이드 <span>이렇게 말하면 자동으로 잡힙니다</span></h2>
+      <div class="guide">
+        <b>“3번 리바운드”</b> · <b>“이름 어시스트”(예: 5번)</b> · <b>“7번 2점”</b> · <b>“자유투 성공 5번”</b><br>
+        쿼터가 바뀌면 <b>“2쿼터 시작”</b> 이라고 말해 주세요. 이름은 등록된 선수 이름이나 등번호로 인식합니다.
+      </div>
+      <div class="row2">
+        <button type="button" class="micbtn" id="micBtn">🎙 실시간 녹음 시작 (브라우저 인식)</button>
+      </div>
+      <div class="txlog" id="txLog"><span class="raw">아직 인식된 문장이 없습니다.</span></div>
+      <div class="row2">
+        <button type="button" id="txClear">기록 지우기</button>
+        <button type="button" class="ok" id="txApply">인식 결과 요약 보기</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>녹음 파일 분석 <span>API 키가 있을 때</span></h2>
+      <div class="field"><label for="apiKey">API 키</label><input id="apiKey" type="password" placeholder="sk-… (이 기기에만 저장)" autocomplete="off"></div>
+      <div class="field"><label for="apiBase">엔드포인트</label><input id="apiBase" type="text" value="https://api.openai.com/v1/audio/transcriptions"></div>
+      <div class="field"><input id="audioFile" type="file" accept="audio/*" aria-label="녹음 파일"></div>
+      <div class="row2"><button type="button" class="ok" id="audioGo">파일 전사하기</button></div>
+      <p class="hint2">키가 없거나 서버가 막혀 있으면 위의 <b>실시간 녹음</b>을 쓰세요. 파일 전사는 키를 가진 본인 계정으로만 요청합니다(서버를 거치지 않습니다).</p>
+      <div class="txlog" id="fileLog"><span class="raw">전사 결과가 여기에 나옵니다.</span></div>
+    </div>
+  </section>
+
+  <!-- ③ 영상 -->
+  <section class="pane" data-pane="video" hidden>
+    <div class="card">
+      <h2>영상 태거 (1단계 반자동) <span>재생하며 원터치</span></h2>
+      <div class="field"><label for="ytUrl">유튜브 URL</label><input id="ytUrl" type="url" placeholder="https://youtu.be/… 또는 재생목록 영상 주소"></div>
+      <div class="row2"><button type="button" class="ok" id="ytGo">영상 불러오기</button><button type="button" id="vidFileBtn">로컬 영상 열기</button></div>
+      <input id="vidFile" type="file" accept="video/*" hidden>
+      <div class="vidwrap" id="vidWrap"><div style="padding:26px;text-align:center;color:var(--tx3);font-size:11px;font-weight:800">유튜브 주소를 넣거나 로컬 영상을 열면 여기에 재생됩니다.</div></div>
+      <div class="pname">
+        <select id="vSel" aria-label="태그할 선수"></select>
+        <span class="tot">현재 <b id="vTime">0:00</b> · 태그 <b id="vN">0</b>개</span>
+      </div>
+      <div class="tagpad" id="tagPad"></div>
+      <div class="txlog" id="tagLog"><span class="raw">태그한 기록이 여기에 쌓입니다.</span></div>
+      <p class="hint2">버튼을 누르면 그 순간의 재생 시각과 함께 기록됩니다(로컬 영상은 실제 재생 시각, 유튜브는 플레이어 API가 허용할 때).</p>
+    </div>
+  </section>
+
+  <!-- 요약 -->
+  <div class="card" style="padding:8px 8px 10px">
+    <div class="sumhead">
+      <h2>📸 캡쳐용 요약표</h2>
+      <div class="btns">
+        <button type="button" id="pngBtn">PNG 저장</button>
+        <button type="button" id="kkBtn">카톡 복사</button>
+        <button type="button" class="ok" id="jsonBtn">JSON 복사</button>
+      </div>
+    </div>
+    <div class="sumfit" id="sumFit"><div class="inner" id="sumInner"></div></div>
+    <p class="note" id="sumNote"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== ENC (index.html 과 같은 salt·세션 키를 씁니다) ===== */
+const ENC = /*__ENC__*/;
+const LS_KEY = 'stepback-lock-v1';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64buf = s => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+const bufB64 = buf => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+let DATA = null;
+
+function toast(t) {
+  const el = $('#toast');
+  el.textContent = t || '';
+  el.classList.toggle('on', !!t);
+  clearTimeout(toast._t);
+  if (t) toast._t = setTimeout(() => el.classList.remove('on'), 2400);
+}
+async function deriveKey(pin) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64buf(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function inflate(buf) {
+  const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function decrypt(key) {
+  let buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64buf(ENC.iv) }, key, b64buf(ENC.ct));
+  if (ENC.zip === 'gzip') buf = await inflate(buf);
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+async function unlockWith(pin, save) {
+  const key = await deriveKey(pin);
+  const data = await decrypt(key);
+  if (save) { try { localStorage.setItem(LS_KEY, bufB64(await crypto.subtle.exportKey('raw', key))); } catch (e) { } }
+  boot(data);
+}
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#code').value.trim();
+  if (!v) { $('#lerr').textContent = '입장 코드를 입력해 주세요.'; return; }
+  $('#go').disabled = true;
+  try { await unlockWith(v, true); }
+  catch (err) { $('#lerr').textContent = '입장 코드가 올바르지 않습니다.'; $('#go').disabled = false; $('#code').select(); }
+});
+(async function () {
+  let saved = null;
+  try { saved = localStorage.getItem(LS_KEY); } catch (e) { }
+  if (saved) {
+    try {
+      const key = await crypto.subtle.importKey('raw', b64buf(saved), { name: 'AES-GCM' }, true, ['decrypt']);
+      const data = await decrypt(key);
+      boot(data); return;
+    } catch (e) { }
+  }
+  setTimeout(() => { try { $('#code').focus(); } catch (e) { } }, 120);
+})();
+
+/* ============ 상태 ============ */
+const REC_KEY = 'stepback-record-v1';
+const STATS = [['p2', '2점'], ['p3', '3점'], ['ft', '자유투'], ['reb', '리바'], ['ast', '어시'], ['stl', '스틸'], ['blk', '블락']];
+const QKEYS = [0, 1, 2, 3, 4, 5];
+let REC = { date: '', players: {}, att: [], curQ: 0, ts: 0 };
+let PSEL = '';
+let LOG = [];
+function recLoad() {
+  try {
+    const raw = localStorage.getItem(REC_KEY);
+    if (raw) REC = Object.assign(REC, JSON.parse(raw) || {});
+  } catch (e) { }
+}
+function recSave() { try { localStorage.setItem(REC_KEY, JSON.stringify(REC)); } catch (e) { } }
+function zeroQ() { const o = {}; STATS.forEach(s => o[s[0]] = 0); return o; }
+function pRow(name) {
+  if (!REC.players[name]) REC.players[name] = QKEYS.map(zeroQ);
+  while (REC.players[name].length < 6) REC.players[name].push(zeroQ());
+  return REC.players[name];
+}
+function pTotal(name, key) {
+  const qs = REC.players[name] || [];
+  return qs.reduce((a, q) => a + ((q && q[key]) || 0), 0);
+}
+function pPts(name) { return pTotal(name, 'p2') * 2 + pTotal(name, 'p3') * 3 + pTotal(name, 'ft'); }
+
+/* ============ 부트 ============ */
+function boot(data) {
+  DATA = data;
+  recLoad();
+  $('#lock').hidden = true;
+  $('#app').hidden = false;
+  const weeks = (DATA.weeks || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (!REC.date) REC.date = weeks.length ? weeks[0].date : '';
+  $('#rDate').innerHTML = weeks.map(w => `<option value="${w.date}" ${w.date === REC.date ? 'selected' : ''}>${w.date} (${w.type})</option>`).join('')
+    || `<option value="${REC.date}">${REC.date}</option>`;
+  $('#who').textContent = '스텝백 · 개인기록지';
+  if (!REC.att.length) REC.att = defaultAtt();
+  renderQ();
+  renderAtt();
+  renderPad();
+  renderSum();
+  bind();
+}
+
+function defaultAtt() {
+  const weeks = (DATA.weeks || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const w = weeks[weeks.length - 1];
+  const out = [];
+  if (w) w.sheets.forEach(sh => Object.values(sh.rosters || {}).forEach(a => a.forEach(n => { if (out.indexOf(n) < 0) out.push(n); })));
+  if (out.length) return out;
+  return ((DATA.roster || []).filter(r => r.role === '정회원')).map(r => r.name);
+}
+function allNames() {
+  const out = [];
+  const push = n => { if (n && out.indexOf(n) < 0) out.push(n); };
+  ((DATA.members || [])).forEach(m => push(m.name));
+  ((DATA.outsiders || [])).forEach(m => push(m.name));
+  ((DATA.roster || [])).forEach(r => push(r.name));
+  return out;
+}
+function roleOf(n) {
+  const r = ((DATA.roster || [])).filter(x => x.name === n)[0];
+  return r ? r.role : '정회원';
+}
+function renderQ() {
+  $('#qSel').innerHTML = QKEYS.map(q =>
+    `<button type="button" data-q="${q}" aria-pressed="${REC.curQ === q}">${q + 1}Q</button>`).join('');
+  const lab = $('#qLabel');
+  if (lab) lab.textContent = (REC.curQ + 1) + 'Q 입력 중';
+}
+function renderAtt() {
+  const names = allNames();
+  $('#attChips').innerHTML = names.map(n => {
+    const on = REC.att.indexOf(n) >= 0;
+    return `<button type="button" data-att="${esc(n)}" class="${on ? 'on' : ''}">${esc(n)}${roleOf(n) === '게스트' ? '<i>G</i>' : ''}</button>`;
+  }).join('');
+  $('#attCnt').textContent = REC.att.length + '명 선택';
+  renderPSel();
+}
+function renderPSel() {
+  const list = REC.att.length ? REC.att : allNames();
+  if (list.indexOf(PSEL) < 0) PSEL = list[0] || '';
+  $('#pSel').innerHTML = list.map(n => `<option value="${esc(n)}" ${n === PSEL ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const vs = $('#vSel');
+  if (vs) vs.innerHTML = $('#pSel').innerHTML;
+}
+function renderPad() {
+  if (!PSEL) { $('#stPad').innerHTML = '<p class="hint2">참석자를 먼저 골라 주세요.</p>'; return; }
+  const q = pRow(PSEL)[REC.curQ] || zeroQ();
+  $('#stPad').innerHTML = STATS.map(s =>
+    `<div class="st ${q[s[0]] ? 'plus' : ''}"><div class="k">${s[1]}</div><div class="v">${q[s[0]] || 0}</div>`
+    + `<button type="button" data-add="${s[0]}" aria-label="${esc(PSEL)} ${s[1]} +1"></button>`
+    + `<span class="minus" data-sub="${s[0]}" role="button" aria-label="${s[1]} -1">−</span></div>`).join('');
+  $('#pTot').textContent = pPts(PSEL);
+}
+function bind() {
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) {
+      const t = tab.getAttribute('data-tab');
+      $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-tab') === t ? 'true' : 'false'));
+      $$('.pane').forEach(p => { p.hidden = p.getAttribute('data-pane') !== t; });
+      if (t === 'video') setTimeout(fitSum, 40);
+      return;
+    }
+    const q = e.target.closest('[data-q]');
+    if (q) { REC.curQ = Number(q.getAttribute('data-q')); recSave(); renderQ(); renderPad(); return; }
+    const at = e.target.closest('[data-att]');
+    if (at) {
+      const n = at.getAttribute('data-att');
+      const i = REC.att.indexOf(n);
+      if (i >= 0) REC.att.splice(i, 1); else REC.att.push(n);
+      recSave(); renderAtt(); renderPad(); renderSum(); return;
+    }
+    const add = e.target.closest('[data-add]');
+    if (add) { bump(PSEL, add.getAttribute('data-add'), 1); return; }
+    const sub = e.target.closest('[data-sub]');
+    if (sub) { bump(PSEL, sub.getAttribute('data-sub'), -1); return; }
+  });
+  $('#pSel').addEventListener('change', e => { PSEL = e.target.value; renderPad(); });
+  if ($('#vSel')) $('#vSel').addEventListener('change', () => { });
+  $('#rDate').addEventListener('change', e => { REC.date = e.target.value; recSave(); renderSum(); });
+  window.addEventListener('resize', fitSum);
+  /* ② 녹음 */
+  $('#micBtn').addEventListener('click', toggleMic);
+  $('#txClear').addEventListener('click', () => { LOG = []; paintLog('#txLog', LOG); });
+  $('#txApply').addEventListener('click', applyLog);
+  $('#audioGo').addEventListener('click', transcribeFile);
+  try { const k = localStorage.getItem('stepback-api-key'); if (k) $('#apiKey').value = k; } catch (e) { }
+  $('#apiKey').addEventListener('change', e => { try { localStorage.setItem('stepback-api-key', e.target.value.trim()); } catch (err) { } });
+  /* ③ 영상 */
+  $('#ytGo').addEventListener('click', loadYouTube);
+  $('#vidFileBtn').addEventListener('click', () => $('#vidFile').click());
+  $('#vidFile').addEventListener('change', loadLocalVideo);
+  $('#tagPad').innerHTML = STATS.map(s => `<button type="button" data-tag="${s[0]}">${s[1]}</button>`).join('');
+  $('#tagPad').addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-tag]');
+    if (!b) return;
+    e.preventDefault();
+    tagStat(b.getAttribute('data-tag'));
+  });
+  /* 요약 */
+  $('#pngBtn').addEventListener('click', savePng);
+  $('#kkBtn').addEventListener('click', () => { copyText(sumText()); toast('📋 카톡용 요약을 복사했습니다'); });
+  $('#jsonBtn').addEventListener('click', () => { copyText(JSON.stringify(exportRec(), null, 1)); toast('📋 JSON을 복사했습니다'); });
+}
+function bump(name, key, d) {
+  if (!name) return;
+  const q = pRow(name)[REC.curQ];
+  q[key] = Math.max(0, (q[key] || 0) + d);
+  REC.ts = Date.now();
+  recSave(); renderPad(); renderSum();
+}
+
+/* ============ ② 녹음 분석 ============ */
+let MIC = null, MIC_ON = false;
+function paintLog(sel, list) {
+  const el = $(sel);
+  if (!el) return;
+  el.innerHTML = list.length ? list.map(x =>
+    `<div class="it"><b>${esc(x.who || '기록')}</b><span>${esc(x.stat || '')}</span><em>${esc(x.q ? (x.q + 'Q') : '')}</em></div>`).join('')
+    : '<span class="raw">아직 인식된 문장이 없습니다.</span>';
+  el.scrollTop = el.scrollHeight;
+}
+const STAT_WORDS = [
+  ['p2', ['2점', '투점', '이점']], ['p3', ['3점', '쓰리', '삼점']], ['ft', ['자유투']],
+  ['reb', ['리바운드', '리바']], ['ast', ['어시스트', '어시', '도움']], ['stl', ['스틸']], ['blk', ['블락', '블록', '블럭']]
+];
+function resolveName(tok) {
+  const t = String(tok || '').replace(/\s/g, '');
+  if (!t) return '';
+  if (/^\d+$/.test(t)) return t;                 /* 등번호 허용 */
+  const names = allNames();
+  const hit = names.filter(n => n === t)[0] || names.filter(n => t.indexOf(n) >= 0 || n.indexOf(t) >= 0)[0];
+  return hit || '';
+}
+function parseLine(txt) {
+  const out = [];
+  const s = String(txt || '');
+  const qm = s.match(/(\d)\s*쿼터\s*(?:시작|스타트|부터)/) || s.match(/(\d)\s*(?:Q|큐)\s*(?:시작|스타트)/i);
+  if (qm) out.push({ kind: 'q', q: Number(qm[1]) });
+  STAT_WORDS.forEach(pair => {
+    pair[1].forEach(w => {
+      const re = new RegExp('([가-힣]{2,4}|\\d{1,2})\\s*(?:번)?\\s*' + w + '|' + w + '\\s*(?:성공)?\\s*([가-힣]{2,4}|\\d{1,2})', 'g');
+      let m;
+      while ((m = re.exec(s))) {
+        const nm = resolveName(m[1] || m[2] || '');
+        if (nm) out.push({ kind: 'stat', who: nm, stat: pair[0], q: null });
+      }
+    });
+  });
+  return out;
+}
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('이 브라우저는 실시간 음성 인식을 지원하지 않습니다 — 녹음 파일 전사를 쓰세요'); return; }
+  if (MIC_ON) { try { MIC.stop(); } catch (e) { } return; }
+  try {
+    MIC = new SR();
+    MIC.lang = 'ko-KR';
+    MIC.continuous = true;
+    MIC.interimResults = true;
+    MIC.onresult = ev => {
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const r = ev.results[i];
+        if (!r.isFinal) continue;
+        const txt = r[0].transcript.trim();
+        const items = parseLine(txt);
+        items.forEach(it => {
+          if (it.kind === 'q') { REC.curQ = Math.max(0, Math.min(5, it.q - 1)); renderQ(); renderPad(); }
+          else { LOG.push(it); }
+        });
+        if (items.length) paintLog('#txLog', LOG);
+        else {
+          const el = $('#txLog');
+          el.insertAdjacentHTML('beforeend', `<div class="it raw"><span>“${esc(txt)}”</span><em>인식</em></div>`);
+          el.scrollTop = el.scrollHeight;
+        }
+      }
+    };
+    MIC.onend = () => { if (MIC_ON) { try { MIC.start(); } catch (e) { } } };
+    MIC.onerror = ev => { if (ev.error === 'not-allowed') { toast('마이크 권한을 허용해 주세요'); MIC_ON = false; paintMic(); } };
+    MIC.start();
+    MIC_ON = true; paintMic();
+    toast('🎙 녹음 시작 — “3번 리바운드” 처럼 말해 주세요');
+  } catch (e) { toast('마이크를 열지 못했습니다'); }
+}
+function paintMic() {
+  const b = $('#micBtn');
+  b.classList.toggle('on', MIC_ON);
+  b.textContent = MIC_ON ? '⏹ 녹음 중지 (인식 중)' : '🎙 실시간 녹음 시작 (브라우저 인식)';
+}
+function applyLog() {
+  if (!LOG.length) { toast('인식된 기록이 없습니다'); return; }
+  LOG.forEach(it => {
+    const nm = it.who;
+    if (allNames().indexOf(nm) < 0) return;
+    if (REC.att.indexOf(nm) < 0) REC.att.push(nm);
+    const q = pRow(nm)[REC.curQ];
+    q[it.stat] = (q[it.stat] || 0) + 1;
+  });
+  recSave(); renderAtt(); renderPad(); renderSum();
+  toast('✅ ' + LOG.length + '건을 ' + (REC.curQ + 1) + 'Q 기록에 반영했습니다');
+  LOG = []; paintLog('#txLog', LOG);
+}
+async function transcribeFile() {
+  const f = $('#audioFile').files[0];
+  const key = $('#apiKey').value.trim();
+  if (!f) { toast('녹음 파일을 먼저 선택해 주세요'); return; }
+  if (!key) { toast('API 키가 없습니다 — 위의 실시간 녹음을 쓰거나 키를 넣어 주세요'); return; }
+  const log = $('#fileLog');
+  log.textContent = '전사 중… (파일 크기에 따라 1~2분)';
+  try {
+    const fd = new FormData();
+    fd.append('file', f);
+    fd.append('model', 'whisper-1');
+    fd.append('language', 'ko');
+    const res = await fetch($('#apiBase').value.trim(), { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    const txt = (j.text || '').trim();
+    log.textContent = txt || '전사 결과가 비어 있습니다.';
+    const items = parseLine(txt);
+    if (items.length) { LOG = items.filter(x => x.kind === 'stat'); paintLog('#txLog', LOG); toast('🎯 ' + LOG.length + '건을 찾았습니다 — “인식 결과 요약 보기”로 반영하세요'); }
+  } catch (e) { log.textContent = '전사 실패: ' + e.message + ' — 브라우저 실시간 인식을 쓰거나 다른 키를 넣어 주세요.'; }
+}
+
+/* ============ ③ 영상 태거 ============ */
+let YT_PLAYER = null, VID = null, TAGS = [];
+function ytIdFrom(url) {
+  const m = String(url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+function loadYouTube() {
+  const id = ytIdFrom($('#ytUrl').value);
+  if (!id) { toast('유튜브 영상 주소를 확인해 주세요'); return; }
+  $('#vidWrap').innerHTML = `<div id="ytHost"></div>`;
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onload = () => {
+    window.onYouTubeIframeAPIReady = () => {
+      YT_PLAYER = new YT.Player('ytHost', { videoId: id, height: '190', width: '100%' });
+    };
+    if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
+  };
+  document.head.appendChild(tag);
+  setInterval(() => {
+    if (!YT_PLAYER || !YT_PLAYER.getCurrentTime) return;
+    try { const t = YT_PLAYER.getCurrentTime() || 0; $('#vTime').textContent = mmss(t); } catch (e) { }
+  }, 500);
+}
+function loadLocalVideo(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  $('#vidWrap').innerHTML = `<video id="vidEl" src="${url}" controls playsinline></video>`;
+  VID = $('#vidEl');
+  VID.addEventListener('timeupdate', () => { $('#vTime').textContent = mmss(VID.currentTime); });
+}
+function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+function curTime() {
+  if (VID) return VID.currentTime || 0;
+  if (YT_PLAYER && YT_PLAYER.getCurrentTime) { try { return YT_PLAYER.getCurrentTime() || 0; } catch (e) { } }
+  return parseFloat($('#vTime').textContent.split(':').reduce((a, b) => a * 60 + Number(b), 0)) || 0;
+}
+function tagStat(key) {
+  const nm = $('#vSel') && $('#vSel').value || PSEL;
+  if (!nm) { toast('선수를 먼저 골라 주세요'); return; }
+  const t = curTime();
+  TAGS.push({ t: t, who: nm, stat: key, q: REC.curQ });
+  const q = pRow(nm)[REC.curQ];
+  q[key] = (q[key] || 0) + 1;
+  recSave(); renderPad(); renderSum();
+  const log = $('#tagLog');
+  log.innerHTML = TAGS.slice().reverse().map(x => {
+    const label = (STATS.filter(s => s[0] === x.stat)[0] || [, x.stat])[1];
+    return `<div class="it"><b>${esc(x.who)}</b><span>${esc(label)}</span><em>${mmss(x.t)}</em></div>`;
+  }).join('');
+  $('#vN').textContent = TAGS.length;
+  if (REC.att.indexOf(nm) < 0) { REC.att.push(nm); renderAtt(); }
+}
+
+/* ============ 요약표 ============ */
+function sumPlayers() {
+  const names = REC.att.slice();
+  Object.keys(REC.players).forEach(n => { if (names.indexOf(n) < 0 && pTotal(n, 'p2') + pTotal(n, 'p3') + pTotal(n, 'ft') + pTotal(n, 'reb') + pTotal(n, 'ast') + pTotal(n, 'stl') + pTotal(n, 'blk') > 0) names.push(n); });
+  return names;
+}
+function sumHTML() {
+  const names = sumPlayers();
+  const SHORT = ['2', '3', 'FT', '리', '어', '스', '블'];
+  const cols = STATS.map((s, i) => SHORT[i]);
+  let cg = '<colgroup><col class="c-nm">' + cols.map(() => '<col class="c-st">').join('')
+    + QKEYS.map(() => '<col class="c-q">').join('') + '<col class="c-st"></colgroup>';
+  let h = '<table class="sumtbl">' + cg + '<thead><tr><th rowspan="2">선수</th>';
+  h += cols.map(c => `<th>${c}</th>`).join('') + '<th class="qsep" colspan="' + QKEYS.length + '">쿼터별 득점</th><th>PTS</th></tr><tr>';
+  h += cols.map(() => '<th></th>').join('');
+  h += QKEYS.map(q => `<th class="${q === 0 ? 'qsep' : ''}">${q + 1}</th>`).join('') + '<th></th></tr></thead><tbody>';
+  names.forEach(n => {
+    h += `<tr><td class="nm">${esc(n)}</td>`;
+    STATS.forEach(s => h += `<td>${pTotal(n, s[0]) || ''}</td>`);
+    QKEYS.forEach(q => {
+      const row = (REC.players[n] || [])[q] || zeroQ();
+      const pts = (row.p2 || 0) * 2 + (row.p3 || 0) * 3 + (row.ft || 0);
+      h += `<td class="${q === 0 ? 'qsep' : ''}">${pts || ''}</td>`;
+    });
+    h += `<td>${pPts(n) || ''}</td></tr>`;
+  });
+  h += '<tr class="tot"><td class="nm">합계</td>';
+  STATS.forEach(s => h += `<td>${names.reduce((a, n) => a + pTotal(n, s[0]), 0)}</td>`);
+  QKEYS.forEach(q => {
+    const pts = names.reduce((a, n) => {
+      const row = (REC.players[n] || [])[q] || zeroQ();
+      return a + (row.p2 || 0) * 2 + (row.p3 || 0) * 3 + (row.ft || 0);
+    }, 0);
+    h += `<td class="${q === 0 ? 'qsep' : ''}">${pts || ''}</td>`;
+  });
+  h += `<td>${names.reduce((a, n) => a + pPts(n), 0)}</td></tr>`;
+  h += '</tbody></table>';
+  return h;
+}
+function renderSum() {
+  $('#sumInner').innerHTML = sumHTML();
+  const names = sumPlayers();
+  $('#sumNote').textContent = `${REC.date} · ${names.length}명 · ${REC.curQ + 1}Q 입력 중 · 2=2점 3=3점 FT=자유투 리=리바 어=어시 스=스틸 블=블락 · 빈 칸은 0입니다.`;
+  fitSum();
+}
+function fitSum() {
+  const box = $('#sumFit'), inner = $('#sumInner');
+  if (!box || !inner) return;
+  inner.style.transform = 'none';
+  inner.style.width = 'auto';
+  const pad = 8;
+  const availW = box.clientWidth - pad, availH = Math.max(200, Math.round(window.innerHeight * 0.62));
+  const tblW = inner.scrollWidth || inner.clientWidth;
+  const tblH = inner.scrollHeight || inner.clientHeight;
+  if (!tblW || !tblH) return;
+  const s = Math.min(1, availW / tblW, availH / tblH);
+  inner.style.transform = 'scale(' + s.toFixed(4) + ')';
+  box.style.height = Math.min(availH, tblH * s + pad) + 'px';
+}
+function sumText() {
+  const names = sumPlayers();
+  let t = `[스텝백 개인기록 ${REC.date}]\n`;
+  names.forEach(n => {
+    t += `${n} — ${pPts(n)}점 · 2점 ${pTotal(n, 'p2')} 3점 ${pTotal(n, 'p3')} 자유투 ${pTotal(n, 'ft')}`
+      + ` · 리바 ${pTotal(n, 'reb')} 어시 ${pTotal(n, 'ast')} 스틸 ${pTotal(n, 'stl')} 블락 ${pTotal(n, 'blk')}\n`;
+  });
+  t += `합계 ${names.reduce((a, n) => a + pPts(n), 0)}점 · ${names.length}명`;
+  return t;
+}
+function exportRec() {
+  return { date: REC.date, players: REC.players, att: REC.att, totals: sumPlayers().map(n => ({ name: n, pts: pPts(n), ...Object.fromEntries(STATS.map(s => [s[0], pTotal(n, s[0])])) })) };
+}
+function copyText(t) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
+    else { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  } catch (e) { }
+}
+/* PNG — 표를 캔버스에 직접 그립니다(스크린샷과 무관하게 선명) */
+function savePng() {
+  const names = sumPlayers();
+  const cols = STATS.map(s => s[1]);
+  const head1 = ['선수'].concat(cols).concat(QKEYS.map(q => (q + 1) + 'Q')).concat(['PTS']);
+  const rows = names.map(n => [n].concat(STATS.map(s => pTotal(n, s[0]) || '')).concat(QKEYS.map(q => {
+    const row = (REC.players[n] || [])[q] || zeroQ();
+    return ((row.p2 || 0) * 2 + (row.p3 || 0) * 3 + (row.ft || 0)) || '';
+  })).concat([pPts(n) || '']));
+  const total = ['합계'].concat(STATS.map(s => names.reduce((a, n) => a + pTotal(n, s[0]), 0))).concat(QKEYS.map(q =>
+    names.reduce((a, n) => {
+      const row = (REC.players[n] || [])[q] || zeroQ();
+      return a + (row.p2 || 0) * 2 + (row.p3 || 0) * 3 + (row.ft || 0);
+    }, 0))).concat([names.reduce((a, n) => a + pPts(n), 0)]);
+  const all = [head1].concat(rows).concat([total]);
+  const nC = head1.length, nR = all.length;
+  const cellW = 64, cellH = 34, padL = 12, padT = 56;
+  const cw = padL * 2 + nC * cellW, ch = padT + nR * cellH + 26;
+  const dpr = 2;
+  const cv = document.createElement('canvas');
+  cv.width = cw * dpr; cv.height = ch * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = '#0a1120'; ctx.fillRect(0, 0, cw, ch);
+  ctx.fillStyle = '#eef4ff'; ctx.font = '900 19px -apple-system,"Malgun Gothic",sans-serif';
+  ctx.fillText('스텝백 개인기록 · ' + REC.date, padL, 30);
+  ctx.fillStyle = '#9fb0cc'; ctx.font = '800 11px -apple-system,"Malgun Gothic",sans-serif';
+  ctx.fillText(names.length + '명 · 쿼터별 득점 · 원터치 기록', padL, 46);
+  all.forEach((row, ri) => {
+    row.forEach((v, ci) => {
+      const x = padL + ci * cellW, y = padT + ri * cellH;
+      ctx.fillStyle = ri === 0 ? '#16213a' : (ri === all.length - 1 ? 'rgba(51,224,196,.14)' : (ri % 2 ? '#0d1626' : '#101a2c'));
+      ctx.fillRect(x, y, cellW, cellH);
+      ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.strokeRect(x, y, cellW, cellH);
+      ctx.fillStyle = ri === 0 ? '#cfe1ff' : '#eef4ff';
+      ctx.font = (ci === 0 ? '900 12px' : '800 12px') + ' -apple-system,"Malgun Gothic",sans-serif';
+      ctx.textAlign = ci === 0 ? 'left' : 'center';
+      ctx.fillText(String(v), ci === 0 ? x + 7 : x + cellW / 2, y + cellH / 2 + 4);
+    });
+  });
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#6b7c99'; ctx.font = '700 10px -apple-system,"Malgun Gothic",sans-serif';
+  ctx.fillText('스텝백 STEPBACK · 기록작성', padL, ch - 9);
+  cv.toBlob(function (blob) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stepback-record-' + REC.date + '.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('📸 PNG를 저장했습니다');
+  }, 'image/png');
+}
+</script>
+</body>
+</html>
