@@ -4,7 +4,8 @@
 원본:
   basketball/stepback-records.md
   basketball/stepback-guests.md
-  basketball/2026-11-22-스텝백-개인스탯.md
+  basketball/2026-11-29-스텝백-개인스탯.md   (최신 회차 전체기록 · 시즌 누적)
+  basketball/2026-11-22-스텝백-개인스탯.md   (직전 회차 전체기록 · 로스터/팀 편성 규칙)
 출력:
   stepback-basketball-site/src/data.json   (평문 — 배포 금지, .gitignore 대상)
 """
@@ -18,7 +19,8 @@ def read(p):
 
 rec = read("basketball/stepback-records.md")
 gst = read("basketball/stepback-guests.md")
-stat = read("basketball/2026-11-22-스텝백-개인스탯.md")
+stat = read("basketball/2026-11-29-스텝백-개인스탯.md")
+stat_prev = read("basketball/2026-11-22-스텝백-개인스탯.md")
 hist = read("basketball/2026-10-25~11-15-스텝백-개인스탯.md")
 PREVIEW_PATH = "basketball/stepback-match-preview.md"
 prev_txt = read(PREVIEW_PATH) if os.path.exists(os.path.join(ROOT, PREVIEW_PATH)) else ""
@@ -324,9 +326,11 @@ def parse_stats(block):
 
 overall = parse_stats(stat.split("## 스텝백 누적기록")[0])
 career = parse_stats(stat.split("## 스텝백 누적기록")[1].split("## 스텝백 정회원 신장")[0])
+overall_prev = parse_stats(stat_prev.split("## 스텝백 누적기록")[0])
 
-# --- 경기 날짜별 전체기록(11/22 최신 + 10/25~11/15 5주치) — 최신순
-events = [dict(date="2026-11-22", rows=overall, tag="")]
+# --- 경기 날짜별 전체기록(11/29 최신 + 11/22 + 10/25~11/15 5주치) — 최신순
+events = [dict(date="2026-11-29", rows=overall, tag=""),
+          dict(date="2026-11-22", rows=overall_prev, tag="")]
 for sec in re.split(r"^## ", hist, flags=re.M)[1:]:
     head, _, body = sec.partition("\n")
     if "누적" in head:          # 11/8 기준 누적 스냅샷은 참고용 — 드롭다운에 넣지 않는다
@@ -337,7 +341,7 @@ for sec in re.split(r"^## ", hist, flags=re.M)[1:]:
     events.append(dict(date=dm.group(1), rows=parse_stats(body),
                        tag="3G" if "3G" in head else ""))
 events.sort(key=lambda e: e["date"], reverse=True)
-roster_block = stat.split("## 스텝백 로스터(정회원·게스트) 신장")[1]
+roster_block = stat_prev.split("## 스텝백 로스터(정회원·게스트) 신장")[1]
 
 roster = []
 for r in rows(roster_block)[1:]:
@@ -375,7 +379,7 @@ if len(members) != 15 or len(outsiders) != 3:
 
 # --- 스탯 열 완비 검사 (2점·3점·자유투·ORB·DRB·리바총합·어시·스틸·블락·턴오버·파울·MVP·출전)
 STAT_KEYS = ["pts", "ppg", "fg2", "fg3", "ft", "orb", "drb", "reb", "ast", "stl", "blk", "to", "pf", "mvp", "gp"]
-for label, srows, exp in (("11/22", overall, 15), ("누적", career, 16)):
+for label, srows, exp in (("11/29", overall, 17), ("누적", career, 18)):
     missing = [(r["name"], k) for r in srows for k in STAT_KEYS if k not in r]
     if missing:
         errors.append(f"스탯 {label} 열 누락: {missing}")
@@ -390,12 +394,12 @@ for label, srows, exp in (("11/22", overall, 15), ("누적", career, 16)):
     if any(r["name"] != clean(r["name"]) for r in srows):
         errors.append(f"스탯 {label} 이름 정리 오류")
 
-print(f"스탯: 11/22 {len(overall)}명 · 누적 {len(career)}명 · 로스터 {len(roster)}명 · 열 {len(STAT_KEYS)}종(리바총합 포함) 확인")
+print(f"스탯: 11/29 {len(overall)}명 · 누적 {len(career)}명 · 로스터 {len(roster)}명 · 열 {len(STAT_KEYS)}종(리바총합 포함) 확인")
 print(f"로스터 구분: 정회원 {len(reg_names)}명 · 게스트 {len(guest_names)}명 ({', '.join(guest_names)})")
 
 # --- 경기 날짜별 기록(11/22·11/15·11/08·11/01·10/25) 검산
-EXPECT_EVENTS = [("2026-11-22", 15, True), ("2026-11-15", 12, True), ("2026-11-08", 14, True),
-                 ("2026-11-01", 12, False), ("2026-10-25", 10, False)]
+EXPECT_EVENTS = [("2026-11-29", 17, True), ("2026-11-22", 15, True), ("2026-11-15", 12, True),
+                 ("2026-11-08", 14, True), ("2026-11-01", 12, False), ("2026-10-25", 10, False)]
 warn = []
 if [e["date"] for e in events] != [x[0] for x in EXPECT_EVENTS]:
     errors.append("경기 날짜 목록 이상: " + ", ".join(e["date"] for e in events))
@@ -524,8 +528,9 @@ data = dict(
     members=members, outsiders=outsiders, absent=absent, absentGuests=absent_guests,
     guests=guests, roster=roster,
     rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names)),
-    stats=dict(event=dict(date=events[0]["date"], tag=events[0]["tag"], label="26.11.22 경기", rows=events[0]["rows"]),
-               career=dict(date="2026-11-22", label="시즌 누적", rows=career),
+    stats=dict(event=dict(date=events[0]["date"], tag=events[0]["tag"],
+                          label=events[0]["date"][5:7] + "." + events[0]["date"][8:10] + " 경기", rows=events[0]["rows"]),
+               career=dict(date=events[0]["date"], label="시즌 누적", rows=career),
                events=[dict(date=e["date"], tag=e["tag"],
                             label=e["date"][5:7] + "." + e["date"][8:10] + " 경기" + (" " + e["tag"] if e["tag"] else ""),
                             rows=e["rows"]) for e in events]),
