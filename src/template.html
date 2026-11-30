@@ -2365,6 +2365,50 @@ details.qbreak .qbwrap{padding:0 9px 8px}
   background:rgba(255,209,102,.15);color:#ffe6a8;white-space:nowrap;line-height:1.5}
 @media (max-width:600px){.gsheet{height:90dvh;max-height:90dvh}}
 @media (min-width:601px){.gsheet{height:88dvh;max-height:88dvh}}
+
+/* ================= 2026-12-01 2차 수정 =================
+   ① ▶ 경기 영상 보기 · 📊 경기 기록 보기 규격 통일 — 높이·패딩·글씨·최소 폭·줄바꿈 없음이 모두 같습니다.
+      글씨가 넘칠 자리가 없도록 두 버튼을 같은 박스 모델로 두고, 결과 카드 안에서는 폭을 반씩 나눕니다. */
+.ytbtn,.recbtn2{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:28px;min-width:112px;padding:0 11px;border-radius:999px;box-sizing:border-box;
+  font-family:inherit;font-size:10.5px;font-weight:900;letter-spacing:-.02em;line-height:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.ytbtn{color:#ff8d93;border:1px solid rgba(255,64,74,.55);background:rgba(255,45,55,.16);text-decoration:none}
+.recbtn2{color:#b8f5d2;border:1px solid rgba(78,227,154,.5);background:rgba(78,227,154,.13);cursor:pointer}
+.rbtnrow{display:flex;gap:6px;flex-wrap:nowrap;margin-top:7px}
+.rbtnrow .ytbtn,.rbtnrow .recbtn2{flex:1 1 0;min-width:0}
+@media (max-width:360px){.ytbtn,.recbtn2{font-size:10px;height:27px;padding:0 9px;min-width:104px}}
+/* ② 주간 전체 — 카드 패딩·여백·글씨를 압축해 한 화면에 더 많은 주차가 보이도록 */
+#weekList .wkcard{margin-bottom:6px;border-radius:11px}
+#weekList .wkcard>summary{padding:7px 9px;gap:7px}
+#weekList .wkcard>.body{padding:8px 10px 9px}
+#weekList .wkcard .dbox{min-width:40px;padding:3px 2px;border-radius:9px}
+#weekList .wkcard .dbox .m{font-size:8px}
+#weekList .wkcard .dbox .d{font-size:14px}
+#weekList .wmeta .t{font-size:12.5px;gap:5px}
+#weekList .wmeta .s{font-size:10px;margin-top:0;gap:5px}
+#weekList .wmeta .s.wky{gap:5px;margin-top:2px}
+#weekList .wmeta .t{font-size:12px}
+#weekList .ytbtn,#weekList .recbtn2{height:26px;min-width:100px;padding:0 9px;font-size:10px}
+#weekList .wkcard>summary{padding:6px 9px;gap:6px}
+#weekList .subhead{margin:8px 0 4px;font-size:9.5px;letter-spacing:.05em}
+#weekList .games{gap:3px}
+#weekList .game{padding:4px 7px;font-size:11.5px;border-radius:8px}
+#weekList .game .sc{font-size:12px}
+#weekList .standrow-lite{padding:3px 7px;margin-bottom:3px;font-size:11.5px;border-radius:8px}
+#weekList .standrow-lite .rk{font-size:9px}
+#weekList .standrow-lite .df{font-size:9.5px}
+#weekList .chips{gap:3px;margin-top:3px}
+#weekList .chip{font-size:10px;padding:2px 6px}
+#weekList .pickbtn{margin-top:7px;padding:7px;font-size:11px}
+#weekList .qbreak{margin-top:6px}
+/* ③ 경기 진행 — 6명 팀의 `출전/휴식` 2줄 알약을 컴팩트하게(이름 칸 폭을 덜 먹도록) */
+#mpScreen .pgpill{width:2.55em;min-width:2.55em;padding:.08em 0;line-height:1.12;letter-spacing:-.03em}
+#mpScreen .pgpill .ppl b{margin-left:.1em}
+#mpScreen.pg-full .pgpill{min-width:2.55em}
+#mpScreen.pg-full .pgpill.one{width:2.2em;min-width:2.2em}
+#mpScreen .pgpill.one{width:2.2em;min-width:2.2em}
+#mpScreen .pgrow{gap:0}
 </style>
 </head>
 <body class="locked">
@@ -2478,7 +2522,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
               aria-label="주요 변경점 — 기능·기록 업데이트 이력 보기"><span class="cico" aria-hidden="true">📋</span> 주요 변경점</button>
       <a class="evbtn" href="events.html" aria-label="🏆 스텝백 이벤트 — 공식 이벤트 누적 순위(새 페이지)"><span class="cico" aria-hidden="true">🏆</span> 스텝백 이벤트</a>
       <a class="recbtn" href="record.html" aria-label="✍️ 기록작성 — 개인기록지 작성 페이지(새 페이지)"><span class="cico" aria-hidden="true">✍️</span> 기록작성</a>
-      <button type="button" class="bgmpill" id="bgmBtn" aria-pressed="true" aria-label="크리스마스 캐롤 오르골 BGM 켜기/끄기">🔊 BGM</button>
+      <button type="button" class="bgmpill" id="bgmBtn" aria-pressed="false" aria-label="크리스마스 캐롤 오르골 BGM 켜기/끄기">🔇 BGM</button>
       <button type="button" class="setpill" id="setBtn" aria-haspopup="dialog" aria-controls="setModal" aria-label="⚙️ 설정 — 눈 효과·BGM·쿼터 추적">⚙️</button>
     </div>
     <div class="stats" id="heroStats" role="group" aria-label="시즌 요약 — 탭하면 해당 섹션으로 이동"></div>
@@ -2927,8 +2971,8 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <p class="plead">이 기기에만 저장됩니다. 경기 진행 화면의 ⚙️ 설정과 같은 값으로 맞춰집니다.</p>
     <div class="setrow"><div><div class="sk">❄️ 크리스마스 눈</div><div class="sd">화면에 눈이 내립니다 · 모달을 열면 잠시 멈춥니다</div></div>
       <button type="button" class="sw" id="setSnow" aria-pressed="true">ON</button></div>
-    <div class="setrow"><div><div class="sk">🔊 캐롤 BGM</div><div class="sd">오르골 크리스마스 캐롤 · 볼륨 18%</div></div>
-      <button type="button" class="sw" id="setBgm" aria-pressed="true">ON</button></div>
+    <div class="setrow"><div><div class="sk">🔊 캐롤 BGM</div><div class="sd">오르골 크리스마스 캐롤 · 볼륨 18% · <b>기본 OFF</b>(켜면 다음 방문에도 유지)</div></div>
+      <button type="button" class="sw" id="setBgm" aria-pressed="false">OFF</button></div>
     <div class="setrow"><div><div class="sk">🕐 쿼터별 트래킹</div><div class="sd">경기 진행 화면에서 쿼터 순번·진행중·선수별 출전/휴식 쿼터 표시</div></div>
       <button type="button" class="sw" id="setQtr" aria-pressed="false">OFF</button></div>
     <p class="pnote">날씨 정보는 표시하지 않습니다.</p>
@@ -3901,6 +3945,7 @@ function renderWeeks() {
           <div class="games">${sh.games.map(g => `<div class="game">
             <span class="a ${g.win === g.a ? 'win' : ''}">${esc(g.a)}</span><span class="sc">${g.as_} : ${g.bs}</span>
             <span class="b ${g.win === g.b ? 'win' : ''}">${esc(g.b)}</span></div>`).join('')}</div>
+          ${qBreakHtml(sh)}
           <div class="subhead">팀 명단</div>
           ${Object.entries(sh.rosters).map(([team, names]) => `<div style="margin-bottom:6px">
             <div style="font-size:11px;font-weight:800;margin-bottom:3px"><i class="dot ${dotCls(team)}"></i> ${esc(team)}</div>
@@ -4355,14 +4400,21 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-12-01', tag: '기록', items: [
+    '<b>로스터 정리</b> — 11/28 로스터에만 있던 <b>게스트(첫출전) 1명을 삭제</b>했습니다(정회원 19 · 게스트 4 = 23명). 로스터·게스트 목록·11/29 프리뷰에서 모두 빠집니다',
+  ] },
   { date: '2026-12-01', tag: '기능', items: [
     '<b>✍️ 기록작성 페이지(`record.html`)</b> — 히어로 알약 줄 <b>`📋 주요 변경점 · 🏆 스텝백 이벤트 · ✍️ 기록작성`</b> 구성. 입장 코드를 메인과 공유하고, <b>① 수기 작성</b>(원터치 +1/-1 7대 스탯) · <b>② 자동(녹음분석)</b>(녹음 파일 API 키·브라우저 실시간 인식, `3번 리바운드`·`2쿼터 시작` 매칭) · <b>③ 자동(영상분석)</b>(유튜브·로컬 영상 반자동 태거) 3가지 방식과 <b>📸 캡쳐용 요약표</b>(한 화면 · PNG·카톡·JSON)를 넣었습니다',
     '<b>🕐 쿼터별 트래킹</b> — ⚙️ 설정에서 켜면 경기 진행 화면 왼쪽 쿼터 행에 <b>순번(①·②)과 `▶ 진행중`/`대기`</b>, 선수 이름 아래에 <b>뛴 쿼터(상대 팀 컬러 점 + 1Q …)</b>와 <b>`2Q 휴식`</b> 배지가 표시됩니다(기본 OFF · 쿼터 머리글을 누르면 그 쿼터가 현재 쿼터)',
     '<b>🏀 작전판 5탭</b> — `🎯 전술 보드`에 <b>`📖 농구 규칙`</b>(FIBA·생활체육·3대3 빠른 찾기) · <b>`🛡️ 수비 전술`</b>(2-3·3-2·1-3-1 존 · 박스 앤 원 · 스위치 · 올코트 프레스) · <b>`⚔️ 공격 전술`</b>(5-Out · PnR · 2-3 존 공략 · 4-Out 1-In · Horns · 스페인 PnR · BLOB/SLOB) · <b>`🚌 원정·대회 로테이션`</b>(정회원 연동 균등 배분 · 대회 전후반 분할 · 카톡 복사 · 맞춤 전술 추천)을 더했습니다. 전술마다 <b>`📍 보드에 배치`</b>로 코트에 바로 그려집니다',
     '<b>🎮 미니게임 10종</b> — <b>🏀 백보드 뱅크샷 마스터</b> · <b>🛡️ 체이스다운 블락 타이밍</b> · <b>⚡ 스텝백 3점 리듬 챌린지</b>를 추가했습니다(개인전/팀전 · 동점자 2차전 · 카톡 복사 · 누르는 즉시 판정). 게임 창은 폰에서 <b>화면의 88~90%</b>로 커지고 <b>바깥을 눌러도 닫히지 않습니다(× 만 닫기)</b>',
-    '<b>🎄 크리스마스</b> — 유튜브 배지를 <b>크리스마스 배지</b>로 바꾸고 눈 내리는 효과(⚙️ 설정 ON/OFF) · <b>캐롤 오르골 BGM</b>(기본 ON · 알약 `🔊 BGM`/`🔇 BGM` · 볼륨 18%)을 넣었습니다. 경기 진행·게임 창을 열면 자동으로 잠시 멈춥니다',
+    '<b>🎄 크리스마스</b> — 유튜브 배지를 <b>크리스마스 배지</b>로 바꾸고 눈 내리는 효과(⚙️ 설정 ON/OFF) · <b>캐롤 오르골 BGM</b>(<b>기본 OFF</b> · 알약 `🔊 BGM`/`🔇 BGM` · 볼륨 18%)을 넣었습니다. 경기 진행·게임 창을 열면 자동으로 잠시 멈춥니다',
     '<b>히어로·경기 결과·스탯 표 정리</b> — 날짜·주차·기록지 장수를 <b>한 줄</b>로, 상단 5버튼은 <b>슬림 다크 글래스</b>와 <b>상단 컬러 라인</b>으로, 결과 카드는 <b>`▶ 경기 영상 보기` → `📊 경기 기록 보기`</b> 순서와 <b>쿼터별 점수 펼쳐보기</b>(원본에 쿼터 점수가 있는 회차)를 넣었습니다. 개인 스탯 표는 헤더를 누르면 위 정렬 알약이 가운데로 오고, 2점·3점·자유투 성공률 아래 보조 수치는 표에서 뺐습니다(개인 카드 상세는 유지)',
     '<b>게스트 포함 기본 해제</b> — 짝꿍·팀구성·매치 프리뷰의 `게스트 포함`이 모두 <b>기본 OFF</b> 입니다(게스트(첫출전)은 그대로 표시)',
+    '<b>쿼터별 점수 복원·정규화</b> — <b>11/15 · 11/22 · 11/29</b> 회차의 매치업별 쿼터 누적 점수를 경기 결과(기록지) 기준으로 채웠습니다. 1Q 칸이 비어 있는 회차는 실제로 진행된 첫 쿼터를 <b>1Q부터</b> 다시 매깁니다(11/29 레드-형광 18:12가 1Q). 결과 카드의 <b>`쿼터별 점수`는 기본 펼침</b>, <b>주간 전체 카드</b>에도 같은 쿼터 점수가 나옵니다',
+    '<b>버튼 규격 통일</b> — `▶ 경기 영상 보기`와 `📊 경기 기록 보기`를 <b>같은 높이·패딩·글씨·최소 폭</b>으로 맞춰 나란히 같은 크기로 떨어지고 글씨가 넘치지 않습니다',
+    '<b>주간 전체 컴팩트</b> — 카드 패딩·여백·글씨·명단 칩을 압축해 한 화면에 더 많은 주차가 보입니다',
+    '<b>경기 진행 이름 크기 버그 수정</b> — `꽉차게`→`크게` 전환 때 6명 팀 이름이 급격히 작아지던 문제를 고쳤습니다(이름 인라인 크기·글자 폭 캐시 초기화, `출전/휴식` 알약 컴팩트, 5·6명 팀 이름 크기 균형). 11/29 첫 출전 후 정회원이 된 선수의 `게스트(첫출전)` 배지도 뺐습니다',
   ] },
   { date: '2026-11-30', tag: '기록', items: [
     '<b>46주차(11/29) 개인 스탯 · 시즌 누적 반영</b> — 출전 <b>17명</b>(첫 기록 2명 포함), 누적표 <b>18명</b>. 이번 경기 최고 <b>36점 · MVP 9.58</b>, 시즌 누적 1위 <b>192점</b>',
@@ -4592,7 +4644,19 @@ function pairLoadFakes() {
   } catch (e) { return []; }
 }
 function pairSaveFakes() { try { localStorage.setItem(FAKE_KEY, JSON.stringify(FAKES)); } catch (e) { } }
+/* 이 이름이 지금 정회원(로스터 정회원·정규 순위·순위 외)인지 —
+   게스트로 넣었던 가상 선수가 정회원으로 승격된 뒤에도 `게스트(첫출전)` 배지·가정 승률이 남지 않게 합니다. */
+function mpIsMemberName(n) {
+  try {
+    const r = ((DATA && DATA.roster) || []).filter(function (x) { return x.name === n; })[0];
+    if (r) return r.role !== '게스트';
+    const inArr = function (a) { return (a || []).some(function (m) { return m.name === n; }); };
+    return inArr(DATA && DATA.members) || inArr(DATA && DATA.outsiders);
+  } catch (e) { return false; }
+}
 function fakeByName(n) {
+  /* 정회원이 된 이름의 예전 가상 선수 설정은 쓰지 않습니다(이 기기에 남아 있어도 무시) */
+  if (mpIsMemberName(n)) return null;
   for (let i = 0; i < FAKES.length; i++) if (FAKES[i].name === n) return FAKES[i];
   return null;
 }
@@ -7388,6 +7452,7 @@ function mpIsFirstGuest(name) {
   return !!(r && r.first);
 }
 function mpBadgeText(name, kind) {
+  if (mpIsMemberName(name)) return '';            /* 정회원 — 게스트 배지 없음 */
   if (kind === 'fake') return '게스트(첫출전)';
   if (mpIsFirstGuest(name)) return '게스트(첫출전)';
   if (kind === 'guest') return '게스트';
@@ -7652,6 +7717,10 @@ function mpTabFit(pg, body, p) {
   pg.style.zoom = '';
   pg.style.height = '';
   pg.style.removeProperty('--pgrh');
+  /* 글씨 크기 단계(꽉차게·크게·보통·작게)를 바꿀 때마다 ① 이름 칸에 남아 있던 인라인 크기(5명 팀 확대분)를 지우고
+     ② 글자 폭 실측 캐시도 비우고 다시 재게 합니다 — 예전 단계의 캐시 값이 새 단계에 섞여 이름이 급격히 작아지는 일이 없도록. */
+  $$('#mpScreen .pgnm').forEach(function (n) { n.style.fontSize = ''; });
+  MP_W_CACHE.clear();
   const mult = MP_FS_MULT[mpFsLevel()] || 1;
   /* 1) 측정용 기준 크기 — 칸 크기(1fr)는 글씨와 무관하게 먼저 잡힙니다 */
   mpFsApply(pg, { name: 22, score: 28, q: 14, mpair: 14, team: 15, meta: 11, sum: 12, tot: 26 });
@@ -7814,7 +7883,9 @@ function mpTabFit(pg, body, p) {
       if (w > 0) cand2 = Math.min(cand2, f * (cw2 - 6) / w);
     });
     const fs = Math.min(growCap, cand2) * mult / 1.22;
-    if (fs > v.name + 0.2) ns.forEach(function (n) { n.style.fontSize = fs.toFixed(1) + 'px'; });
+    /* 5명 팀만 이름을 키우더라도 6명 팀 이름의 1.1~1.16배까지만 — 두 팀 이름 크기가 균형을 잃지 않게 */
+    const colCap = v.name * (MP.font === 'full' ? 1.16 : 1.10);
+    if (fs > v.name + 0.2) ns.forEach(function (n) { n.style.fontSize = Math.min(fs, colCap).toFixed(1) + 'px'; });
   });
   mpHeaderFit(pg);
 }
@@ -10735,8 +10806,18 @@ tbResetToks();
 /* ======================= 2026-12-01 개편 (설정·눈·BGM·쿼터 추적·경기 기록) ======================= */
 /* ---------- ⚙️ 설정 (기기 저장) ---------- */
 const PREFS_KEY2 = 'stepback-prefs-v1';
-let PREFS = { snow: true, bgm: true, qtr: false };
+/* 2026-12-01 사용자 요청 — 캐롤 BGM **기본 OFF**. 저장된 값이 없으면 OFF로 시작하고,
+   `🔊 BGM` 또는 ⚙️ 설정에서 켜야만 재생합니다. 예전 기본값(ON)이 저장된 기기는 한 번만 OFF로 맞춥니다. */
+const BGM_OFF_KEY = 'stepback-bgm-default-off-v1';
+let PREFS = { snow: true, bgm: false, qtr: false };
 try { const _raw = localStorage.getItem(PREFS_KEY2); if (_raw) PREFS = Object.assign(PREFS, JSON.parse(_raw) || {}); } catch (e) { }
+try {
+  if (!localStorage.getItem(BGM_OFF_KEY)) {
+    PREFS.bgm = false;
+    localStorage.setItem(PREFS_KEY2, JSON.stringify(PREFS));
+    localStorage.setItem(BGM_OFF_KEY, '1');
+  }
+} catch (e) { }
 function prefSave() { try { localStorage.setItem(PREFS_KEY2, JSON.stringify(PREFS)); } catch (e) { } }
 function prefUI() {
   const map = [['#setSnow', PREFS.snow], ['#setBgm', PREFS.bgm], ['#setQtr', PREFS.qtr],
@@ -11077,8 +11158,8 @@ function qBreakHtml(sh) {
     return '<div class="qbrow"><span class="qbteams">' + esc(g.a) + ' ' + g.as_ + ' : ' + g.bs + ' ' + esc(g.b) + '</span>'
       + '<div class="qbq">' + cells + '</div></div>';
   }).join('');
-  return '<details class="qbreak"><summary><span class="chev">▶</span> 쿼터별 점수 (1Q~' + maxQ + 'Q)</summary>'
-    + '<div class="qbwrap">' + rows + '<p class="qbnote">원본 기록지의 쿼터 누적 점수입니다.</p></div></details>';
+  return '<details class="qbreak" open><summary><span class="chev">▶</span> 쿼터별 점수 (1Q~' + maxQ + 'Q)</summary>'
+    + '<div class="qbwrap">' + rows + '<p class="qbnote">경기 결과(매치업별 쿼터 누적 점수) 기준입니다. 1Q 칸이 비어 있는 회차는 실제로 진행된 첫 쿼터를 1Q부터 표기합니다.</p></div></details>';
 }
 function recStatTable(rows) {
   const cols = [['pts', '득점'], ['reb', '리바'], ['orb', 'ORB'], ['drb', 'DRB'], ['ast', '어시'], ['stl', '스틸'],
@@ -11115,11 +11196,11 @@ function openRecModal(date) {
       let maxQ = 0;
       gs.forEach(function (g) { maxQ = Math.max(maxQ, g.quarters.length); });
       let head = '<tr><th class="mt">매치업</th>';
-      for (let i = 0; i < Math.max(6, maxQ); i++) head += '<th>' + (i + 1) + 'Q</th>';
+      for (let i = 0; i < maxQ; i++) head += '<th>' + (i + 1) + 'Q</th>';
       head += '<th>합계</th></tr>';
       const body = gs.map(function (g) {
         let cells = '';
-        for (let i = 0; i < Math.max(6, maxQ); i++) {
+        for (let i = 0; i < maxQ; i++) {
           const q = g.quarters[i];
           cells += '<td>' + (q ? q[0] + ':' + q[1] : '–') + '</td>';
         }
@@ -11135,7 +11216,7 @@ function openRecModal(date) {
   else h += '<p class="recBlank">이 회차의 개인 스탯 표가 아직 없습니다. <b>✍️ 기록작성</b>에서 입력하면 이곳에 표시됩니다.</p>';
   h += '<p class="recBlank" style="margin-top:9px">🕐 <b>쿼터별 개인 스탯</b>은 아직 정본에 없습니다. '
     + '<a href="record.html">✍️ 기록작성(record.html)</a>에서 쿼터별로 입력하면 이 화면에 함께 표시할 수 있습니다.'
-    + (anyQ ? '' : ' 이 회차는 쿼터 점수도 일부만 기록되어 있습니다.') + '</p>';
+    + (anyQ ? '' : ' 이 회차는 기록지에 쿼터 점수가 적혀 있지 않아 총점만 표시합니다.') + '</p>';
   $('#recBody').innerHTML = h;
   m.hidden = false;
   $('#recSub').scrollTop = 0;

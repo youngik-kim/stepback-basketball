@@ -368,11 +368,11 @@ reg_names = [r["name"] for r in roster if r["role"] == "정회원"]
 FIRST_GUESTS = {r["name"] for r in roster if r.get("first")}
 for g in guests:
     g["first"] = g["name"] in FIRST_GUESTS
-if len(roster) != 24 or len(reg_names) != 19 or len(guest_names) != 5:
+if len(roster) != 23 or len(reg_names) != 19 or len(guest_names) != 4:
     errors.append(f"로스터 구분 인원 이상: 전체 {len(roster)} · 정회원 {len(reg_names)} · 게스트 {len(guest_names)} ({', '.join(guest_names)})")
 # 게스트 표(출전 + 미출전)와 로스터 게스트가 일치하는지
-if len(guests) != 75 or len([g for g in guests if not g["absent"]]) != 73:
-    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 73 출전 + 2 미출전 기대")
+if len(guests) != 74 or len([g for g in guests if not g["absent"]]) != 73:
+    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 73 출전 + 1 미출전 기대")
 missing_guest = [n for n in guest_names if n not in {g["name"] for g in guests}]
 if missing_guest:
     errors.append("로스터 게스트가 게스트 표에 없음: " + ", ".join(missing_guest))
@@ -436,7 +436,7 @@ print("총득점 검산 경고(시트 산식 차이):", warn if warn else "없�
 #   - **작성**: YYYY-MM-DD
 #   - **예상 1위**: 팀 승률%
 #   - **팀별 예상**  ->  `- 팀명 승률% — 선수, 선수, …`
-#   - **가상**: 안재윤 50.0%, 김준성 50.0%   (선택 · 가상 선수의 가정 승률)
+#   - **가상**: 가상선수 50.0%   (선택 · 가상 선수의 가정 승률)
 #   - **메모**: 한 줄
 def parse_previews(text):
     out = {}

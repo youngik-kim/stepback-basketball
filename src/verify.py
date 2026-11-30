@@ -935,7 +935,7 @@ with sync_playwright() as p:
 
         # 12) 주간 아코디언 45개 + 펼치기
         ok(f"{tag}: 주간 카드 46개", page.locator("#weekList .wkcard").count() == 46)
-        page.locator('#weekList .wkcard').nth(1).locator("summary").click()
+        page.locator('#weekList .wkcard').nth(1).locator("summary").first.click()
         page.wait_for_timeout(250)
         ok(f"{tag}: 주간 펼침", page.locator('#weekList .wkcard').nth(1).get_attribute("open") is not None)
 
