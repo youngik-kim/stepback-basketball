@@ -706,6 +706,10 @@ with sync_playwright() as p:
                                       "tr=>Array.from(tr.children).slice(1,10).map(td=>td.innerText.trim())")
             qe = ['–' if pick[k] is None else (f"{pick[k] / pick['gp']:.1f}" if pick['gp'] else '–') for k in PERQ_KEYS]
             ok(f"{tag}: {d} 쿼터당 9항목", q == qe, f"{q} vs {qe}")
+            mvc = page.eval_on_selector(f"#statRows .strow[data-person='{pick['name']}']",
+                                        "tr=>Array.from(tr.children).slice(1).map(td=>td.innerText.trim())[12]")
+            ok(f"{tag}: {d} 쿼터당 MVP도 총합 그대로",
+               mvc == ('–' if pick['mvp'] is None else f"{pick['mvp']:.2f}"), mvc)
             page.click("#evView [data-evview='total']"); page.wait_for_timeout(250)
             back = page.eval_on_selector(f"#statRows .strow[data-person='{pick['name']}']",
                                          "tr=>Array.from(tr.children).slice(1).map(td=>td.innerText.replace(/\\s+/g,' ').trim())")
@@ -807,18 +811,19 @@ with sync_playwright() as p:
            f"first={col_t[0]['name'] if col_t else ''}")
         page.click("#tabCareerQ"); page.wait_for_timeout(350)
         col = mvp_col()
-        MVP_EXP = {r['name']: r['mvp'] / max(1, r['gp']) for r in CAREER_ROWS if r['mvp'] is not None}
-        ok(f"{tag}: 시즌 누적(쿼터당) MVP = MVP÷출전(모든 모드 통일)",
+        # 2026-11-30 사용자 확정: 시즌 누적(쿼터당)·직전 경기>쿼터당 모두 MVP는 나누지 않고 총합 그대로
+        MVP_EXP = {r['name']: r['mvp'] for r in CAREER_ROWS if r['mvp'] is not None}
+        ok(f"{tag}: 시즌 누적(쿼터당) MVP = 총합 그대로(나누지 않음)",
            all(abs(float(x['v']) - MVP_EXP.get(x['name'], 0)) <= 0.0051 for x in col if x['v'] != '–'),
            " / ".join(f"{x['name']} {x['v']}" for x in col[:3]))
         vals = [float(x['v']) for x in col if x['v'] != '–']
-        MVP_Q = sorted([(r['name'], round(r['mvp'] / max(1, r['gp']), 2)) for r in CAREER_ROWS if r['mvp'] is not None],
+        MVP_Q = sorted([(r['name'], round(r['mvp'], 2)) for r in CAREER_ROWS if r['mvp'] is not None],
                        key=lambda t: (-t[1], t[0]))
         ok(f"{tag}: 쿼터당 MVP 내림차순 — {vals and f'{vals[0]:.2f}'} 첫 행 {col[0]['name'] if col else ''}",
            vals == sorted(vals, reverse=True) and col[0]['name'] == MVP_Q[0][0], f"{vals[:5]} vs {MVP_Q[:5]}")
-        ok(f"{tag}: 쿼터당 MVP 값 = MVP÷출전(소수 2자리)",
-           all(abs(float(x['v']) - MVP_EXP.get(x['name'], 0)) <= 0.0051 for x in col if x['v'] != '–'),
-           " / ".join(f"{x['name']} {x['v']}" for x in col[:3]))
+        ok(f"{tag}: 쿼터당 MVP = 시즌 누적 MVP 수치·순서 100% 동일",
+           [(x['name'], x['v']) for x in col] == [(x['name'], x['v']) for x in col_t],
+           f"{[(x['name'], x['v']) for x in col[:3]]} vs {[(x['name'], x['v']) for x in col_t[:3]]}")
         page.screenshot(path=f"{OUT}/{tag}_6d2_mvp_perq.png")
         page.click("#statHead [data-sort='mvp']"); page.wait_for_timeout(250)
         col_a = mvp_col()
@@ -887,6 +892,9 @@ with sync_playwright() as p:
                 page.click("#mEvView [data-mdview='perq']"); page.wait_for_timeout(300)
                 gq = msc()
                 ok(f"{tag}: 카드 10.25 쿼터당", gq.get('득점 /Q') == f"{p['pts'] / p['gp']:.1f}", f"{gq.get('득점 /Q')}")
+                ok(f"{tag}: 카드 10.25 쿼터당 MVP도 총합 그대로(/Q 없음)",
+                   gq.get('MVP') == ('–' if p['mvp'] is None else f"{p['mvp']:.2f}") and 'MVP /Q' not in gq,
+                   f"MVP={gq.get('MVP')} keys={[k for k in gq if 'MVP' in k]}")
                 page.click("#mEvView [data-mdview='total']"); page.wait_for_timeout(250)
             page.screenshot(path=f"{OUT}/{tag}_6e2_modal_1025.png")
         page.screenshot(path=f"{OUT}/{tag}_6e_stats_modal.png")
