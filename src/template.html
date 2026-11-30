@@ -7624,7 +7624,7 @@ function mpPaintTotals() {
    점수표 행·명단 행이 1fr 로 늘어나 위아래 빈 공간 없이 화면 끝까지 꽉 찹니다(가운데 쏠림 없음).
    글씨 크기(작게·보통·크게)는 --pg-fs-* 변수를 칸 크기에서 실측해 넣습니다 —
    크게 = 이름·팀 머리글·점수가 잘리지 않는 최대, 보통 = 그 82%, 작게 = 64%. (기기에 기억) */
-const MP_FS_MULT = [0.78, 1, 1.22, 1.46];
+const MP_FS_MULT = [0.72, 0.92, 1.18, 1.46];
 /* 태블릿(넓은 화면) 판정 — 이 폭 이상 + 짧은 변 560px 이상이면 여백을 조금 더 넓힙니다 */
 const MP_TAB_MIN_W = 700;
 const MP_TAB_MIN_SIDE = 560;
@@ -7857,6 +7857,13 @@ function mpTabFit(pg, body, p) {
     mpFsApply(pg, v);
     mpHeaderFit(pg);
   }
+  /* 5-1) 꽉차게 보정 — 단계 배율을 곱한 값이 넘침 때문에 줄어들 때 `크게`의 최대치(nmax)보다 작아지지 않게 합니다.
+     (넘쳐서 줄었다면 결과는 결국 `잘 들어가는 최대 크기`=크게와 같아야 하고, 크게보다 작아 보이면 안 됩니다) */
+  if (MP.font === 'full' && nmax > 0 && v.name < nmax - 0.2) {
+    v.name = nmax * 0.99;
+    mpFsApply(pg, v);
+    mpHeaderFit(pg);
+  }
   /* 6) 알약·출석·배지 자리 때문에 이름이 과하게 줄었으면, 실제로 들어가는 만큼 다시 키웁니다
      (고정 슬롯을 두면서도 이름 크기가 예전과 같게 보이는 핵심 보정) */
   const growCap = Math.max(cap.name, Math.min(rh ? rh * 0.38 : 999, 64));
@@ -7891,10 +7898,10 @@ function mpTabFit(pg, body, p) {
       const w = mpTextW(n);
       if (w > 0) cand2 = Math.min(cand2, f * (cw2 - 6) / w);
     });
-    const fs = Math.min(growCap, cand2) * mult / 1.22;
-    /* 5명 팀만 이름을 키우더라도 6명 팀 이름의 1.1~1.16배까지만 — 두 팀 이름 크기가 균형을 잃지 않게 */
     const colCap = v.name * (MP.font === 'full' ? 1.16 : 1.10);
-    if (fs > v.name + 0.2) ns.forEach(function (n) { n.style.fontSize = Math.min(fs, colCap).toFixed(1) + 'px'; });
+    /* cand2 는 `이 열에서 잘리지 않는 최대 크기`이므로, 여기에 단계 배율을 또 곱하면 넘칩니다 — cand2 로 한 번 더 묶습니다. */
+    const fs = Math.min(Math.min(growCap, cand2) * mult / 1.22, cand2, colCap);
+    if (fs > v.name + 0.2) ns.forEach(function (n) { n.style.fontSize = fs.toFixed(1) + 'px'; });
   });
   mpHeaderFit(pg);
 }
