@@ -1930,6 +1930,8 @@ body.mp-open{overflow:hidden}
   -webkit-appearance:none;appearance:none;margin:0;color-scheme:dark}
 .pinfo input[type=date].datein:focus{outline:2px solid rgba(51,224,196,.55);border-color:var(--acc)}
 .pinfo .joinlbl{flex:0 0 auto;font-size:10px;color:var(--tx3);font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.pinfo .row.wlab>label{flex:0 0 70px;line-height:1.25;word-break:keep-all}
+@media (max-width:360px){.pinfo .row.wlab>label{flex:0 0 62px;font-size:10.5px}}
 .prow .pk.join{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.4);color:#ffe6a8}
 .pinfo input[type=text]::placeholder{color:var(--tx3);font-weight:600;opacity:.85}
 /* 플레이 장점·단점 — 라벨을 위에 두는 한 줄 입력(선택) */
@@ -4257,10 +4259,10 @@ function profFormHtml(name) {
     + '<div class="row" style="align-items:flex-start"><label style="padding-top:11px">포지션</label><div class="poss">'
     + POS_LIST.map(function (p) { return '<button type="button" data-ppos="' + p + '" aria-pressed="' + (poss.indexOf(p) >= 0 ? 'true' : 'false') + '">' + p + '</button>'; }).join('')
     + '</div></div>'
-    + '<div class="row"><label for="pShoes">신발사이즈 <span class="opt">(선택)</span></label>'
+    + '<div class="row wlab"><label for="pShoes">신발사이즈 <span class="opt">(선택)</span></label>'
     + '<input id="pShoes" type="number" inputmode="numeric" min="200" max="330" step="5" placeholder="예: 280" value="' + esc(shv) + '"><span class="unit">mm</span></div>'
-    + '<div class="row"><label for="pJoined">정회원 가입일 <span class="opt">(선택)</span></label>'
-    + '<input id="pJoined" type="date" class="datein" value="' + esc(jv) + '" aria-label="정회원 가입일" min="2000-01-01" max="2100-12-31">'
+    + '<div class="row wlab"><label for="pJoined">정회원 가입일 <span class="opt">(선택)</span></label>'
+    + '<input id="pJoined" type="date" lang="ko" class="datein" value="' + esc(jv) + '" aria-label="정회원 가입일" min="2000-01-01" max="2100-12-31">'
     + '<span class="unit joinlbl">' + (jv ? esc(joinLabel(jv)) : '') + '</span></div>'
     + '<div class="row ptext"><label for="pStrength">플레이 장점 <span class="opt">(선택)</span></label>'
     + '<input id="pStrength" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 돌파, 3점 슛, 리바운드" value="' + esc(sv) + '"></div>'
