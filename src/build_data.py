@@ -217,6 +217,11 @@ for b in blocks:
     weeks.append(dict(date=date, type=wtype, sheets=[sheet], youtube=youtube,
                       note=memos[0] if memos else ""))
 
+# 교류전(토요일 등 정규 일요일 회차 밖 경기)은 정규 집계에서 빼고 따로 담는다 —
+# 회차 수·참여율·개근·승패 산정에 전혀 영향을 주지 않습니다(2026-12-02 사용자 요청).
+friendly = [w for w in weeks if "교류" in w["type"]]
+weeks = [w for w in weeks if "교류" not in w["type"]]
+
 # 같은 날짜(2/15) 두 장은 한 회차로 합친다 — 개인 집계는 장별 팀 성적을 따로 적용
 merged = []
 for wk in weeks:
@@ -543,6 +548,9 @@ data = dict(
                 year=w["year"], weekNo=w["weekNo"])
            for w in weeks],
     upcomingPreviews=upcoming,
+    friendly=[dict(date=w["date"], type=w["type"], note=w["note"],
+                   sheets=[dict(games=sh["games"], standings=sh["standings"]) for sh in w["sheets"]])
+              for w in friendly],
 )
 
 out_path = os.path.join(SITE, "src", "data.json")

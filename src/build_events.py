@@ -23,9 +23,9 @@ ROUNDS = [
     dict(no=7, week="26년 4차", date="2026-04-05", kind="챌린지 게임 + 자유투 대회",
          winners=[["이신효", 1, "커피머신세트", 3], ["정돈욱", 2, "대형텀블러", 2], ["박해성", 3, "마사지스틱", 1],
                   ["정동현", "자유투 1위", "마사지스틱", 2]]),
-    dict(no=8, week="26년 5차", date="2026-05-10", kind="챌린지 게임 + 미니 자유투 대회",
+    dict(no=8, week="26년 5차", date="2026-05-10", kind="챌린지 게임 + 미니 자유투 대회 (자유투 1위 정승필 → 챌 2등으로 표기)",
          winners=[["김영수", 1, "나이키더플백", 3], ["정돈욱", 2, "NBA반팔티", 2], ["김인호", 3, "농구양말", 1],
-                  ["정승필", "자유투 1위", "마사지스틱", 2]]),
+                  ["정승필", "챌 2등", "마사지스틱", 2]]),
     dict(no=9, week="26년 6차", date="2026-06-07", kind="챌린지 게임",
          winners=[["김학현", 1, "언더아머농구화", 3], ["박해성", 2, "NBA반팔티", 2], ["이신효", 3, "NBA반팔티", 1]]),
     dict(no=10, week="26년 7차", date="2026-07-05", kind="챌린지 게임",
@@ -50,21 +50,36 @@ def load_board():
     return mod
 
 
+# 2026-12-02 — 정회원 19명 전원을 누적 순위에 표시합니다.
+#   수상자 12명 + 0개·0점 정회원 7명(이가람·빈기호·이준평·이진세·김영익·권태인·김준성).
+#   게스트 4명(김재욱·강종은·김태원·박지수)은 순위표에 넣지 않고 아래 '게스트' 줄에만 둡니다.
+REGULAR_ZERO = ["이가람", "빈기호", "이준평", "이진세", "김영익", "권태인", "김준성"]
+
+
 def build_data():
     m = load_board()
     players = []
     for (name, cnt, pts, detail, goods, _av, lim, pos) in m.PLAYERS:
         players.append(dict(rank=int(pos), name=name, goods=cnt, points=pts, detail=detail,
-                            items=goods, limit=lim))
-    zeros = [dict(name=n, cheer=c[0]) for (n, _av, c) in m.ZEROS]
+                            items=goods, limit=lim, zero=False))
+    zero_map = {n: c[0] for (n, _av, c) in m.ZEROS}
+    nxt = len(players) + 1
+    for name in REGULAR_ZERO:
+        players.append(dict(rank=nxt, name=name, goods=0, points=0,
+                            detail="0개 · 0점 · 다음 이벤트를 노립니다",
+                            items=[], limit=None, zero=True))
+        nxt += 1
+    guests = [n for n in m.ZEROS_OTHER if n not in REGULAR_ZERO]
+    zeros = [dict(name=n, cheer=dict(zip([z[0] for z in m.ZEROS], [z[2][0] for z in m.ZEROS])).get(n, "다음 이벤트를 노립니다")) for n in guests]
     rules = [dict(no=r[0], label=r[1], text=r[2]) for r in m.RULES]
     data = dict(
         title="스텝백 공식 이벤트",
-        updated="2026-11-23",
-        total=dict(players=12, goods=34, points=62, rounds="6~14회 (9개 회차)", max=12),
+        updated="2026-12-02",
+        total=dict(players=len(players), awarded=len(m.PLAYERS), goods=34, points=62,
+                   rounds="6~14회 (9개 회차)", max=12),
         players=players,
         zeros=zeros,
-        zerosOther=m.ZEROS_OTHER,
+        zerosOther=[n for n in m.ZEROS_OTHER if n in REGULAR_ZERO],
         rules=rules,
         footnotes=m.FOOTNOTES,
         rounds=ROUNDS,

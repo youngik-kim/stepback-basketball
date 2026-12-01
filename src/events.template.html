@@ -54,10 +54,11 @@ h1.hero{margin:0 0 1px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900;margin-left:6px}
 .lede{margin:0 0 7px;font-size:10.5px;color:var(--tx2);font-weight:700;line-height:1.5;word-break:keep-all}
 /* ---------- 요약 ---------- */
-.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px}
-.sums div{padding:4px 4px;border-radius:9px;background:var(--card);border:1px solid var(--line);text-align:center}
-.sums b{display:block;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
-.sums span{font-size:9.5px;font-weight:800;color:var(--tx3)}
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0 0 5px}
+.sums div{padding:1px 3px;border-radius:7px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:center;gap:3px}
+.sums b{display:inline;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.35}
+.sums span{font-size:8.5px;font-weight:800;color:var(--tx3);letter-spacing:-.02em}
 .sums .gold b{color:var(--gold)}
 /* ---------- 랭킹 ---------- */
 .sec{margin:0 0 9px}
@@ -68,6 +69,9 @@ h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900
 @media (max-width:560px){.rank{grid-template-columns:1fr 1fr;gap:3px}}
 .pr{border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:var(--card)}
 .pr.top{border-color:rgba(255,209,102,.55);background:linear-gradient(180deg,rgba(255,209,102,.12),rgba(255,209,102,.03))}
+.pr.zero{background:rgba(255,255,255,.025)}
+.pr.zero .pt{color:var(--tx3)}
+.pr.zero .rk{background:rgba(255,255,255,.05);color:var(--tx3)}
 .pr .h{display:flex;align-items:center;gap:7px}
 .pr .rk{flex:0 0 auto;width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;
   font-size:9.5px;font-weight:900;background:rgba(255,255,255,.08);color:var(--tx2)}
@@ -151,7 +155,7 @@ footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding
     <button type="button" class="share" id="shareBtn">🏆 순위 카톡 복사</button>
   </div>
   <div class="sec">
-    <div class="sech"><h2>0개 · 0점</h2><span class="n">다음 이벤트를 노립니다</span></div>
+    <div class="sech"><h2>게스트</h2><span class="n" id="cntZero"></span></div>
     <div class="zero" id="zeros"></div>
   </div>
   <div class="sec">
@@ -237,25 +241,25 @@ function render(d) {
   $('#app').hidden = false;
   $('#when').textContent = '기준 ' + d.updated.replace(/-/g, '.');
   const t = d.total;
-  $('#lede').innerHTML = '카운트 적용은 <b>6회 대회(2026.03.01)</b>부터 — ' + esc(t.rounds) + ' · 총 <b>' + t.goods + '건</b> · 수상자 <b>' + t.players + '명</b> · 누적 <b>' + t.points + '점</b>. 최대 상품 수령 가능 총점은 <b>' + t.max + '점</b>입니다.';
+  $('#lede').innerHTML = '카운트 적용은 <b>6회 대회(2026.03.01)</b>부터 — ' + esc(t.rounds) + ' · 총 <b>' + t.goods + '건</b> · 수상자 <b>' + (t.awarded || 12) + '명</b> · 누적 <b>' + t.points + '점</b>. <b>정회원 19명 전원</b>을 표시하며, 최대 상품 수령 가능 총점은 <b>' + t.max + '점</b>입니다.';
   $('#sums').innerHTML = [['선수', t.players + '명'], ['상품', t.goods + '건'], ['누적', t.points + '점'], ['상한', t.max + '점']]
-    .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
-  $('#cntRank').textContent = d.players.length + '명 · 포인트 → 상품 수 → 1등 횟수 순';
+    .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+  $('#cntRank').textContent = d.players.length + '명(정회원 전원) · 포인트 → 상품 수 → 1등 횟수 순';
   $('#rank').innerHTML = d.players.map(p => {
     const b = [];
     if (p.limit === 'w2') b.push('<span class="bdg w2">' + esc(d.badges.w2) + '</span>');
     if (p.limit === 'cond') b.push('<span class="bdg cond">' + esc(d.badges.cond) + '</span>');
-    return '<div class="pr' + (p.rank === 1 ? ' top' : '') + '">'
+    return '<div class="pr' + (p.rank === 1 ? ' top' : '') + (p.zero ? ' zero' : '') + '">'
       + '<div class="h"><span class="rk">' + p.rank + '</span><span class="nm">' + esc(p.name) + '</span>'
       + '<span class="gd">상품 ' + p.goods + '개</span>'
       + '<span class="pt">' + p.points + '<small>/' + d.total.max + '점</small></span></div>'
       + (b.length ? '<div class="badges">' + b.join('') + '</div>' : '')
       + gauge(p.points, d.total.max)
       + '<div class="dt">' + esc(p.detail) + '</div>'
-      + '<div class="it">' + p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') + '</div></div>';
+      + '<div class="it">' + (p.items && p.items.length ? p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') : '아직 수상 없음') + '</div></div>';
   }).join('');
-  $('#zeros').innerHTML = d.zeros.map(z => '<span>' + esc(z.name) + ' <em>' + esc(z.cheer) + '</em></span>').join('')
-    + '<span style="border-style:dashed;color:var(--tx3)">그 외 0개·0점(정회원·게스트): ' + d.zerosOther.map(esc).join(' · ') + '</span>';
+  $('#zeros').innerHTML = d.zeros.map(z => '<span>' + esc(z.name) + '</span>').join('');
+  const cz = $('#cntZero'); if (cz) cz.textContent = d.zeros.length + '명 · 이벤트 카운트 제외';
   $('#cntRounds').textContent = d.rounds.length + '개 회차';
   $('#rounds').innerHTML = d.rounds.slice().reverse().map(r => {
     const sum = r.winners.map(w => '[' + w[0] + ' ' + w[1] + ']').join(' ');
