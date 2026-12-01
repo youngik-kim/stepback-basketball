@@ -10182,6 +10182,7 @@ tbResetToks();
   function gxRace(stage) {
     const NAMES = partyMembers().slice(0, 4);
     const track = 100;
+    let RACE = null;   /* 방 코드 모드 — {ch, me, S, paint} */
     function lobby() {
       stage.innerHTML = '<p class="gxnote" style="margin-top:0">같은 화면에서 <b>2~4명</b>이 각자 레인을 연타하는 방식이 가장 확실합니다. '
         + '방 코드는 <b>같은 브라우저의 다른 탭</b>을 실시간으로 묶습니다(서버 없이 기기 안에서만 동기화).</p>'
@@ -10204,7 +10205,7 @@ tbResetToks();
       return Array.from($g('#gxRcPick').querySelectorAll('input[type=checkbox]')).filter(function (i) { return i.checked; })
         .map(function (i) { return i.value; });
     }
-    function begin(list) {
+    function begin(list, room) {
       const names = (list && list.length >= 2) ? list : racersFromLobby();
       if (names.length < 2) { const n = $g('#gxRcNote'); if (n) n.textContent = '2명 이상 선택해 주세요.'; return; }
       const bet = ($g('#gxRcBet') && $g('#gxRcBet').value.trim()) || '';
@@ -10231,10 +10232,12 @@ tbResetToks();
         if (S.cd <= 0) { clearInterval(cd); S.start = performance.now(); loop(); }
       }, 700);
       S.cdTimer = cd;
+      RACE = room ? { ch: room.ch, me: room.me, S: S, paint: paint, names: names } : null;
       function tap(n, i) {
         if (S.done || !S.start) return;
         S.prog[n] = Math.min(track, S.prog[n] + 1.6);
         paint(i);
+        if (room) { try { room.ch.postMessage({ type: 'prog', id: room.me, n: n, p: S.prog[n] }); } catch (e) { } }
         if (S.prog[n] >= track && !S.fin[n]) {
           S.fin[n] = performance.now() - S.start;
           if (!S.done) finishAll();
@@ -10279,8 +10282,13 @@ tbResetToks();
         const d = ev.data || {};
         if (d.type === 'hello') { ch.postMessage({ type: 'roster', id: me }); }
         if (d.type === 'roster' && !started) {
-          started = true; begin([me, d.id]);
+          started = true; begin([me, d.id], { ch: ch, me: me });
           ch.postMessage({ type: 'join', id: me });
+        }
+        if (d.type === 'join' && !started) { started = true; begin([me, d.id], { ch: ch, me: me }); }
+        if (d.type === 'prog' && RACE && RACE.S && d.n) {
+          const i = RACE.names.indexOf(d.n);
+          if (i >= 0) { RACE.S.prog[d.n] = Math.max(RACE.S.prog[d.n] || 0, d.p || 0); RACE.paint(i); }
         }
       };
       ch.postMessage({ type: 'hello', id: me });
