@@ -12215,6 +12215,8 @@ const ATT_STATUS = {
   inj: { label: '부상', short: '부', cls: 'inj' }
 };
 const ATT_ORDER = ['in', 'out', 'inj'];
+/* 다른 화면·스크립트에서도 같은 이름으로 쓰도록 별칭(확장 시 ATT_STATUS 한 곳만 고치면 됩니다) */
+const STATUS_META = ATT_STATUS;
 /* 인원별 예외(부상 등) — `{ '2026-11-22': { '이름': 'inj' } }` 형태.
    빌드 데이터(DATA.attendance.override)가 있으면 그것을 씁니다. */
 /* DATA 는 입장 코드 해제 뒤에 채워지므로, 이 모듈은 DATA 를 직접 읽지 않고 필요할 때 읽습니다. */
