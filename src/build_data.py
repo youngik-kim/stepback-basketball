@@ -291,6 +291,16 @@ two_n = sum(1 for w in weeks if w["type"].startswith("2"))
 three_n = sum(1 for w in weeks if w["type"].startswith("3"))
 games_n = sum(len(s["games"]) for w in weeks for s in w["sheets"])
 
+# ---------------------------------------------------------------- 출석부(2026-12-03)
+# 상태 정의와 인원별 예외(부상 등)입니다. 새 분류는 여기에만 추가하면 사이트 표·범례·합계가 따라갑니다.
+#   예: ATT_OVERRIDE = {"2026-11-22": {"김영익": "inj"}}   ← 경기일에 그 주차에 못 뛴(부상) 인원
+ATT_STATUS = [
+    {"id": "in", "label": "출석", "short": "출"},
+    {"id": "out", "label": "불참", "short": "불"},
+    {"id": "inj", "label": "부상", "short": "부"},
+]
+ATT_OVERRIDE = {}
+
 print(f"주차 {len(weeks)} (2파전 {two_n} / 3파전 {three_n}) · 경기 {games_n} · 기록지 {sum(len(w['sheets']) for w in weeks)}장")
 print(f"정규 {len(members)} · 순위외 {len(outsiders)} · 게스트 {len(guests)}(미출전 {len(absent_guests)}) · 미출전 정회원 {absent}")
 print("검증 오류:", errors if errors else "없음")
@@ -357,10 +367,18 @@ for r in rows(roster_block)[1:]:
     nm = clean(r[0])
     no = clean(r[1]); h = clean(r[2]); pos = clean(r[3])
     role = "게스트" if len(r) > 4 and "게스트" in clean(r[4]) else "정회원"
+    # 최초 가입일(2026-12-02) — 로스터 표의 `최초 가입일` 열(YYYY-MM-DD). 창단일 가입자는 `(원년멤버)`.
+    joined, founding = "", False
+    if len(r) > 5:
+        jm = re.search(r"(\d{4}-\d{2}-\d{2})", clean(r[5]))
+        if jm:
+            joined = jm.group(1)
+            founding = ("원년" in clean(r[5])) or joined == "2015-07-19"
     roster.append(dict(name=nm, no=(None if no in ("-", "") else no),
                        height=(None if h in ("-", "") else int(h)), pos=pos,
                        posMain=pos.split("/")[0], role=role,
-                       first=(len(r) > 4 and "첫출전" in clean(r[4]))))
+                       first=(len(r) > 4 and "첫출전" in clean(r[4])),
+                       joined=joined, founding=founding))
 
 # 로스터의 구분(정회원/게스트)을 순위 표에도 붙인다
 ROLE = {r["name"]: r["role"] for r in roster}
@@ -534,7 +552,8 @@ data = dict(
                   text=f"전체 {len(weeks)}회 중 참여율 40% 이상({MINW}회 이상) — 동률 시 다승 → 경기수 → 가나다"),
     members=members, outsiders=outsiders, absent=absent, absentGuests=absent_guests,
     guests=guests, roster=roster,
-    rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names)),
+    rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names),
+                    founding=len([r for r in roster if r.get("founding")])),
     stats=dict(event=dict(date=events[0]["date"], tag=events[0]["tag"],
                           label=events[0]["date"][5:7] + "." + events[0]["date"][8:10] + " 경기", rows=events[0]["rows"]),
                career=dict(date=events[0]["date"], label="시즌 누적", rows=career),
@@ -543,6 +562,8 @@ data = dict(
                             rows=e["rows"]) for e in events]),
     highlight=h,
     years=years,
+    attendance=dict(status=ATT_STATUS, override=ATT_OVERRIDE),
+
     weeks=[dict(date=w["date"], type=w["type"], note=w["note"], sheets=w["sheets"],
                 youtube=w.get("youtube"), preview=previews.get(w["date"]),
                 year=w["year"], weekNo=w["weekNo"])

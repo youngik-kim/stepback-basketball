@@ -1286,15 +1286,18 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .cum{margin-top:1px;font-size:9px;font-weight:800;color:var(--pg-tx3);min-height:10px;font-variant-numeric:tabular-nums;position:relative}
 /* 쿼터 `게임시작` 초소형 칩 — 쿼터점수 보조 줄 자리에 절대 배치해 줄 높이·점수칸 높이·글씨 크기를 1px 도 바꾸지 않습니다.
    크기는 보조 줄 글씨(em)에 맞춰 스케일하고 7~11.5px 로 묶습니다(폰 세로·태블릿 가로 모두). */
+/* 2026-12-03 — 리버스와 동일한 `게임시작`/`진행중` 알약: 점선·투명 대신 앰버 채움, 진행중은 그린 채움 */
 .qsbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
-  padding:0 5px;border:1px dashed var(--pg-line2);border-radius:999px;background:transparent;
-  color:var(--pg-tx2);font-family:inherit;font-size:clamp(7px,.95em,11.5px);font-weight:900;
+  padding:0 4px;border:0;border-radius:4px;background:rgba(255,179,71,.18);
+  color:var(--pg-acc);font-family:inherit;font-size:clamp(7px,.95em,12px);font-weight:900;
   line-height:1.12;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* 손가락이 닿는 범위만 살짝 넓힙니다(보이는 크기·레이아웃은 그대로) */
 .qsbtn::after{content:'';position:absolute;left:-3px;right:-3px;top:-1px;bottom:-3px}
-.qsbtn.on{border:1px solid var(--pg-acc);background:rgba(255,179,71,.14);color:var(--pg-acc)}
+.qsbtn.on{border:0;background:rgba(56,224,139,.2);color:var(--pg-hi)}
+#mpScreen.pg-light .qsbtn{background:rgba(161,82,10,.13)}
+#mpScreen.pg-light .qsbtn.on{background:rgba(23,113,63,.14)}
 .qsbtn:active{transform:translate(-50%,-50%) scale(.94)}
 .restl{margin-bottom:2px;font-size:9px;font-weight:900;color:var(--pg-acc);line-height:1.3;font-variant-numeric:tabular-nums}
 .restl.none{color:var(--pg-tx3);font-weight:800}
@@ -1595,7 +1598,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpScreen.pg-full .pgrow{height:auto;min-height:0;gap:.2em;padding:0 .34em}
 #mpScreen.pg-full .pgnrh{height:auto;min-height:2.2em;font-size:var(--pg-fs-meta)}
 /* 팀 머리글 — 색 점·팀명·인원수를 가운데, `순서` 버튼만 오른쪽 끝 */
-#mpScreen.pg-full .pgth{position:relative;height:auto;min-height:2.2em;padding:0 .4em;justify-content:center;gap:.3em}
+#mpScreen.pg-full .pgth{position:relative;height:auto;min-height:2.2em;padding:0 2.5em 0 .4em;justify-content:center;gap:.3em}
 #mpScreen.pg-full .pgth b{font-size:var(--pg-fs-team);text-align:center}
 #mpScreen.pg-full .pgth .dot{width:.5em;height:.5em}
 #mpScreen.pg-full .pgtn{font-size:var(--pg-fs-meta)}
@@ -2413,10 +2416,11 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 #weekList .pickbtn{margin-top:7px;padding:7px;font-size:11px}
 #weekList .qbreak{margin-top:6px}
 /* ③ 경기 진행 — 6명 팀의 `출전/휴식` 2줄 알약을 컴팩트하게(이름 칸 폭을 덜 먹도록) */
-#mpScreen .pgpill{width:2.55em;min-width:2.55em;padding:.08em 0;line-height:1.12;letter-spacing:-.03em}
+#mpScreen .pgpill{width:2.2em;min-width:2.2em;padding:.08em 0;line-height:1.12;letter-spacing:-.03em}
+#mpScreen.pg-full .pgnk i{font-size:calc(var(--pg-fs-meta)*.82)}
 #mpScreen .pgpill .ppl b{margin-left:.1em}
-#mpScreen.pg-full .pgpill{min-width:2.55em}
-#mpScreen.pg-full .pgpill.one{width:2.2em;min-width:2.2em}
+#mpScreen.pg-full .pgpill{min-width:2.2em}
+#mpScreen.pg-full .pgpill.one{width:1.9em;min-width:1.9em}
 #mpScreen .pgpill.one{width:2.2em;min-width:2.2em}
 #mpScreen .pgrow{gap:0}
 
@@ -2498,7 +2502,184 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .gxbomb{display:flex;align-items:center;justify-content:center;font-size:56px;height:110px;margin:6px 0 0;
   animation:pulseB .55s infinite alternate}
 @keyframes pulseB{from{transform:scale(.94)}to{transform:scale(1.06)}}
+/* ================= 2026-12-03 일괄 수정 ================= */
+/* ① 히어로 로고 — 기존 `스텝백 STEPBACK` 텍스트 자리에 스트리트 브러시 로고(투명 PNG) */
+.hero h1.logoh1{margin:9px 0 3px;line-height:0;display:block}
+.brandlogo{display:block;width:clamp(138px,44vw,214px);height:auto;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+@media (max-width:400px){.brandlogo{width:clamp(128px,46vw,168px)}}
+/* ② 상단 알약 줄 — BGM·BGM 선택·⚙️ 설정 삭제 후에도 한 줄 유지 */
+.heroMeta.pillrow{flex-wrap:nowrap;overflow:visible;gap:4px}
+.heroMeta.pillrow>*{flex:0 1 auto;min-width:0}
+@media (max-width:360px){.heroMeta.pillrow .chgbtn,.heroMeta.pillrow .evbtn,.heroMeta.pillrow .recbtn{font-size:9px;padding:0 6px}}
+/* ③ 경기 결과 카드 — 상단 헤더·버튼을 6번(주간 결과)과 같은 톤으로 슬림하게 */
+.rcard{padding:11px 11px 10px}
+.rcard .top{gap:9px}
+.rcard .dbox{min-width:46px;padding:4px 3px;border-radius:9px}
+.rcard .dbox .m{font-size:8.5px}
+.rcard .dbox .d{font-size:16px}
+.rcard .top .t .ttl{font-size:13.5px;gap:5px}
+.rcard .top .t .sub{font-size:10px;margin-top:1px}
+.rcard .champ{font-size:9.5px;padding:1.5px 6px}
+.rbtnrow{margin-top:6px;gap:5px}
+.rbtnrow .ytbtn,.rbtnrow .recbtn2{height:25px;font-size:9.5px;padding:0 8px;gap:3px}
+.rbtnrow .ytbtn .tri{font-size:8px}
+/* ④ 주간 결과 전체 — 버튼 더 슬림 + 우측 드롭다운(▼) 터치 영역 확대 */
+#weekList .ytbtn,#weekList .recbtn2{height:23px;min-width:86px;padding:0 7px;font-size:9.5px;gap:3px}
+#weekList .ytbtn .tri{font-size:8px}
+#weekList .wkcard>summary{padding:6px 8px;gap:6px}
+#weekList .wkcard>summary .chev{font-size:13px;padding:8px 10px;margin:-8px -6px -8px 0;line-height:1;color:var(--tx2)}
+#weekList .wkcard>summary .chev:active{transform:scale(.9)}
+/* ⑤ 최종 승률 표 — 행 상하 여백·승률 바 여백을 촘촘하게 */
+.rhead{padding:7px 10px 5px}
+.rrow{padding:5px 10px 3px}
+.rrow .bar{margin:0 10px 4px;height:2.5px}
+.rrow .nm .nn{font-size:13.5px;line-height:1.25}
+.rrow .nm .meta{font-size:9.5px;margin-top:0}
+.rk{font-size:12px}
+.wk,.rec{font-size:11px}
+.rt{font-size:13px}
+/* ⑥ 시즌 하이라이트 — 2×2 초슬림 컴팩트 카드 */
+.hl{gap:5px}
+.hlcard{padding:5px 7px;border-radius:10px;gap:0}
+.hlcard .n{font-size:9.5px;line-height:1.2}
+.hlcard .v{font-size:14px;margin-top:0;line-height:1.12}
+.hlcard .v small{font-size:9px}
+.hlcard .s{font-size:9.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ⑦ 로스터 — 모바일 포함 가로 3열 컴팩트 */
+.rostergrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.rcell{grid-template-columns:17px minmax(0,1fr);gap:3px;padding:5px 4px;border-radius:9px;align-items:center}
+.rcell .no{width:17px;height:17px;border-radius:5px;font-size:9px;border-width:1px}
+.rcell .no.none{font-size:6.5px;letter-spacing:-.05em}
+.rcell .nmn b{font-size:clamp(10px,2.9vw,12px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcell .nmn span{font-size:clamp(7px,2.0vw,9px);line-height:1.2;margin-top:0;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcell .rrole{font-size:clamp(6.5px,1.8vw,8px);padding:0 2px}
+.rcell .rfnd{display:inline-block;font-style:normal;font-size:clamp(6.5px,1.8vw,8px);font-weight:900;color:#20140a;
+  background:linear-gradient(96deg,#ffd166,#ffb347);border-radius:3px;padding:0 2px;margin-left:2px;vertical-align:middle}
+/* ⑦-1 꽉차게 — 이름 칸을 넓히기 위해 드래그 핸들을 숨기고 출전/휴식 알약을 모서리 오버레이로 */
+#mpScreen.pg-full .pgrow{position:relative}
+#mpScreen.pg-full .pgrow .pgdrag{display:none}
+#mpScreen.pg-full .pgrow .pgpill{position:absolute;right:1px;bottom:1px;z-index:2;opacity:.92;
+  width:auto;min-width:0;padding:0 2px;font-size:calc(var(--pg-fs-meta)*.8);line-height:1.05;
+  background:rgba(10,16,28,.55);border-radius:4px}
+#mpScreen.pg-full .pgrow .pgnmw{flex:1 1 100%;padding:0 1px}
+/* ⑧ 정회원 최초 가입일 · 원년멤버 */
+.prow .pk.join{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.4);color:#ffe6a8}
+.mbadge.fnd{background:linear-gradient(96deg,rgba(255,209,102,.22),rgba(255,179,71,.14));
+  border-color:rgba(255,209,102,.55);color:#ffe6a8}
+/* ⑨ 출석부 */
+.prow .jnote{font-style:normal;font-size:8.5px;color:var(--tx3);font-weight:700;margin-left:3px}
+#attModal .sheet{max-height:94vh;max-height:94dvh;padding-bottom:14px}
+#attModal .ptitle{margin-bottom:2px}
+#attSub{font-size:10px;margin:0 0 5px;line-height:1.4}
+.attbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 6px}
+.attsel{height:28px;max-width:100%;border-radius:8px;border:1px solid var(--line2);background:var(--card2);
+  color:var(--tx);font-family:inherit;font-size:11.5px;font-weight:800;padding:0 6px}
+.attseg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.attseg button{height:28px;padding:0 10px;border:0;background:transparent;color:var(--tx2);
+  font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;line-height:1}
+.attseg button[aria-pressed="true"]{background:rgba(51,224,196,.2);color:#bff6ec}
+.attchk{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--tx2);
+  margin-left:auto;white-space:nowrap;cursor:pointer}
+.attchk input{width:15px;height:15px;margin:0;accent-color:#33e0c4}
+.attgrid{display:grid;width:100%;grid-template-columns:42px repeat(var(--nc,8),minmax(0,1fr)) 52px;gap:0 2px;align-items:center}
+.attgrid>div{min-width:0}
+.atth{font-size:8px;line-height:1.05;color:var(--tx3);font-weight:900;text-align:center;padding:1px 0 2px}
+.atth b{display:block;font-size:6.5px;font-weight:800;opacity:.75}
+.atth i{font-style:normal;font-size:8.5px;color:var(--tx2);font-weight:900}
+.atth.hd{text-align:left;font-size:8.5px;color:var(--tx3)}
+.attn{font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.attn .fb{font-size:6.5px;color:var(--gold);font-weight:900;margin-left:1px;vertical-align:top}
+.attc{height:17px;border-radius:4px;font-size:8.5px;font-weight:900;display:flex;align-items:center;
+  justify-content:center;line-height:1;font-variant-numeric:tabular-nums}
+.attc.in{color:#a9f5cf;background:rgba(56,224,139,.16);border:1px solid rgba(56,224,139,.32)}
+.attc.out{color:#93a2b8;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.attc.inj{color:#ffd98a;background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.42)}
+.attc.none{color:#3c4a61;background:transparent;border:1px dashed rgba(255,255,255,.07)}
+.attc.tot{display:block;height:auto;padding:1.5px 1px;text-align:center;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);border-radius:4px}
+.attc.tot b{display:block;font-size:9px;color:var(--tx);line-height:1.15}
+.attc.tot i{font-style:normal;display:block;font-size:7.5px;color:var(--tx3);line-height:1.15}
+.attnote{font-size:9.5px;color:var(--tx3);font-weight:700;margin:6px 0 0;line-height:1.55;word-break:keep-all}
+.attlegend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:9px;font-weight:800;color:var(--tx3)}
+.attlegend span{display:inline-flex;align-items:center;gap:3px}
+.attlegend i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:3px;font-size:7.5px}
+/* ⑩ 선수 상세 모달 — 최근 5주 폼 그래프 · Best 5 */
+.mform{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:8px 8px 5px}
+.mform svg{display:block;width:100%;height:auto;overflow:visible}
+.mform .chips2{display:flex;gap:4px;margin:6px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mform .chips2::-webkit-scrollbar{display:none}
+.mform .chips2 button{flex:0 0 auto;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--line2);
+  background:transparent;color:var(--tx2);font-family:inherit;font-size:9.5px;font-weight:900;cursor:pointer}
+.mform .chips2 button[aria-pressed="true"]{background:rgba(51,224,196,.2);border-color:rgba(51,224,196,.5);color:#bff6ec}
+.mform .fnote{font-size:9px;color:var(--tx3);font-weight:700;margin:3px 0 1px;line-height:1.4}
+.mbest{display:flex;flex-direction:column;gap:3px}
+.mbrow{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:5px;align-items:center;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
+.mbrow .r1{font-size:9px;font-weight:900;color:var(--tx3);text-align:center}
+.mbrow .nm5{font-size:10px;font-weight:800;color:var(--tx);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbrow .nm5 em{font-style:normal;color:var(--acc);font-weight:900}
+.mbrow .rt2{font-size:10.5px;font-weight:900;color:var(--good2,#8ef0bd);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mbrow .rt2 i{font-style:normal;color:var(--tx3);font-weight:800;font-size:8.5px;margin-left:2px}
+.mbrow.top1{border-color:rgba(255,209,102,.45);background:linear-gradient(96deg,rgba(255,209,102,.13),rgba(255,255,255,.03))}
+/* ⑪ 성능 — 주간 전체 아코디언 지연 렌더 · 연타 확대 방지 */
+#weekList .wkcard{content-visibility:auto;contain-intrinsic-size:auto 64px}
+#mpScreen button,#gameModal button,#tbScreen button,.rbtnrow button,.rbtnrow a,
+#weekList summary,.weekSel,.selbar button,.navbtn,.latestbtn{touch-action:manipulation}
 </style>
+<script>
+/* 2026-12-03 — 카카오톡 인앱 브라우저로 열면 기본(외부) 브라우저로 자동 전환합니다.
+   · 무한 루프 방지: 주소에 `ext=1` 을 붙여 한 번만 시도하고, 외부 브라우저(UA에 KAKAOTALK 없음)에서는 아무 것도 하지 않습니다.
+   · 입장 코드는 localStorage(같은 주소)에 남아 있어 외부 브라우저에서도 다시 묻지 않습니다.
+   · iOS 등 자동 전환이 막히는 환경은 상단에 `외부 브라우저로 열기` 안내 배너만 보입니다. */
+(function () {
+  var ua = navigator.userAgent || '';
+  if (!/KAKAOTALK/i.test(ua)) return;
+  var android = /Android/i.test(ua);
+  var href = location.href;
+  var tried = href.indexOf('ext=1') >= 0;
+  var target = tried ? href : href + (href.indexOf('?') >= 0 ? '&' : '?') + 'ext=1';
+  function openExternal() {
+    try { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target); return true; }
+    catch (e) { return false; }
+  }
+  function banner(auto) {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function () { banner(auto); }); return; }
+    if (document.getElementById('ktBar')) return;
+    var b = document.createElement('div');
+    b.id = 'ktBar';
+    b.setAttribute('role', 'region');
+    b.setAttribute('aria-label', '외부 브라우저 안내');
+    b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:8px;'
+      + 'padding:9px 11px calc(9px + env(safe-area-inset-top,0px));background:#0b1120;color:#eef4ff;'
+      + 'border-bottom:1px solid rgba(255,179,71,.45);font-family:-apple-system,"Noto Sans KR",sans-serif;'
+      + 'font-size:11.5px;font-weight:800;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+    b.innerHTML = '<span style="flex:1 1 auto;min-width:0">'
+      + (auto ? '외부 브라우저로 여는 중…'
+        : (android ? '카카오톡 안에서는 화면이 잘릴 수 있습니다.'
+          : '카카오톡 안에서는 화면이 잘릴 수 있습니다. 오른쪽 위 ⋯ → <b>다른 브라우저로 열기</b>를 눌러 주세요.'))
+      + '</span>'
+      + '<button type="button" id="ktOpen" style="flex:0 0 auto;height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,209,102,.6);'
+      + 'background:rgba(255,209,102,.18);color:#ffe6a8;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer">외부 브라우저로 열기</button>'
+      + '<button type="button" id="ktX" aria-label="닫기" style="flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);'
+      + 'background:rgba(255,255,255,.06);color:#eef4ff;font-size:13px;font-weight:900;cursor:pointer;line-height:1">✕</button>';
+    document.body.appendChild(b);
+    document.body.style.paddingTop = (b.getBoundingClientRect().height + 2) + 'px';
+    document.getElementById('ktX').addEventListener('click', function () { b.remove(); document.body.style.paddingTop = ''; });
+    document.getElementById('ktOpen').addEventListener('click', function () {
+      if (!openExternal()) location.href = target;
+    });
+  }
+  /* 검증용 읽기 전용 노출 — 카카오톡 밖(PC)에서 안내 배너 모양만 확인할 때 씁니다. */
+  window.__STEPBACK_KT = { android: android, tried: tried, target: target, open: openExternal, banner: banner };
+  if (!android) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { banner(false); });
+    else banner(false);
+  } else if (!tried) {
+    openExternal();
+    setTimeout(function () { banner(true); }, 1200);
+  }
+})();
+</script>
 </head>
 <body class="locked">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -2550,7 +2731,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
       <div class="heroLeft">
         <button type="button" class="eyebrow" id="gymBtn" aria-haspopup="dialog" aria-controls="navModal"
                 aria-label="구장 정보 · 길찾기 열기 (시흥 SH스포츠센터)"><span class="ebico" aria-hidden="true">🏀</span><span class="ebtx"><span class="ebday">Sunday</span><span class="ebdot" aria-hidden="true">·</span><span class="ebgym">시흥 SH스포츠센터</span></span><span class="gnav" aria-hidden="true">길찾기 ›</span></button>
-        <h1>스텝백 <span class="en">STEPBACK</span><span class="xmasDot" id="xmasDot" aria-hidden="true">🎄</span></h1>
+        <h1 class="logoh1"><img class="brandlogo" src="stepback-logo-brush.png" width="1000" height="310" alt="스텝백 STEPBACK Basketball Team"></h1>
         <p class="period pline" id="periodLine"></p>
       </div>
       <div class="heroRight">
@@ -2611,9 +2792,6 @@ details.qbreak .qbwrap{padding:0 9px 8px}
               aria-label="주요 변경점 — 기능·기록 업데이트 이력 보기"><span class="cico" aria-hidden="true">📋</span> 주요 변경점</button>
       <a class="evbtn" href="events.html" aria-label="🏆 스텝백 이벤트 — 공식 이벤트 누적 순위(새 페이지)"><span class="cico" aria-hidden="true">🏆</span> 스텝백 이벤트</a>
       <a class="recbtn" href="record.html" aria-label="✍️ 기록작성 — 개인기록지 작성 페이지(새 페이지)"><span class="cico" aria-hidden="true">✍️</span> 기록작성</a>
-      <button type="button" class="bgmpill" id="bgmBtn" aria-pressed="false" aria-label="크리스마스 캐롤 오르골 BGM 켜기/끄기">🔇 BGM</button>
-      <select class="bgmsel" id="bgmSongSel" aria-label="오르골 곡 선택 (순차·랜덤·곡 지정)"></select>
-      <button type="button" class="setpill" id="setBtn" aria-haspopup="dialog" aria-controls="setModal" aria-label="⚙️ 설정 — 눈 효과·BGM·쿼터 추적">⚙️</button>
     </div>
     <div class="stats" id="heroStats" role="group" aria-label="시즌 요약 — 탭하면 해당 섹션으로 이동"></div>
     <div class="duobtns">
@@ -3062,12 +3240,20 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <p class="plead">이 기기에만 저장됩니다. 경기 진행 화면의 ⚙️ 설정과 같은 값으로 맞춰집니다.</p>
     <div class="setrow"><div><div class="sk">❄️ 크리스마스 눈</div><div class="sd">화면에 눈이 내립니다 · 모달을 열면 잠시 멈춥니다</div></div>
       <button type="button" class="sw" id="setSnow" aria-pressed="true">ON</button></div>
-    <div class="setrow" style="display:block"><div style="display:flex;align-items:center;gap:8px"><div><div class="sk">🔊 캐롤 BGM</div><div class="sd">오르골 캐롤 5곡 · 볼륨 18% · <b>기본 OFF</b>(켜면 다음 방문에도 유지)</div></div>
-      <button type="button" class="sw" id="setBgm" aria-pressed="false" style="margin-left:auto">OFF</button></div>
-      <div class="songsel" id="setSongs" role="group" aria-label="오르골 곡 선택"></div></div>
     <div class="setrow"><div><div class="sk">🕐 쿼터별 트래킹</div><div class="sd">경기 진행 화면에서 쿼터 순번·진행중·선수별 출전/휴식 쿼터 표시</div></div>
       <button type="button" class="sw" id="setQtr" aria-pressed="false">OFF</button></div>
     <p class="pnote">날씨 정보는 표시하지 않습니다.</p>
+  </div>
+</div>
+
+<div class="modal" id="attModal" hidden>
+  <div class="bd" data-attclose></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="attTitle">
+    <div class="grab"></div>
+    <button class="x" data-attclose aria-label="닫기">✕</button>
+    <h3 class="ptitle" id="attTitle">🗓 정회원 출석부</h3>
+    <p class="plead" id="attSub">일요일 경기 기준 · 최초 가입일 이전은 <b>-</b></p>
+    <div id="attBox"></div>
   </div>
 </div>
 
@@ -3534,15 +3720,14 @@ function renderHero() {
   const SC = WEEKS_SCOPE();
   const sStart = SC.length ? SC[0].date : p.start, sEnd = SC.length ? SC[SC.length - 1].date : p.end;
   const sSheets = SC.reduce((a, w) => a + w.sheets.length, 0);
-  $('#periodLine').innerHTML = `<b>${sStart.replace(/-/g, '.')} – ${sEnd.slice(5).replace('-', '.')}</b> · ${SC.length}주차 · 기록지 ${sSheets}장`;
+  $('#periodLine').innerHTML = `<b>${sStart.replace(/-/g, '.')} – ${sEnd.slice(5).replace('-', '.')}</b> · ${SC.length}주차`;
   const best = st.regular[0];
   const RN = DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length;
   const GN = DATA.guests.length;
   const cards = [
-    best
-      ? { k: '승률 ' + pct(best.rate) + '%', v: best.name, cls: 'hi', jump: 'rank',
-          aria: `${best.name} 최고 승률 ${pct(best.rate)}% — 승률 순위 섹션으로 이동` }
-      : { k: '승률', v: '—', cls: 'hi', jump: 'rank', aria: '최고 승률 선수 없음 — 승률 순위 섹션으로 이동' },
+    /* 2026-12-03 — 맨 왼쪽 `최고 승률` 칸을 `출석부`로 교체(정회원 19명 · 2개월 단위) */
+    { k: '정회원 ' + RN + '명', v: '출석부', cls: 'att', attend: 1,
+      aria: '정회원 출석부 열기 — 2개월 단위 출석·불참·부상' },
     { k: '경기', v: st.games + '경기', jump: 'weeks',
       aria: `경기 ${st.games}경기 — 주간 결과 전체 섹션으로 이동` },
     { k: '정회원', v: RN + '명', jump: 'roster',
@@ -3552,10 +3737,10 @@ function renderHero() {
   ];
   $('#heroStats').innerHTML = cards.map(c =>
     `<button type="button" class="stat ${c.cls || ''}" aria-label="${esc(c.aria)}"` +
-    (c.person ? ` data-person="${esc(c.person)}"` : c.jump ? ` data-jump="${c.jump}"` : '') +
+    (c.attend ? ' data-attend="1"' : c.person ? ` data-person="${esc(c.person)}"` : c.jump ? ` data-jump="${c.jump}"` : '') +
     `><div class="v">${esc(c.v)}</div><div class="k">${esc(c.k)}</div></button>`
   ).join('');
-  $('#fPeriod').textContent = `${sStart} ~ ${sEnd} (${CURYEAR ? '' : sEnd.slice(2, 4) + '년 '}${SC.length}주차 / ${sSheets}장)`;
+  $('#fPeriod').textContent = `${sStart} ~ ${sEnd} (${CURYEAR ? '' : sEnd.slice(2, 4) + '년 '}${SC.length}주차)`;
   $('#fNote').innerHTML = `${yearTag()} 기록은 <b>${sStart.replace(/-/g, '.')}</b>부터 <b>${SC.length}주차</b>분입니다. 기록지가 미완성인 주차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
 }
 
@@ -3643,10 +3828,22 @@ function chip(n) {
   const g = GUEST_SET().has(n) || ROLE_OF(n) === '게스트';
   return `<button class="chip" data-person="${esc(n)}">${esc(n)}${g ? '<span class="st">G</span>' : ''}</button>`;
 }
+/* 유튜브 앱 우선 실행용 주소 — 안드로이드는 intent://, 아이폰은 youtube:// 스킴.
+   앱이 없거나 PC면 기존 https 새 창으로 그대로 폴백합니다(2026-12-03). */
+function ytAppIntent(url) {
+  const m = String(url || '').match(/^https?:\/\/([^\/]+)(\/.*)?$/i);
+  if (!m) return '';
+  return 'intent://' + m[1] + (m[2] || '') + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url='
+    + encodeURIComponent(url) + ';end';
+}
+function ytIosUrl(url) {
+  const m = String(url || '').match(/^https?:\/\/(.+)$/i);
+  return m ? 'youtube://' + m[1] : '';
+}
 /* ▶ 경기 영상 보기 — 회차에 유튜브 링크(data.json `week.youtube`)가 있을 때만 표시 */
 function ytBtnHtml(url) {
   if (!url) return '';
-  return '<a class="ytbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">'
+  return '<a class="ytbtn" href="' + esc(url) + '" data-ytapp="' + esc(ytAppIntent(url)) + '" data-ytios="' + esc(ytIosUrl(url)) + '" target="_blank" rel="noopener noreferrer">'
     + '<span class="tri">▶</span>경기 영상 보기</a>';
 }
 function ytRowHtml(url, note) {
@@ -4014,7 +4211,7 @@ function renderRoster() {
     const first = gst && (r.first || mpIsFirstGuest(r.name));
     return `<button class="rcell ${gst ? 'gst' : ''}" data-person="${esc(r.name)}"${gst ? ` aria-label="${esc(r.name)} ${first ? '게스트(첫출전)' : '게스트'} 개인 카드 보기"` : ''}>
       <span class="no${pf.number === null ? ' none' : ''}">${pf.number === null ? '없음' : (pf.number === undefined || pf.number === '' ? '–' : esc(pf.number))}</span>
-      <span class="nmn"><b>${hl(r.name, Q)}</b><span>${pf.number === null ? '번호없음 · ' : ''}${(pf.height ? pf.height + 'cm' : '–')} · ${esc(pf.position || '–')}${gst ? ` <i class="rrole">${first ? '게스트(첫출전)' : '게스트'}</i>` : ''}</span></span>
+      <span class="nmn"><b>${hl(r.name, Q)}${r.founding ? '<i class="rfnd" title="원년멤버 — 팀 창단 때부터 함께한 선수">원년</i>' : ''}</b><span>${pf.number === null ? '번호없음 · ' : ''}${(pf.height ? pf.height + 'cm' : '–')} · ${esc(pf.position || '–')}${gst ? ` <i class="rrole">${first ? '게스트(첫출전)' : '게스트'}</i>` : ''}</span></span>
     </button>`;
   }).join('')
     : `<div class="nores" style="grid-column:1/-1">${Q ? '해당 이름이 없습니다.' : POS_FILTER === 'GST' ? '게스트가 없습니다.' : '해당 포지션이 없습니다.'}</div>`;
@@ -4219,7 +4416,7 @@ function mplayHtml(pf) {
   /* 신발사이즈(선택) — 장점·단점보다 앞쪽에 표시합니다. */
   if (pf.shoes) rows.push('<div class="prow"><span class="pk shoe">신발</span><span class="pv">' + esc(pf.shoes) + 'mm</span></div>');
   /* 정회원 가입일(선택) — 신발사이즈 다음, 장점·단점 앞 */
-  if (pf.joined) rows.push('<div class="prow"><span class="pk join">가입</span><span class="pv">' + esc(joinLabel(pf.joined)) + '</span></div>');
+  if (pf.joined) rows.push('<div class="prow" title="최초 가입일 기준 — 경과 기간·출석부 대상"><span class="pk join">최초</span><span class="pv">' + esc(joinLabel(pf.joined)) + ' <i class="jnote">최초 가입일</i></span></div>');
   if (pf.strengths) rows.push('<div class="prow"><span class="pk">장점</span><span class="pv">' + esc(pf.strengths) + '</span></div>');
   if (pf.weaknesses) rows.push('<div class="prow"><span class="pk w">단점</span><span class="pv">' + esc(pf.weaknesses) + '</span></div>');
   return rows.join('');
@@ -4249,7 +4446,7 @@ function profFormHtml(name) {
   const sv = asText(pf.strengths), wv = asText(pf.weaknesses);
   return '<div class="pinfo" id="pInfo">'
     + '<h4>' + (hasFullProfile(pf) ? '개인 상세정보 업데이트' : '개인 상세정보를 입력해 주세요') + '</h4>'
-    + '<div class="hint">키·넘버·포지션은 필수, <b>신발사이즈·정회원 가입일·플레이 장점·단점은 선택</b>입니다. 저장하면 카드에 바로 표시되고, 카톡 공유용 문구가 복사됩니다.</div>'
+    + '<div class="hint">키·넘버·포지션은 필수, <b>신발사이즈·최초 가입일·플레이 장점·단점은 선택</b>입니다. <b>경과 기간·출석부 대상 여부는 모두 최초 가입일 기준</b>으로 계산합니다. 저장하면 카드에 바로 표시되고, 카톡 공유용 문구가 복사됩니다.</div>'
     + '<div class="warn">※ 입력 내용은 현재 기기에만 임시 적용됩니다. 복사된 양식을 스텝백 카톡방(관리자)에 전달해 주셔야 전체 페이지에 최종 반영됩니다.</div>'
     + '<div class="secnote">🔒 <b>보안 안내</b> — 이 기능이 실시간으로 자동 연동되면 개인정보가 외부 서버에 저장돼 보안에 취약해질 수 있습니다. 그래서 팀 기록과 개인정보를 안전하게 보호하기 위해 관리자에게 전달해 반영하는 방식으로 진행합니다.</div>'
     + '<div class="row"><label>이름</label><span class="fixed">' + esc(name) + '</span></div>'
@@ -4261,8 +4458,8 @@ function profFormHtml(name) {
     + '</div></div>'
     + '<div class="row wlab"><label for="pShoes">신발사이즈 <span class="opt">(선택)</span></label>'
     + '<input id="pShoes" type="number" inputmode="numeric" min="200" max="330" step="5" placeholder="예: 280" value="' + esc(shv) + '"><span class="unit">mm</span></div>'
-    + '<div class="row wlab"><label for="pJoined">정회원 가입일 <span class="opt">(선택)</span></label>'
-    + '<input id="pJoined" type="date" lang="ko" class="datein" value="' + esc(jv) + '" aria-label="정회원 가입일" min="2000-01-01" max="2100-12-31">'
+    + '<div class="row wlab"><label for="pJoined">최초 가입일 <span class="opt">(선택)</span></label>'
+    + '<input id="pJoined" type="date" lang="ko" class="datein" value="' + esc(jv) + '" aria-label="최초 가입일" min="2000-01-01" max="2100-12-31">'
     + '<span class="unit joinlbl">' + (jv ? esc(joinLabel(jv)) : '') + '</span></div>'
     + '<div class="row ptext"><label for="pStrength">플레이 장점 <span class="opt">(선택)</span></label>'
     + '<input id="pStrength" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 돌파, 3점 슛, 리바운드" value="' + esc(sv) + '"></div>'
@@ -4329,7 +4526,7 @@ function readProfForm() {
   let joined = '';
   if (jEl && jEl.value) {
     const jvv = String(jEl.value).trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(jvv)) { setErr('정회원 가입일은 날짜로 선택해 주세요.'); if (jEl) jEl.focus(); return null; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(jvv)) { setErr('최초 가입일은 날짜로 선택해 주세요.'); if (jEl) jEl.focus(); return null; }
     joined = jvv;
   }
   return { height: Math.round(h), number: num,
@@ -4342,7 +4539,7 @@ function ktalkText(name, pf) {
   const num = (pf.number === null) ? '없음' : pf.number + '번';
   let t = '스텝백 정보 업데이트 요청 드립니다.\n[' + name + ' / ' + pf.height + 'cm / ' + num + ' / ' + pf.position + ']';
   if (pf.shoes) t += '\n신발사이즈: ' + pf.shoes + 'mm';
-  if (pf.joined) t += '\n정회원 가입일: ' + joinLabel(pf.joined);
+  if (pf.joined) t += '\n최초 가입일: ' + joinLabel(pf.joined);
   if (pf.strengths) t += '\n장점: ' + pf.strengths;
   if (pf.weaknesses) t += '\n단점: ' + pf.weaknesses;
   return t;
@@ -4508,6 +4705,7 @@ function openPerson(name) {
     : { t: '정회원', cls: 'reg' };
   const badges = [
     p.perfect ? { t: '🔥 개근' } : null,
+    (ro && ro.founding) ? { t: '★ 원년멤버', cls: 'fnd' } : null,
     memberKind,
   ].filter(Boolean);
   const profBits = profBadgeHtml(effProfile(name));
@@ -4536,6 +4734,7 @@ function openPerson(name) {
     </div>
     <div class="masof">${curDate === LAT.date ? '최종 기록(' + LAT.date + ') 기준' : curDate + '까지 누적 기준'}</div>
     <div id="pInfoSlot"></div>
+    ${personFormHtml(name)}
     ${statHtml}
     <div class="msec">주차별 기록</div>
     ${wk.length ? wk.map(w => `<div class="mweek">
@@ -4590,6 +4789,14 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-12-03', tag: '기능', items: [
+    '<b>🗓 정회원 출석부</b> — 상단 4칸 맨 왼쪽을 `출석부`로 바꿨습니다. <b>연도 선택 · 기본↔연간</b> 보기 · <b>☑ 일요일만</b>(기본 ON) · <b>2개월 구간 드롭다운(`26.11~12월`)</b>으로 정회원 19명의 주차별 출석·불참·부상을 한 화면에 보여주고, 2개월 합계 `출N·불N`(부상 시 `·부N`)과 연간 총계·출석률까지 비교합니다',
+    '<b>📈 선수 상세 모달</b> — <b>최근 5주(출전 기준) 폼 그래프</b>(승률 선 + 스탯 막대, `종합/득점/리바/어시/스틸` 전환)와 <b>Best 5 조합</b>(같은 팀으로 뛰었을 때 승률이 가장 높았던 5인 조합 · 최소 표본 표시)을 넣었습니다',
+    '<b>🏀 경기 진행</b> — `꽉차게`에서 출전/휴식 알약을 모서리로 옮겨 <b>선수 이름을 훨씬 크게</b>(390px 기준 23→33px), `1Q~4Q` 쿼터 글씨와 <b>`게임시작/진행중` 알약을 리버스와 같은 모양</b>으로 맞췄습니다. 매치업 헤더 <b>`⇄`</b>를 누르면 세 경기 좌우와 함께 <b>오른쪽 명단(팀 열)도 매치업 첫 팀 순서로 자동 정렬</b>되고, 좁은 폰에서 이름 위아래가 잘리지 않게 세로 높이까지 실측합니다',
+    '<b>🎨 히어로·화면 정리</b> — 스트리트 브러시 스크립트 로고(투명 PNG)로 교체, <b>`BGM`·`BGM 선택`·`⚙️` 버튼과 오르골 오디오를 완전히 삭제</b>(Web Audio 자원 0), `· 기록지 N장` 문구 삭제. 로스터는 <b>가로 3열</b>, 경기 결과·주간 전체 버튼은 슬림하게(우측 ▼ 터치 영역 확대), 최종 승률 표·시즌 하이라이트는 더 촘촘하게, 이벤트 페이지는 설명 한 줄·1등 카드 여백·상품 글씨 톤다운',
+    '<b>▶ 경기 영상 보기</b> — 안드로이드·아이폰에서 <b>유튜브 앱으로 먼저 열리고</b>, 앱이 없으면 https 새 창으로 넘어갑니다. 카카오톡 인앱 브라우저로 열면 안드로이드는 <b>기본 브라우저로 자동 전환</b>, iOS는 상단 `외부 브라우저로 열기` 안내 배너가 나옵니다',
+    '<b>🧹 2026-01-17(토) 교류전 제외</b> — 정본과 홈페이지에서 회차를 삭제해 경기수·주차를 정규 기준으로 되돌렸습니다. <b>성능</b>: 주간 전체 카드 `content-visibility` 지연 렌더 · 미니게임 13종 타이머 전면 정리 · 점수판·게임 버튼 `touch-action: manipulation` · 시스템 글꼴 확대 방어',
+  ] },
   { date: '2026-12-02', tag: '기능', items: [
     '<b>🏀 작전판 5탭 하단 이동</b> — `🎯 전술 · 📖 규칙 · 🛡️ 수비 · ⚔️ 공격 · 🚌 원정·대회` 탭을 <b>화면 하단 고정 바</b>로 옮기고 버튼을 키웠습니다(높이 54px, 아이콘 위·글씨 아래). 360px 폰에서도 다섯 칸이 한 줄에 들어가고 한 손으로 누르기 쉽습니다',
     '<b>🎮 이벤트용 게임 3종</b> — <b>🌀 매직아이 퀴즈</b>(Canvas 스테레오그램 숨은 숫자 · 60초 타임어택 · 힌트 −5초) · <b>🏁 다중접속 레이싱</b>(같은 화면 2~4인 레인 + 방 코드로 같은 브라우저 탭끼리 동기화 + 내기/벌칙) · <b>💣 폭탄 돌리기</b>(회식·대기시간 · 넘기다 터진 사람이 걸림). 참가 인원이 한 판을 함께 진행합니다',
@@ -6432,6 +6639,27 @@ function bind() {
   }
   bindAppBadge($('.hero .ytbadge'), 'data-yt');
   bindAppBadge($('.hero .bandbadge'), 'data-band');
+  /* `▶ 경기 영상 보기` 도 안드로이드·아이폰에서는 유튜브 앱으로 먼저 열고, 실패하면 https 새 창(2026-12-03).
+     목록은 다시 그려지므로 document 위임으로 둡니다. */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.ytbtn');
+    if (!a) return;
+    const ios = isIOSOS(), android = isAndroidOS();
+    if (!ios && !android) return;                 /* PC·기타: 기본 동작(새 탭) */
+    const app = ios ? a.getAttribute('data-ytios') : a.getAttribute('data-ytapp');
+    if (!app) return;
+    e.preventDefault();
+    let left = false;
+    const onHide = () => { left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    try { window.location.href = app; } catch (err) { }
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (left || document.hidden) return;
+      if (ios) { window.location.href = a.href; return; }
+      try { window.open(a.href, '_blank', 'noopener'); } catch (e2) { window.location.href = a.href; }
+    }, ios ? 700 : 1500);
+  });
   /* 맨 위로(플로팅 ↑) — 250px 이상 스크롤했을 때만, 모달·오버레이가 열려 있으면 숨김 */
   const topBtn = $('#toTop');
   if (topBtn) {
@@ -7869,6 +8097,11 @@ function mpTabIssues(pg) {
   $$('#mpScreen .pgnm').forEach(function (n) {
     if (n.clientWidth && mpClamped(n, 2)) bad.name++;
   });
+  /* 2026-12-03 — 이름 아래 `게스트(첫출전)` 배지·`nQ 휴식` 칩이 붙는 칸은 **세로 높이**까지 봅니다.
+     좁은 폰 세로 `꽉차게`에서 이름 위아래가 1~2px 잘리는 것을 막습니다(리버스와 같은 실측). */
+  $$('#mpScreen .pgnmw').forEach(function (w) {
+    if (w.clientHeight && w.scrollHeight > w.clientHeight + 1) bad.name++;
+  });
   $$('#mpScreen .pgth').forEach(function (th) {
     if (th.scrollWidth > th.clientWidth + 1) bad.team++;
     const b = th.querySelector('b');
@@ -7967,13 +8200,15 @@ function mpTabFit(pg, body, p) {
     if (needEm > 0 && avail > 0) thFit = Math.min(thFit, avail / needEm);
   });
   /* 3) '크게'일 때의 최대 크기 — 이름은 행 높이·가로 폭, 점수는 칸 높이·가로 폭이 한계 */
-  const nameCap = Math.max(9, Math.min(rh ? rh * 0.38 : 999, wFit, 64));
+  /* 2026-12-03 — `꽉차게`에서 이름이 출전/휴식 알약·배지에 밀리지 않도록 행 높이 비중을 조금 올리고(0.38→0.42),
+     배지·알약은 더 슬림하게 둡니다. 넘치면 아래 루프가 이름만 정확히 줄입니다. */
+  const nameCap = Math.max(9, Math.min(rh ? rh * 0.42 : 999, wFit, 68));
   const scoreCap = Math.max(9, Math.min(ch ? ch * 0.40 : 999, cw ? cw * 0.92 / 4.4 : 999, 72));
   pg.style.setProperty('--pg-h-score', Math.round(ch ? Math.max(30, Math.min(ch * 0.55, 140)) : 0) + 'px');
   const cap = {
     name: nameCap,
     score: scoreCap,
-    q: Math.min(nameCap * 0.54, ch ? ch * 0.24 : 999, 34),
+    q: Math.min(nameCap * 0.60, ch ? ch * 0.24 : 999, 34),
     mpair: Math.min(nameCap * 0.82, 34),
     team: Math.min(nameCap * 0.62, thFit, 40),
     meta: Math.min(nameCap * 0.42, 24),
@@ -8018,7 +8253,7 @@ function mpTabFit(pg, body, p) {
   const tmax = Math.max(8, Math.min(cap.team, teamFit(cap.team)));
   let v = {};
   /* 꽉차게 — 이름·점수 상한을 조금 더 열어 칸에 꽉 차게(넘치면 아래 루프가 그 부분만 줄입니다) */
-  const boost = MP.font === 'full' ? 1.10 : 1;
+  const boost = MP.font === 'full' ? 1.14 : 1;
   Object.keys(cap).forEach(function (k) { v[k] = Math.max(7, cap[k] / 1.22 * mult * (k === 'name' || k === 'score' || k === 'tot' ? boost : 1)); });
   v.name = Math.max(7, nmax / 1.22 * mult * boost);
   v.team = Math.max(7, tmax / 1.22 * mult);
@@ -8177,6 +8412,15 @@ function mpSwapAll() {
     if (!s) return;
     const t = s.a; s.a = s.b; s.b = t;
   });
+  /* 2026-12-03 — ⇄ 뒤에는 오른쪽 명단(팀 열)도 매치업 첫 팀 순서로 자동 정렬합니다.
+     (리버스처럼 `1경기 첫 팀 → 2경기 첫 팀 → 3경기 첫 팀` 순서로 열이 따라갑니다) */
+  const firstSeq = [];
+  p.gOrder.forEach(function (gi) {
+    const g = p.games[gi];
+    if (g && firstSeq.indexOf(g.a) < 0) firstSeq.push(g.a);
+  });
+  (p.tOrder || []).forEach(function (s) { if (firstSeq.indexOf(s) < 0) firstSeq.push(s); });
+  if (firstSeq.length === p.teams.length) p.tOrder = firstSeq;
   mpSave();
   mpRender();
   const one = p.games[p.gOrder[0]];
@@ -9900,6 +10144,20 @@ tbResetToks();
   const MODAL = document.querySelector('#gameModal');
   const BTN = document.querySelector('#gameBtn');
   if (!BODY || !MODAL || !BTN) return;
+  /* 2026-12-03 — 미니게임 13종 메모리 누수 방지: 이 모듈에서 만든 rAF·interval·timeout 을 모두 등록해 두고,
+     게임을 끝내거나 팝업을 닫을 때 한 번에 해제합니다(백그라운드 타이머 0). */
+  const GXT = { raf: new Set(), int: new Set(), to: new Set() };
+  function requestAnimationFrame(cb) { const id = window.requestAnimationFrame(cb); GXT.raf.add(id); return id; }
+  function cancelAnimationFrame(id) { GXT.raf.delete(id); try { window.cancelAnimationFrame(id); } catch (e) { } }
+  function setInterval(fn, ms) { const id = window.setInterval(fn, ms); GXT.int.add(id); return id; }
+  function clearInterval(id) { GXT.int.delete(id); try { window.clearInterval(id); } catch (e) { } }
+  function setTimeout(fn, ms) { const id = window.setTimeout(fn, ms); GXT.to.add(id); return id; }
+  function clearTimeout(id) { GXT.to.delete(id); try { window.clearTimeout(id); } catch (e) { } }
+  function gxClearTimers() {
+    GXT.raf.forEach(function (id) { try { window.cancelAnimationFrame(id); } catch (e) { } }); GXT.raf.clear();
+    GXT.int.forEach(function (id) { try { window.clearInterval(id); } catch (e) { } }); GXT.int.clear();
+    GXT.to.forEach(function (id) { try { window.clearTimeout(id); } catch (e) { } }); GXT.to.clear();
+  }
   const BRAND = BODY.id === 'gmBody' ? '리버스' : '스텝백';
   const KEY = BODY.id === 'gmBody' ? 'reverse-games-v2' : 'stepback-games-v2';
   const $g = (s, r) => (r || BODY).querySelector(s);
@@ -11248,6 +11506,7 @@ tbResetToks();
   }
   /* ---------- 공통 정지 ---------- */
   function stopAll() {
+    gxClearTimers();
     const L = GX && GX.live;
     if (L) {
       try { if (L.raf) cancelAnimationFrame(L.raf); } catch (e) { }
@@ -11352,6 +11611,9 @@ const PREFS_KEY2 = 'stepback-prefs-v1';
 /* 2026-12-01 사용자 요청 — 캐롤 BGM **기본 OFF**. 저장된 값이 없으면 OFF로 시작하고,
    `🔊 BGM` 또는 ⚙️ 설정에서 켜야만 재생합니다. 예전 기본값(ON)이 저장된 기기는 한 번만 OFF로 맞춥니다. */
 const BGM_OFF_KEY = 'stepback-bgm-default-off-v1';
+/* 2026-12-03 — 히어로·설정에서 BGM 버튼을 모두 삭제했습니다. 오디오 루프·Web Audio 컨텍스트는
+   아예 만들지 않고, 이전 방문에서 켜 둔 기기는 첫 실행에서 자원을 해제합니다. */
+const BGM_REMOVED = true;
 let PREFS = { snow: true, bgm: false, qtr: false, bgmSong: 'seq' };
 try { const _raw = localStorage.getItem(PREFS_KEY2); if (_raw) PREFS = Object.assign(PREFS, JSON.parse(_raw) || {}); } catch (e) { }
 try {
@@ -11607,7 +11869,14 @@ function orgSchedule() {
   clearTimeout(ORG.timer);
   ORG.timer = setTimeout(orgSchedule, 260);
 }
+function orgTeardown() {
+  /* BGM 삭제 — 타이머·오실레이터·AudioContext 를 모두 정리해 메모리·배터리 소모를 0으로 */
+  try { orgStop(); } catch (e) { }
+  try { if (ORG.ctx && ORG.ctx.close) ORG.ctx.close(); } catch (e) { }
+  ORG.ctx = null; ORG.gain = null; ORG.playing = false;
+}
 function orgStart() {
+  if (BGM_REMOVED) { orgStop(); return; }
   if (!PREFS.bgm) return;
   if (!orgInit()) return;
   try {
@@ -11632,12 +11901,12 @@ function bgmBusy() {
   return !!$('#gameModal:not([hidden])') || !!$('#mpScreen:not([hidden])') || !!$('#tbScreen:not([hidden])');
 }
 function bgmSync() {
-  if (!PREFS.bgm || bgmBusy()) orgStop();
+  if (BGM_REMOVED || !PREFS.bgm || bgmBusy()) orgStop();
   else orgStart();
 }
 /* 첫 터치·클릭에서 오디오 잠금 해제(자동재생 차단 대응) */
 function orgUnlock() {
-  if (!PREFS.bgm) return;
+  if (BGM_REMOVED || !PREFS.bgm) return;
   orgStart();
   try {
     if (ORG.ctx && ORG.ctx.state === 'suspended') ORG.ctx.resume().catch(function () { });
@@ -11647,9 +11916,8 @@ document.addEventListener('change', function (e) {
   if (e.target && e.target.id === 'bgmSongSel') setBgmSong(e.target.value);
 });
 document.addEventListener('visibilitychange', function () { bgmSync(); snowSync(); });
-window.addEventListener('pointerdown', orgUnlock, { once: false, passive: true });
 window.addEventListener('resize', function () { if (SNOW.cv && PREFS.snow && !snowBusy()) { snowResize(); snowDraw(); } });
-setInterval(function () { bgmSync(); snowSync(); }, 900);
+setInterval(function () { snowSync(); }, 900);
 
 /* ---------- ⚙️ 설정 배선 ---------- */
 document.addEventListener('click', function (e) {
@@ -11673,7 +11941,7 @@ document.addEventListener('click', function (e) {
   if (SNOW.cv) { snowResize(); snowSeed(); snowDraw(); }
   prefUI();
   snowSync();
-  setTimeout(function () { orgStart(); bgmSync(); }, 300);
+  setTimeout(function () { orgTeardown(); }, 300);
 })();
 
 /* ---------- 🕐 쿼터별 트래킹 ---------- */
@@ -11936,6 +12204,323 @@ function openRecModal(date) {
   }
   window.STEPBACK_VC = vcStart;
 })();
+
+/* ======================= 2026-12-03 추가 (출석부 · 최근 5주 폼 · Best 5) ======================= */
+
+/* ---------- 🗓 정회원 출석부 (2개월 단위) ----------
+   상태 정의 — 나중에 새 분류(예: 지각·조퇴)를 넣으려면 여기에만 추가하면 표·합계·범례가 함께 늘어납니다. */
+const ATT_STATUS = {
+  in:  { label: '출석', short: '출', cls: 'in' },
+  out: { label: '불참', short: '불', cls: 'out' },
+  inj: { label: '부상', short: '부', cls: 'inj' }
+};
+const ATT_ORDER = ['in', 'out', 'inj'];
+/* 인원별 예외(부상 등) — `{ '2026-11-22': { '이름': 'inj' } }` 형태.
+   빌드 데이터(DATA.attendance.override)가 있으면 그것을 씁니다. */
+/* DATA 는 입장 코드 해제 뒤에 채워지므로, 이 모듈은 DATA 를 직접 읽지 않고 필요할 때 읽습니다. */
+let ATT_OVERRIDE_CACHE = null;
+function attOverride() {
+  if (ATT_OVERRIDE_CACHE === null) {
+    let d = null;
+    try { d = DATA; } catch (e) { d = null; }
+    ATT_OVERRIDE_CACHE = (d && d.attendance && d.attendance.override) || {};
+  }
+  return ATT_OVERRIDE_CACHE;
+}
+let ATT_YEAR = '', ATT_VIEW = 'base', ATT_BUCKET = '', ATT_SUN = true;
+
+function attWeekday(d) { return new Date(d + 'T00:00:00').getDay(); }
+function attWeeksOf(year) {
+  return (DATA.weeks || []).filter(function (w) { return w.date.slice(0, 4) === year; })
+    .filter(function (w) { return !ATT_SUN || attWeekday(w.date) === 0; });
+}
+function attBucketKey(d) { const m = +d.slice(5, 7); return d.slice(2, 4) + '.' + ('0' + (Math.floor((m - 1) / 2) * 2 + 1)).slice(-2); }
+function attBucketLabel(k) { const m = +k.slice(3, 5); return k + '~' + (m + 1) + '월'; }
+function attBuckets(weeks) {
+  const seen = [], out = [];
+  weeks.forEach(function (w) { const k = attBucketKey(w.date); if (seen.indexOf(k) < 0) { seen.push(k); out.push(k); } });
+  return out;
+}
+function attPlayed(name, week) {
+  for (let i = 0; i < week.sheets.length; i++) {
+    const rs = week.sheets[i].rosters || {};
+    for (const t in rs) { if ((rs[t] || []).indexOf(name) >= 0) return true; }
+  }
+  return false;
+}
+/* 상태 → 'in' | 'out' | 'inj' | null(최초 가입일 이전 = `-`) */
+function attStatusOf(name, week, joined) {
+  if (joined && week.date < joined) return null;
+  const OV = attOverride();
+  const ov = OV[week.date] && OV[week.date][name];
+  if (ov && ATT_STATUS[ov]) return ov;
+  return attPlayed(name, week) ? 'in' : 'out';
+}
+function attMembers() {
+  return (DATA.roster || []).filter(function (r) { return r.role === '정회원'; });
+}
+function attCell(st) {
+  if (!st) return '<div class="attc none" aria-label="가입 전">-</div>';
+  const m = ATT_STATUS[st];
+  return '<div class="attc ' + m.cls + '">' + m.short + '</div>';
+}
+function attTotHtml(n, none) {
+  if (none) return '<div class="attc tot"><b>–</b><i>가입 전</i></div>';
+  const s = '<b>출' + n.in + '</b><i>불' + n.out + (n.inj ? ' · 부' + n.inj : '') + '</i>';
+  return '<div class="attc tot">' + s + '</div>';
+}
+/* 그 구간에서 이 선수가 대상인 주가 하나라도 있는지(최초 가입일 이전만 있는 구간은 `-`) */
+function attAnyWeek(list, joined) {
+  return list.some(function (w) { return !joined || w.date >= joined; });
+}
+function attCount(list, name, joined) {
+  const n = { in: 0, out: 0, inj: 0 };
+  list.forEach(function (w) { const st = attStatusOf(name, w, joined); if (st) n[st] += 1; });
+  return n;
+}
+function paintAttendance() {
+  const box = $('#attBox');
+  if (!box) return;
+  if (!ATT_YEAR) ATT_YEAR = (DATA.years && DATA.years.length) ? DATA.years[DATA.years.length - 1] : '2026';
+  const years = (DATA.years || ['2026']).slice().sort().reverse();
+  let weeks = attWeeksOf(ATT_YEAR);
+  let keys = attBuckets(weeks);
+  if (!keys.length) { box.innerHTML = '<div class="mempty">이 해에는 출석부로 볼 경기가 없습니다.</div>'; return; }
+  if (keys.indexOf(ATT_BUCKET) < 0) ATT_BUCKET = keys[keys.length - 1];
+  const mem = attMembers();
+  const head = '<div class="attbar">'
+    + '<select class="attsel" id="attYear" aria-label="연도 선택">' + years.map(function (y) { return '<option value="' + y + '"' + (y === ATT_YEAR ? ' selected' : '') + '>' + y + '년</option>'; }).join('') + '</select>'
+    + '<div class="attseg" role="group" aria-label="보기 방식">'
+    + '<button type="button" data-attview="base" aria-pressed="' + (ATT_VIEW === 'base') + '">기본</button>'
+    + '<button type="button" data-attview="year" aria-pressed="' + (ATT_VIEW === 'year') + '">연간</button></div>'
+    + '<label class="attchk"><input type="checkbox" id="attSun"' + (ATT_SUN ? ' checked' : '') + '> 일요일만</label>'
+    + '</div>';
+  const legend = '<div class="attlegend">'
+    + '<span><i class="attc in">출</i>출석</span><span><i class="attc out">불</i>불참</span><span><i class="attc inj">부</i>부상</span><span><i class="attc none">-</i>최초 가입일 이전</span>'
+    + '</div>';
+  let html = head + legend;
+  if (ATT_VIEW === 'base') {
+    const wl = weeks.filter(function (w) { return attBucketKey(w.date) === ATT_BUCKET; });
+    html += '<div class="attbar"><select class="attsel" id="attBucket" aria-label="2개월 구간 선택">'
+      + keys.slice().reverse().map(function (k) { return '<option value="' + k + '"' + (k === ATT_BUCKET ? ' selected' : '') + '>' + attBucketLabel(k) + ' ▼</option>'; }).join('')
+      + '</select><span class="attnote" style="margin:0">' + wl.length + '주 · 정회원 ' + mem.length + '명</span></div>';
+    html += '<div class="attgrid" style="--nc:' + wl.length + '">';
+    html += '<div class="atth hd">선수</div>';
+    wl.forEach(function (w) { html += '<div class="atth"><b>' + w.date.slice(5, 7) + '</b><i>' + w.date.slice(8, 10) + '</i></div>'; });
+    html += '<div class="atth hd" style="text-align:right">2개월</div>';
+    mem.forEach(function (r) {
+      const n = attCount(wl, r.name, r.joined);
+      html += '<div class="attn" title="' + esc(r.name) + (r.founding ? ' · 원년멤버' : '') + '">' + esc(r.name) + (r.founding ? '<span class="fb">★</span>' : '') + '</div>';
+      wl.forEach(function (w) { html += attCell(attStatusOf(r.name, w, r.joined)); });
+      html += attTotHtml(n, !attAnyWeek(wl, r.joined));
+    });
+    html += '</div>';
+    const all = attCount(weeks, '', null);
+    html += '<p class="attnote">' + esc(ATT_YEAR) + '년 일요일 경기 <b>' + weeks.length + '회</b> 기준 · 2개월 합계는 <b>출석·불참</b>만 세고 부상은 따로 표시합니다 · 최초 가입일 이전은 <b>-</b>(합계 미산입).</p>';
+  } else {
+    html += '<div class="attgrid ann" style="--nc:' + keys.length + '">';
+    html += '<div class="atth hd">선수</div>';
+    keys.forEach(function (k) { const m = +k.slice(3, 5); html += '<div class="atth"><b>' + esc(ATT_YEAR.slice(2)) + '</b><i>' + m + '~' + (m + 1) + '</i></div>'; });
+    html += '<div class="atth hd" style="text-align:right">연간</div>';
+    mem.forEach(function (r) {
+      const tot = { in: 0, out: 0, inj: 0 };
+      html += '<div class="attn" title="' + esc(r.name) + (r.founding ? ' · 원년멤버' : '') + '">' + esc(r.name) + (r.founding ? '<span class="fb">★</span>' : '') + '</div>';
+      keys.forEach(function (k) {
+        const wl = weeks.filter(function (w) { return attBucketKey(w.date) === k; });
+        const n = attCount(wl, r.name, r.joined);
+        if (!attAnyWeek(wl, r.joined)) { html += '<div class="attc tot"><b>–</b><i>가입 전</i></div>'; return; }
+        tot.in += n.in; tot.out += n.out; tot.inj += n.inj;
+        html += '<div class="attc tot"><b>출' + n.in + '</b><i>불' + n.out + (n.inj ? '·부' + n.inj : '') + '</i></div>';
+      });
+      const den = tot.in + tot.out;
+      html += '<div class="attc tot"><b>' + (den ? Math.round(tot.in / den * 100) + '%' : '–') + '</b><i>출' + tot.in + ' 불' + tot.out + (tot.inj ? ' 부' + tot.inj : '') + '</i></div>';
+    });
+    html += '</div>';
+    html += '<p class="attnote">' + esc(ATT_YEAR) + '년 <b>' + weeks.length + '회</b> · 2개월 구간별 출석·불참 요약과 연간 총계 · <b>출석률 = 출석 ÷ (출석+불참)</b>(부상 제외) · 최초 가입일 이전은 <b>-</b>.</p>';
+  }
+  if (!ATT_SUN) html += '<p class="attnote">☑ 일요일만을 끄면 토·수요일 경기(예: 2026-01-03·06-03)까지 포함해 다시 계산합니다.</p>';
+  box.innerHTML = html;
+  const sub = $('#attSub');
+  if (sub) sub.innerHTML = '일요일 경기 기준 · 최초 가입일 이전은 <b>-</b> · 부상은 알려주시면 반영합니다';
+}
+function openAttendance() {
+  const m = $('#attModal');
+  if (!m) return;
+  ATT_YEAR = ''; ATT_VIEW = 'base'; ATT_BUCKET = '';
+  paintAttendance();
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const x = m.querySelector('.x'); if (x) x.focus();
+}
+function closeAttendance() {
+  const m = $('#attModal');
+  if (!m) return;
+  m.hidden = true;
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-attend]')) { openAttendance(); return; }
+  if (e.target.closest('[data-attclose]')) { closeAttendance(); return; }
+  const v = e.target.closest('[data-attview]');
+  if (v) { ATT_VIEW = v.getAttribute('data-attview') === 'year' ? 'year' : 'base'; paintAttendance(); return; }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'attYear') { ATT_YEAR = e.target.value; paintAttendance(); return; }
+  if (e.target.id === 'attBucket') { ATT_BUCKET = e.target.value; paintAttendance(); return; }
+  if (e.target.id === 'attSun') { ATT_SUN = !!e.target.checked; paintAttendance(); return; }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const m = $('#attModal');
+  if (m && !m.hidden) closeAttendance();
+});
+
+/* ---------- 📈 선수 상세 — 최근 5주 폼 + Best 5 조합 (2026-12-03) ---------- */
+const FORM_CHIPS = [['all', '종합'], ['pts', '득점'], ['reb', '리바'], ['ast', '어시'], ['stl', '스틸']];
+let FORM_CHIP = 'all';
+function personWeekRows(name) {
+  const st = computeAsOf(curDate);
+  const out = [];
+  (st.weeks || []).forEach(function (w) {
+    let team = null, sw = 0, sd = 0, sl = 0;
+    (w.sheets || []).forEach(function (sh) {
+      const rs = sh.rosters || {};
+      for (const t in rs) {
+        if ((rs[t] || []).indexOf(name) < 0) continue;
+        if (!team) team = t;
+        if (t !== team) continue;
+        const s2 = (sh.standings || []).find(function (x) { return x.team === t; }) || { w: 0, d: 0, l: 0 };
+        sw += s2.w; sd += s2.d; sl += s2.l;
+      }
+    });
+    if (!team) return;
+    let stat = null;
+    (DATA.stats.events || []).forEach(function (ev) { if (ev.date === w.date) stat = (ev.rows || []).find(function (r) { return r.name === name; }) || null; });
+    const g = sw + sd + sl;
+    out.push({ date: w.date, team: team, w: sw, d: sd, l: sl, rate: g ? sw / g * 100 : null, stat: stat });
+  });
+  return out.slice(-5);
+}
+function formVal(row, chip) {
+  if (!row.stat) return null;
+  if (chip === 'all') return row.stat.mvp;
+  const v = row.stat[chip];
+  return (v === undefined || v === null) ? null : v;
+}
+function formChartSvg(rows, chip) {
+  const W = 320, H = 116, L = 22, R = 8, T = 18, B = 24;
+  const pw = W - L - R, ph = H - T - B;
+  const n = rows.length || 1;
+  const vals = rows.map(function (r) { return formVal(r, chip); });
+  const maxV = Math.max(1, Math.max.apply(null, vals.map(function (v) { return v || 0; })));
+  const xAt = function (i) { return n <= 1 ? L + pw / 2 : L + pw * i / (n - 1); };
+  /* 위 절반 = 승률 선(0~100%), 아래 절반 = 스탯 막대 — 두 표시가 서로 가리지 않습니다. */
+  const rateTop = T, rateH = ph * 0.42;
+  const yRate = function (v) { return rateTop + rateH * (1 - Math.max(0, Math.min(100, v)) / 100); };
+  const barBase = T + ph, barMax = ph * 0.30;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 ' + rows.length + '주 폼 그래프">';
+  [0, 50, 100].forEach(function (v) {
+    const y = yRate(v);
+    s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>';
+    s += '<text x="' + (L - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="7" fill="#5d6c85" font-weight="800">' + v + '</text>';
+  });
+  s += '<line x1="' + L + '" y1="' + (barBase + 0.5) + '" x2="' + (W - R) + '" y2="' + (barBase + 0.5) + '" stroke="rgba(255,255,255,.14)" stroke-width="1"/>';
+  const bw = Math.max(9, Math.min(28, pw / n * 0.5));
+  rows.forEach(function (r, i) {
+    const v = vals[i];
+    const x = xAt(i);
+    if (v !== null && v > 0) {
+      const h = Math.max(2, barMax * (v / maxV));
+      s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + (barBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="rgba(91,156,255,.3)"/>';
+      /* 값은 막대 안쪽 상단에 — 승률 선·0선과 겹치지 않게 */
+      s += '<text x="' + x.toFixed(1) + '" y="' + (h >= 13 ? (barBase - h + 8.5) : (barBase - h - 3)).toFixed(1) + '" text-anchor="middle" font-size="7.2" fill="' + (h >= 13 ? '#cfe1ff' : '#9cc4ff') + '" font-weight="900" stroke="#0b1120" stroke-width="2" paint-order="stroke">' + (Math.round(v * 10) / 10) + '</text>';
+    } else if (v === null) {
+      s += '<text x="' + x.toFixed(1) + '" y="' + (barBase - 2) + '" text-anchor="middle" font-size="7" fill="#4c5c78" font-weight="800">–</text>';
+    }
+    s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8" fill="#6b7c99" font-weight="800">' + r.date.slice(5).replace('-', '.') + '</text>';
+  });
+  const pts = [];
+  rows.forEach(function (r, i) { if (r.rate !== null) pts.push(xAt(i).toFixed(1) + ',' + yRate(r.rate).toFixed(1)); });
+  if (pts.length > 1) s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#33e0c4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+  rows.forEach(function (r, i) {
+    if (r.rate === null) return;
+    const y = yRate(r.rate);
+    s += '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" fill="#33e0c4" stroke="#0b1120" stroke-width="1.2"/>';
+    s += '<text x="' + xAt(i).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="7" fill="#8ef0bd" font-weight="900" stroke="#0b1120" stroke-width="2.2" paint-order="stroke">' + Math.round(r.rate) + '%</text>';
+  });
+  s += '</svg>';
+  return s;
+}
+function formSectionChartHtml(rows, chip) {
+  const anyStat = rows.some(function (r) { return r.stat; });
+  const name = chip === 'all' ? '종합(MVP)' : (FORM_CHIPS.filter(function (c) { return c[0] === chip; })[0] || ['', ''])[1];
+  return formChartSvg(rows, chip)
+    + '<div class="chips2" role="group" aria-label="스탯 전환">'
+    + FORM_CHIPS.map(function (c) { return '<button type="button" data-fchip="' + c[0] + '" aria-pressed="' + (chip === c[0]) + '">' + c[1] + '</button>'; }).join('')
+    + '</div><div class="fnote">막대 = ' + esc(name) + (anyStat ? '' : ' (개인 스탯 기록이 없는 주는 승률 추세만)') + ' · 선 = 그 주 팀 승률</div>';
+}
+function combo4(arr, k, start, cur, out) {
+  if (cur.length === k) { out.push(cur.slice()); return; }
+  for (let i = start; i < arr.length; i++) { cur.push(arr[i]); combo4(arr, k, i + 1, cur, out); cur.pop(); }
+  return out;
+}
+function bestFives(name) {
+  const st = computeAsOf(curDate);
+  const map = {};
+  (st.weeks || []).forEach(function (w) {
+    (w.sheets || []).forEach(function (sh) {
+      const rs = sh.rosters || {};
+      for (const t in rs) {
+        const ns = rs[t] || [];
+        if (ns.indexOf(name) < 0) continue;
+        const s2 = (sh.standings || []).find(function (x) { return x.team === t; }) || { w: 0, d: 0, l: 0 };
+        const mates = ns.filter(function (n) { return n !== name; });
+        if (mates.length < 4) continue;
+        combo4(mates, 4, 0, [], []).forEach(function (c) {
+          const key = c.slice().sort().join('|');
+          const a = map[key] || (map[key] = { names: c, w: 0, d: 0, l: 0, n: 0 });
+          a.w += s2.w; a.d += s2.d; a.l += s2.l; a.n += 1;
+        });
+      }
+    });
+  });
+  const all = Object.keys(map).map(function (k) { return map[k]; }).filter(function (a) { return a.w + a.d + a.l > 0; });
+  const rate = function (a) { const g = a.w + a.d + a.l; return g ? a.w / g : 0; };
+  let min = 3;
+  let pick = all.filter(function (a) { return a.n >= min; });
+  if (pick.length < 5) { min = 2; pick = all.filter(function (a) { return a.n >= min; }); }
+  pick.sort(function (a, b) { return rate(b) - rate(a) || b.n - a.n || b.w - a.w; });
+  return { list: pick.slice(0, 5), min: min };
+}
+function personFormHtml(name) {
+  const rows = personWeekRows(name);
+  if (!rows.length) {
+    return '<div class="msec">최근 5주 폼 <span class="as">출전 기준</span></div><div class="mempty">출전 기록이 없어 그래프를 그릴 수 없습니다.</div>';
+  }
+  FORM_CHIP = 'all';
+  const bf = bestFives(name);
+  const best = bf.list.length ? '<div class="mbest">' + bf.list.map(function (a, i) {
+    const g = a.w + a.d + a.l;
+    return '<div class="mbrow' + (i === 0 ? ' top1' : '') + '">'
+      + '<span class="r1">' + (i + 1) + '</span>'
+      + '<span class="nm5" title="' + esc([name].concat(a.names).join(' · ')) + '"><em>' + esc(name) + '</em> · ' + esc(a.names.join(' · ')) + '</span>'
+      + '<span class="rt2">' + pct(rate3(a)) + '%<i>' + g + '경기 ' + a.n + '회</i></span></div>';
+  }).join('') + '</div>'
+    : '<div class="mempty">함께 뛴 조합 표본이 아직 부족합니다.</div>';
+  return '<div class="msec">최근 5주 폼 <span class="as">출전 기준 · 최대 5주</span></div>'
+    + '<div class="mform" id="mForm"><div id="mFormChart">' + formSectionChartHtml(rows, FORM_CHIP) + '</div></div>'
+    + '<div class="msec">Best 5 조합 <span class="as">같은 팀 · 최소 ' + bf.min + '회</span></div>'
+    + best;
+}
+function rate3(a) { const g = a.w + a.d + a.l; return g ? a.w / g * 100 : 0; }
+document.addEventListener('click', function (e) {
+  const c = e.target.closest('[data-fchip]');
+  if (!c) return;
+  const box = $('#mFormChart');
+  if (!box || !MODAL_NAME) return;
+  FORM_CHIP = c.getAttribute('data-fchip');
+  box.innerHTML = formSectionChartHtml(personWeekRows(MODAL_NAME), FORM_CHIP);
+});
 
 </script>
 </body>
