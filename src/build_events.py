@@ -89,8 +89,14 @@ def build_data():
 
 
 def shared_salt():
-    """index.html 의 ENC salt 를 그대로 씁니다 — 같은 입장 코드에서 같은 키가 유도되어,
-    메인에서 한 번 입장한 기기(localStorage 의 키)로 events.html 이 바로 열립니다."""
+    """공용 salt(src/enc_salt.b64)를 씁니다 — 같은 입장 코드에서 같은 키가 유도되어,
+    메인에서 한 번 입장한 기기(localStorage 의 키)로 events.html 이 바로 열립니다.
+    (공용 salt 파일이 없으면 index.html 의 ENC salt 로 대체합니다.)"""
+    sfile = os.path.join(SITE, "src", "enc_salt.b64")
+    if os.path.exists(sfile):
+        s = read(sfile).strip()
+        if s:
+            return base64.b64decode(s)
     p = os.path.join(SITE, "index.html")
     if not os.path.exists(p):
         sys.exit("index.html 이 없습니다. 먼저 python3 src/build_site.py 로 메인을 빌드하세요.")

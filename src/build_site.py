@@ -17,6 +17,9 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITER = 200000
 CODE_FILE = os.path.join(SITE, ".entry-code")
+# 모든 페이지(index·events·record)가 같은 salt 를 쓰도록 파일 하나에 고정합니다.
+# (예전에는 빌드마다 새 salt 를 만들어 메인에서 입장한 세션 키가 events·record 에서 맞지 않았습니다.)
+SALT_FILE = os.path.join(SITE, "src", "enc_salt.b64")
 
 b64 = lambda b: base64.b64encode(b).decode("ascii")
 
@@ -38,11 +41,29 @@ def get_code(arg):
     return code
 
 
+SALT_FRESH = {"v": False}
+
+
+def get_salt():
+    """공용 salt — src/enc_salt.b64 가 있으면 그대로 재사용하고, 없으면 만들어 저장합니다.
+    salt 는 배포되는 HTML 안에 들어가는 공개 값이라 커밋해도 되고, 고정해야
+    같은 입장 코드로 유도한 AES 키가 세 페이지에서 모두 같아집니다."""
+    if os.path.exists(SALT_FILE):
+        s = read(SALT_FILE).strip()
+        if s:
+            return base64.b64decode(s)
+    salt = secrets.token_bytes(16)
+    w(SALT_FILE, b64(salt))
+    SALT_FRESH["v"] = True
+    return salt
+
+
 def encrypt(payload: dict, code: str) -> dict:
     plain = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     # C) ENC 데이터 압축 — 암호화 전 gzip(브라우저 DecompressionStream 으로 해제)
     raw = gzip.compress(plain, 9)
-    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    salt = get_salt()
+    iv = secrets.token_bytes(12)
     key = hashlib.pbkdf2_hmac("sha256", code.encode("utf-8"), salt, ITER, dklen=32)
     ct = AESGCM(key).encrypt(iv, raw, None)
     return {"v": 1, "kdf": "PBKDF2-SHA256", "iter": ITER, "cipher": "AES-GCM", "zip": "gzip",
@@ -89,7 +110,8 @@ def main():
 
     sha = hashlib.sha256(out.encode("utf-8")).hexdigest()
     print(f"index.html {len(out.encode('utf-8')):,} bytes")
-    print(f"암호문 {len(enc['ct']):,} chars · PBKDF2-SHA256 {ITER:,}회 · AES-256-GCM · salt/iv 새로 생성")
+    print(f"암호문 {len(enc['ct']):,} chars · PBKDF2-SHA256 {ITER:,}회 · AES-256-GCM · "
+          + ("salt 새로 생성(공용)" if SALT_FRESH["v"] else "salt 공용값 재사용(src/enc_salt.b64)"))
     print(f"평문 이름 검사: 통과 ({len(names)}명 모두 미노출)")
     print(f"robots.txt: User-agent: * / Disallow: /")
     print(f"sha256 {sha[:16]}…")

@@ -29,11 +29,23 @@ def enc_from_index():
     return m.group(1).strip()
 
 
+def shared_salt():
+    """index.html 과 같은 공용 salt(src/enc_salt.b64) — 없으면 이번에 만들어 고정합니다."""
+    sfile = os.path.join(SITE, "src", "enc_salt.b64")
+    if os.path.exists(sfile):
+        s = read(sfile).strip()
+        if s:
+            return base64.b64decode(s)
+    salt = secrets.token_bytes(16)
+    write(sfile, base64.b64encode(salt).decode("ascii"))
+    return salt
+
+
 def build_enc(code):
     data = json.loads(read(os.path.join(SITE, "src", "data.json")))
     plain = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     raw = gzip.compress(plain, 9)
-    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    salt, iv = shared_salt(), secrets.token_bytes(12)
     key = hashlib.pbkdf2_hmac("sha256", code.encode("utf-8"), salt, ITER, dklen=32)
     ct = AESGCM(key).encrypt(iv, raw, None)
     b64 = lambda b: base64.b64encode(b).decode("ascii")

@@ -2625,6 +2625,96 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 #weekList .wkcard{content-visibility:auto;contain-intrinsic-size:auto 64px}
 #mpScreen button,#gameModal button,#tbScreen button,.rbtnrow button,.rbtnrow a,
 #weekList summary,.weekSel,.selbar button,.navbtn,.latestbtn{touch-action:manipulation}
+
+/* ================= 2026-12-03 오후 즉시 수정 ================= */
+/* ① 순위 외 — 바로 위 최종 승률 표와 같은 밀도로 행 상하 패딩·줄 간격·게이지 여백을 줄입니다 */
+.otile{padding:3px 10px 2px;gap:6px}
+.otile .rk{font-size:12px}
+.otile .nn{font-size:13px;line-height:1.2}
+.otile .meta{font-size:9.5px;line-height:1.25;margin-top:0}
+.otile .cond{font-size:9.5px;line-height:1.2}
+.prog{margin-top:2px;height:2.5px}
+/* ② 주간 결과 전체 — 경기 영상·기록 버튼을 글자 길이만큼만(좌측 정렬, 우측 ▼ 와 간격 확보) */
+#weekList .wmeta .s.wky{justify-content:flex-start;gap:6px;flex-wrap:nowrap}
+#weekList .wmeta .s.wky .ytbtn,#weekList .wmeta .s.wky .recbtn2{flex:0 0 auto;width:auto;min-width:0;max-width:none}
+@media (max-width:400px){
+  #weekList .wmeta .s.wky{flex-wrap:nowrap}
+  #weekList .wmeta .s.wky .ytbtn,#weekList .wmeta .s.wky .recbtn2{flex:0 0 auto;width:auto;min-width:0}
+}
+/* ③ 순위 카테고리 전환 — 승률 · 쿼터별 득실차 · 개인 스탯 */
+.rkseg{display:flex;gap:4px;margin:0 2px 8px;padding:3px;border:1px solid var(--line2);border-radius:11px;background:rgba(255,255,255,.04)}
+.rkseg button{flex:1 1 0;min-width:0;height:30px;border:0;border-radius:9px;background:transparent;color:var(--tx2);
+  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.rkseg button[aria-pressed="true"]{background:rgba(51,224,196,.18);color:#bff6ec;box-shadow:inset 0 0 0 1px rgba(51,224,196,.45)}
+/* ④ 쿼터별 득실차 — 정렬 알약 + 컴팩트 행 */
+.qsort{display:flex;gap:4px;flex-wrap:wrap;padding:8px 8px 7px;border-bottom:1px solid var(--line)}
+.qsort button{height:25px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--tx2);font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.qsort button[aria-pressed="true"]{background:rgba(51,224,196,.2);border-color:rgba(51,224,196,.5);color:#bff6ec}
+.qhead,.qrow{display:grid;grid-template-columns:26px minmax(0,1fr) 62px;align-items:center;gap:6px;padding:4px 10px 3px}
+.qhead{padding:5px 10px 4px;font-size:9px;color:var(--tx3);letter-spacing:.04em;font-weight:800;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+.qhead span:last-child{text-align:right}
+.qhead.s4{grid-template-columns:26px minmax(0,1fr) 56px 40px}
+.qrow{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.045);background:transparent;color:inherit;text-align:left;cursor:pointer;appearance:none}
+.qrow:last-child{border-bottom:0}
+.qrow:active,.qrow:hover{background:rgba(255,255,255,.045)}
+.qrow .qn{min-width:0}
+.qrow .qn b{display:block;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .qn i{display:block;font-style:normal;font-size:8.5px;color:var(--tx3);font-weight:700;line-height:1.4;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .qn i em{font-style:normal;font-weight:900}
+.qrow .qv{text-align:right;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qrow .qn i em.up,.qrow .qn i em.zr,.qrow .qn i em.dn{font-style:normal}
+.qrow .qn i em.up{color:#4ce7c0} .qrow .qn i em.dn{color:#ff7b7b} .qrow .qn i em.zr{color:var(--tx3)}
+.qrow .qv.up{color:#4ce7c0} .qrow .qv.dn{color:#ff7b7b}
+.qnote{font-size:9px;color:var(--tx3);font-weight:700;line-height:1.5;margin:6px 10px 8px;word-break:keep-all}
+.qnote b{color:var(--tx2)}
+/* ⑤ 개인 스탯 카테고리 — 스탯 하나씩 순위 */
+.srowq{display:grid;grid-template-columns:26px minmax(0,1fr) 56px 40px;align-items:center;gap:6px;padding:5px 10px 4px;
+  width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.045);background:transparent;color:inherit;text-align:left;cursor:pointer;appearance:none}
+.srowq:last-child{border-bottom:0}
+.srowq:active{background:rgba(255,255,255,.045)}
+.srowq .qn{min-width:0}
+.srowq .qn b{display:block;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srowq .qn i{display:block;font-style:normal;font-size:8.5px;color:var(--tx3);font-weight:700;line-height:1.3}
+.srowq .qv{text-align:right;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums}
+.srowq .qg{text-align:right;font-size:9.5px;color:var(--tx3);font-weight:800;font-variant-numeric:tabular-nums}
+/* ⑥ 이달의 선수(POTM) — 하단 와이드 카드 */
+/* 데스크톱(.hl 4열)에서는 작은 카드 두 장이 위 한 줄을 반씩 채웁니다 */
+@media (min-width:760px){.hl>.hlcard{grid-column:span 2}}
+.hlcard.potm{grid-column:1/-1;padding:7px 9px 6px;border-color:rgba(255,209,102,.42);
+  background:linear-gradient(150deg,rgba(255,209,102,.15),rgba(24,34,54,.55) 52%,var(--card));gap:3px}
+.hlcard.potm{cursor:default}
+.potmHd{display:flex;align-items:center;gap:5px;min-width:0}
+.potmHd .n{flex:1 1 auto;min-width:0;font-size:10px;color:#ffe6a8;font-weight:900;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potmHd select{flex:0 0 auto;height:23px;border-radius:8px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.14);
+  color:#ffe6a8;font-family:inherit;font-size:10.5px;font-weight:900;padding:0 3px}
+.potmWin{display:flex;align-items:center;gap:7px;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:2px 0 0;cursor:pointer;touch-action:manipulation}
+.potmWin .medal{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:900;color:#241a05;background:linear-gradient(150deg,#ffe9a8,#f0b429);box-shadow:0 0 10px rgba(255,209,102,.4)}
+.potmWin .nmz{flex:1 1 auto;min-width:0}
+.potmWin .nmz b{display:block;font-size:16px;font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potmWin .nmz i{display:block;font-style:normal;font-size:9px;color:#e8d9b4;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potmWin .cnt{flex:0 0 auto;font-size:8.5px;font-weight:900;color:#241a05;background:linear-gradient(96deg,#ffd166,#ffb347);
+  border-radius:999px;padding:3px 7px;white-space:nowrap;line-height:1.1}
+.potmRows{display:flex;flex-direction:column;gap:1px;margin-top:2px}
+.potmR{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:5px;align-items:center;font-size:10px;color:var(--tx2);font-weight:800}
+.potmR .r{font-size:9px;font-weight:900;color:var(--tx3);text-align:center}
+.potmR .nmv{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potmR .v{font-size:9.5px;font-variant-numeric:tabular-nums;color:var(--tx3);font-weight:800;white-space:nowrap}
+.potmNote{font-size:8.5px;color:var(--tx3);font-weight:700;line-height:1.45;margin:3px 0 0;word-break:keep-all}
+.potmEmpty{font-size:10px;color:var(--tx3);font-weight:700;padding:4px 0}
+/* ⑦ POTM 2K 카드 모달 */
+#potmModal .sheet{max-width:520px}
+.potmT{margin:2px 34px 6px 0;font-size:15px;font-weight:900}
+.potmCvWrap{margin:2px 0 0}
+#potmCv{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.potmAct{display:flex;gap:6px;margin:10px 0 0}
+.potmAct button{flex:1 1 auto;height:42px;border-radius:12px;border:1px solid rgba(255,209,102,.55);
+  background:linear-gradient(96deg,rgba(255,209,102,.24),rgba(255,179,71,.18));color:#ffe6a8;
+  font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.potmAct button:active{transform:scale(.985)}
+.potmNote2{font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:7px 0 0;word-break:keep-all}
 </style>
 <script>
 /* 2026-12-03 — 카카오톡 인앱 브라우저로 열면 기본(외부) 브라우저로 자동 전환합니다.
@@ -2852,10 +2942,17 @@ details.qbreak .qbwrap{padding:0 9px 8px}
       <button class="clr" id="clr" aria-label="검색어 지우기">✕</button>
     </div>
     <p class="hint" id="searchHint" hidden></p>
-    <div class="ranklist">
+    <div class="rkseg" id="rkSeg" role="group" aria-label="순위 카테고리 전환">
+      <button type="button" data-rkcat="rate" aria-pressed="true">승률</button>
+      <button type="button" data-rkcat="qdiff" aria-pressed="false">쿼터별 득실차</button>
+      <button type="button" data-rkcat="stats" aria-pressed="false">개인 스탯</button>
+    </div>
+    <div class="ranklist" id="rateView">
       <div class="rhead"><span>순위</span><span>선수</span><span>출전</span><span>전적</span><span>승률</span></div>
       <div id="memberRows"></div>
     </div>
+    <div class="ranklist" id="qdiffView" hidden></div>
+    <div class="ranklist" id="statRankView" hidden></div>
 
     <div class="shead"><h2>순위 외</h2><span class="n" id="cntOut"></span><span class="right" id="outRight">커트라인 미만</span></div>
     <div class="ranklist"><div id="outRows"></div></div>
@@ -3265,6 +3362,18 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <div class="recHd"><h2 id="recTitle">📊 경기 기록</h2><span id="recTag"></span></div>
     <div class="recSub" id="recSub"></div>
     <div id="recBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="potmModal" hidden>
+  <div class="bd" data-potmclose></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="potmTitle">
+    <div class="grab"></div>
+    <button class="x" data-potmclose aria-label="닫기">✕</button>
+    <h2 class="potmT" id="potmTitle">🌟 이달의 선수 카드</h2>
+    <div class="potmCvWrap"><canvas id="potmCv" width="900" height="1260" aria-label="이달의 선수 트레이딩 카드"></canvas></div>
+    <div class="potmAct"><button type="button" id="potmSave">🖼️ 이미지 저장 (PNG)</button></div>
+    <p class="potmNote2" id="potmNote2">저장한 PNG를 단톡방에 공유하세요. 등번호·팀 색 기반으로 그린 카드입니다(선수 사진 없음).</p>
   </div>
 </div>
 
@@ -3955,16 +4064,11 @@ function renderRank() {
   }).join('') : `<div class="nores">${Q ? '해당 이름의 순위 외 선수가 없습니다.' : '순위 외 선수가 없습니다.'}</div>`;
   $('#cntOut').textContent = `${outs.length}/${ST.outsiders.length}명`;
 
-  // 하이라이트
+  // 하이라이트 — 최고 승률 · 최다승 + 이달의 선수(POTM)
   const H = heroHighlight(ST);
-  $('#hlCards').innerHTML = [
-    { n: '최고 승률', v: pct(H.best.rate) + '<small>%</small>', s: `${H.best.name} · ${H.best.w}승 ${H.best.d ? H.best.d + '무 ' : ''}${H.best.l}패`, p: H.best.name, best: true },
-    { n: '최다승', v: H.mostWins.w + '<small>승</small>', s: `${H.mostWins.name} · ${pct(H.mostWins.rate)}%`, p: H.mostWins.name },
-    { n: '최다 참여', v: H.mostWeeks.weeks + '<small>회</small>', s: H.mostWeeks.name, p: H.mostWeeks.name },
-    { n: '시즌 개근', v: '🔥', s: H.perfect.join(', ') || '—', p: H.perfect[0] || '' },
-  ].map(c => `<button class="hlcard ${c.best ? 'best' : ''}" ${c.p ? `data-person="${esc(c.p)}"` : ''}>
-      <span class="n">${c.n}</span><span class="v">${c.v}</span><span class="s">${esc(c.s)}</span></button>`).join('');
+  renderHlCards(H);
   $('#cntHl').textContent = `${CURYEAR ? CURYEAR + '년 ' : '전체 '}${ST.n}주 기준`;
+  renderRankView();
 
   $('#guestRows').innerHTML = (gs.length || absentG.length) ? gs.map((p, i) => `<button class="grow" data-person="${esc(p.name)}">
       <span class="rk" style="font-size:11.5px">${i + 1}</span>
@@ -4789,6 +4893,12 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-12-03', tag: '기능', items: [
+    '<b>🔐 입장 세션 통일</b> — `index.html`·`events.html`·`record.html` 이 <b>같은 salt</b>로 키를 유도해, 메인에서 한 번 입장하면 이벤트·기록작성 페이지가 <b>코드를 다시 묻지 않고</b> 바로 열립니다(공용 salt 고정으로 재빌드해도 세션 유지)',
+    '<b>🌟 이달의 선수(POTM)</b> — 시즌 하이라이트 하단을 <b>1~3위 와이드 카드</b>로 바꿨습니다. 월 선택(`11월 ▼`)으로 과거 월을 보며, 월간 <b>승률 50% · 평균 득실차 30% · MVP 20%</b> 종합(표본은 최다 출전의 1/3 이상). 1위를 누르면 <b>NBA 2K 스타일 트레이딩 카드</b>가 열리고 <b>PNG 저장</b>해 단톡방에 공유할 수 있습니다',
+    '<b>📊 순위 카테고리</b> — `승률 · 쿼터별 득실차 · 개인 스탯` 전환. 쿼터별은 `합계·1Q·2Q·3Q·4Q` 평균 득실차(+민트/−레드 · 표본 N경기), 개인 스탯은 득점·리바·어시·스틸·블락·MVP 순위입니다',
+    '<b>🧹 화면 정리</b> — `순위 외` 표 행 간격·게이지 여백을 위 최종 승률 표와 같게, `주간 결과 전체`의 `▶ 경기 영상 보기`·`📊 경기 기록 보기` 버튼은 글자 폭만큼만(좌측 정렬) 줄여 우측 `▼` 와 간격을 넓혔습니다',
+  ] },
   { date: '2026-12-03', tag: '기능', items: [
     '<b>🗓 정회원 출석부</b> — 상단 4칸 맨 왼쪽을 `출석부`로 바꿨습니다. <b>연도 선택 · 기본↔연간</b> 보기 · <b>☑ 일요일만</b>(기본 ON) · <b>2개월 구간 드롭다운(`26.11~12월`)</b>으로 정회원 19명의 주차별 출석·불참·부상을 한 화면에 보여주고, 2개월 합계 `출N·불N`(부상 시 `·부N`)과 연간 총계·출석률까지 비교합니다',
     '<b>📈 선수 상세 모달</b> — <b>최근 5주(출전 기준) 폼 그래프</b>(승률 선 + 스탯 막대, `종합/득점/리바/어시/스틸` 전환)와 <b>Best 5 조합</b>(같은 팀으로 뛰었을 때 승률이 가장 높았던 5인 조합 · 최소 표본 표시)을 넣었습니다',
@@ -6506,6 +6616,369 @@ function heroHighlight(st) {
     perfect: pool.filter(p => p.perfect).map(p => p.name)
   };
 }
+/* ================= 2026-12-03 오후 — 이달의 선수(POTM) · 순위 카테고리 ================= */
+let POTM_MONTH = null;
+let RKCAT = 'rate';        /* rate | qdiff | stats */
+let QDIFF_KEY = 'sum';     /* sum | q1 | q2 | q3 | q4 */
+let RKSORT = 'pts';        /* 개인 스탯 카테고리 정렬 */
+const sgn1 = v => (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(1);
+const sgn1u = v => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(1);
+
+function potmMonthList() {
+  const out = [];
+  ST.weeks.forEach(w => { const m = w.date.slice(0, 7); if (out.indexOf(m) < 0) out.push(m); });
+  return out.sort().reverse();
+}
+function potmMonthLabel(m) {
+  const mo = +m.slice(5, 7);
+  return (YEARS().length > 1 ? m.slice(2, 4) + '.' : '') + mo + '월';
+}
+/* 그 달 출전 정회원의 경기별 승·무·패 · 팀 득실차 · 쿼터 점수를 모읍니다 */
+function monthPlayerAgg(month) {
+  const agg = new Map();
+  ST.weeks.filter(w => w.date.slice(0, 7) === month).forEach(w => w.sheets.forEach(sh => {
+    const stand = new Map((sh.standings || []).map(s => [s.team, s]));
+    const diffs = {};
+    (sh.games || []).forEach(g => {
+      if (g.as_ == null || g.bs == null) return;
+      (diffs[g.a] = diffs[g.a] || []).push(g.as_ - g.bs);
+      (diffs[g.b] = diffs[g.b] || []).push(g.bs - g.as_);
+    });
+    Object.entries(sh.rosters || {}).forEach(([team, names]) => {
+      const st = stand.get(team) || { w: 0, d: 0, l: 0 };
+      (names || []).forEach(nm => {
+        let o = agg.get(nm);
+        if (!o) { o = { name: nm, games: 0, w: 0, d: 0, l: 0, diff: 0, diffN: 0, weeks: new Set(), teams: {} }; agg.set(nm, o); }
+        o.games += (st.w || 0) + (st.d || 0) + (st.l || 0);
+        o.w += st.w || 0; o.d += st.d || 0; o.l += st.l || 0;
+        o.weeks.add(w.date);
+        o.teams[team] = (o.teams[team] || 0) + 1;
+        (diffs[team] || []).forEach(x => { o.diff += x; o.diffN += 1; });
+      });
+    });
+  }));
+  return agg;
+}
+/* MVP 포인트 — 주차마다 기록지 스케일이 달라(한 자리 ↔ 수십 점) 그 주 출전 선수 중
+   상대 순위(0~1)로 바꿔 평균합니다. MVP 열이 없는 주차는 계산에서 빠집니다. */
+function monthMvp(month) {
+  const acc = new Map();
+  EVENTS_ALL().filter(e => e.date.slice(0, 7) === month).forEach(e => {
+    const rows = (e.rows || []).filter(r => r.mvp != null);
+    if (rows.length < 2) return;
+    (rows || []).forEach(r => {
+      let below = 0, eq = 0;
+      rows.forEach(x => { if (x.mvp < r.mvp) below++; else if (x.mvp === r.mvp) eq++; });
+      const p = (below + 0.5 * eq) / rows.length;
+      if (!acc.has(r.name)) acc.set(r.name, []);
+      acc.get(r.name).push(p);
+    });
+  });
+  const avg = new Map();
+  acc.forEach((a, n) => avg.set(n, a.reduce((x, y) => x + y, 0) / a.length));
+  return avg;
+}
+function potmTop(month) {
+  const agg = monthPlayerAgg(month), mvp = monthMvp(month), reg = nameKind().reg;
+  let maxG = 0;
+  agg.forEach(o => { if (reg.has(o.name)) maxG = Math.max(maxG, o.games); });
+  const gate = Math.max(2, Math.round(maxG * 0.35));   /* 표본 게이트 — 최다 출전의 1/3 이상(최소 2경기) */
+  const rows = [];
+  agg.forEach(o => {
+    if (!reg.has(o.name) || o.games < gate) return;
+    rows.push({
+      name: o.name, games: o.games, w: o.w, d: o.d, l: o.l,
+      rate: o.games ? o.w / o.games * 100 : 0,
+      avgd: o.diffN ? o.diff / o.diffN : 0,
+      mvp: mvp.has(o.name) ? mvp.get(o.name) : null,
+      weeks: o.weeks.size,
+      team: (Object.entries(o.teams).sort((a, b) => b[1] - a[1])[0] || [''])[0]
+    });
+  });
+  const nrm = k => {
+    const v = rows.map(r => r[k]).filter(x => x != null);
+    if (!v.length) return () => 0.5;
+    const mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
+    return x => (mx === mn ? 0.5 : (x - mn) / (mx - mn));
+  };
+  const nr = nrm('rate'), nd = nrm('avgd');
+  const hasMvp = rows.some(r => r.mvp != null), nmv = nrm('mvp');
+  rows.forEach(r => {
+    r.score = hasMvp
+      ? 0.5 * nr(r.rate) + 0.3 * nd(r.avgd) + 0.2 * (r.mvp == null ? 0.5 : nmv(r.mvp))
+      : 0.62 * nr(r.rate) + 0.38 * nd(r.avgd);
+  });
+  rows.sort((a, b) => b.score - a.score || b.rate - a.rate || b.avgd - a.avgd || (a.name < b.name ? -1 : 1));
+  return { rows, gate, hasMvp };
+}
+function renderHlCards(H) {
+  const months = potmMonthList();
+  if (!POTM_MONTH || months.indexOf(POTM_MONTH) < 0) POTM_MONTH = months[0] || null;
+  const two = [
+    { n: '최고 승률', v: pct(H.best.rate) + '<small>%</small>', s: `${H.best.name} · ${H.best.w}승 ${H.best.d ? H.best.d + '무 ' : ''}${H.best.l}패`, p: H.best.name, best: true },
+    { n: '최다승', v: H.mostWins.w + '<small>승</small>', s: `${H.mostWins.name} · ${pct(H.mostWins.rate)}%`, p: H.mostWins.name },
+  ].map(c => `<button class="hlcard ${c.best ? 'best' : ''}" ${c.p ? `data-person="${esc(c.p)}"` : ''}>
+      <span class="n">${c.n}</span><span class="v">${c.v}</span><span class="s">${esc(c.s)}</span></button>`).join('');
+  let potm = '';
+  if (POTM_MONTH) {
+    const { rows, hasMvp } = potmTop(POTM_MONTH);
+    const w1 = rows[0], rest = rows.slice(1, 3);
+    const sel = months.map(m => `<option value="${m}" ${m === POTM_MONTH ? 'selected' : ''}>${potmMonthLabel(m)}</option>`).join('');
+    potm = `<div class="hlcard potm">
+      <div class="potmHd"><span class="n">🌟 이달의 선수 (POTM)</span>
+        <select id="potmMonth" aria-label="이달의 선수 월 선택">${sel}</select></div>
+      ${w1 ? `<button type="button" class="potmWin" data-potm="${esc(w1.name)}">
+          <span class="medal">1</span>
+          <span class="nmz"><b>${esc(w1.name)}</b>
+            <i>승률 ${pct(w1.rate)}% · 평균 ${sgn1(w1.avgd)} · MVP지수 ${hasMvp ? (w1.mvp == null ? '–' : w1.mvp.toFixed(2)) : '–'} · ${w1.games}경기</i></span>
+          <span class="cnt">2K 카드 ›</span></button>
+        <div class="potmRows">${rest.map((r, i) => `<div class="potmR"><span class="r">${i + 2}</span><span class="nmv">${esc(r.name)}</span>
+          <span class="v">${pct(r.rate)}% · ${sgn1(r.avgd)} · MVP지수 ${hasMvp ? (r.mvp == null ? '–' : r.mvp.toFixed(2)) : '–'}</span></div>`).join('')}</div>
+        <p class="potmNote">월간 승률 50% · 평균 득실차 30% · MVP지수 20% 종합 · 표본 ${rows.length}명(최다 출전의 1/3 이상). MVP지수는 주차별 스케일 차이를 없앤 상대 순위(0~1) 평균입니다. 1위를 누르면 2K 카드.</p>`
+      : '<p class="potmEmpty">이 달 출전 기록이 없습니다.</p>'}
+    </div>`;
+  }
+  $('#hlCards').innerHTML = two + potm;
+}
+
+/* ---------- 쿼터별 득실차 ---------- */
+function qMargins(q) {
+  const out = [];
+  let pa = 0, pb = 0;
+  (q || []).forEach(p => { const a = +p[0] || 0, b = +p[1] || 0; out.push((a - pa) - (b - pb)); pa = a; pb = b; });
+  return out;
+}
+function qdiffData() {
+  const map = new Map();
+  let gamesAll = 0, gamesNoQ = 0;
+  ST.weeks.forEach(w => w.sheets.forEach(sh => {
+    const diffs = {};
+    (sh.games || []).forEach(g => {
+      gamesAll++;
+      const q = g.quarters || [];
+      if (!q.length) { gamesNoQ++; return; }
+      const m = qMargins(q);
+      (diffs[g.a] = diffs[g.a] || []).push(m);
+      (diffs[g.b] = diffs[g.b] || []).push(m.map(v => -v));
+    });
+    Object.entries(sh.rosters || {}).forEach(([team, names]) => {
+      (names || []).forEach(nm => {
+        let o = map.get(nm);
+        if (!o) { o = { name: nm, games: 0, qs: [0, 0, 0, 0], qn: [0, 0, 0, 0], sum: 0 }; map.set(nm, o); }
+        (diffs[team] || []).forEach(m => {
+          o.games += 1;
+          o.sum += m.reduce((a, b) => a + b, 0);
+          m.forEach((v, i) => { if (i < 4) { o.qs[i] += v; o.qn[i] += 1; } });
+        });
+      });
+    });
+  }));
+  return { map, gamesAll, gamesNoQ };
+}
+function renderQdiff() {
+  if (!ST) return;
+  /* 주차를 바꾼 뒤 섹션이 아직 다시 그려지기 전에 눌러도 그 주차 기준으로 계산합니다 */
+  if (ST.weeks.length && ST.weeks[ST.weeks.length - 1].date !== curDate) ST = computeAsOf(curDate);
+  const { map, gamesAll, gamesNoQ } = qdiffData();
+  const names = new Set(ST.regular.map(p => p.name));
+  const QI = { q1: 0, q2: 1, q3: 2, q4: 3 };
+  const val = r => QDIFF_KEY === 'sum' ? r.avg : r.q[QI[QDIFF_KEY]];
+  let rows = [];
+  map.forEach(o => {
+    if (!names.has(o.name)) return;
+    rows.push({ name: o.name, games: o.games, avg: o.games ? o.sum / o.games : 0,
+      q: o.qs.map((s, i) => (o.qn[i] ? s / o.qn[i] : null)), qn: o.qn });
+  });
+  rows = rows.filter(r => val(r) != null).sort((a, b) => val(b) - val(a) || b.games - a.games || (a.name < b.name ? -1 : 1));
+  if (Q) rows = rows.filter(r => r.name.includes(Q));
+  const seg = [['sum', '합계'], ['q1', '1Q'], ['q2', '2Q'], ['q3', '3Q'], ['q4', '4Q']];
+  const cur = (seg.find(x => x[0] === QDIFF_KEY) || seg[0])[1];
+  $('#qdiffView').innerHTML = `<div class="qsort">${seg.map(([k, l]) =>
+      `<button type="button" data-qsort="${k}" aria-pressed="${QDIFF_KEY === k}">${l}${QDIFF_KEY === k ? ' ▼' : ''}</button>`).join('')}</div>
+    <div class="qhead"><span>순위</span><span>선수 · 쿼터별 평균 득실</span><span>${cur} 평균</span></div>
+    ${rows.length ? rows.map((r, i) => {
+      const v = val(r);
+      const qs = r.q.map((x, k) => x == null ? '' : `<em class="${x > 0 ? 'up' : x < 0 ? 'dn' : 'zr'}">${k + 1}Q ${sgn1u(x)}</em>`).filter(Boolean).join(' · ');
+      return `<button type="button" class="qrow" data-person="${esc(r.name)}">
+        <span class="rk">${i + 1}</span>
+        <span class="qn"><b>${hl(r.name, Q)}</b><i>표본 ${r.games}경기 · ${qs || '쿼터 점수 없음'}</i></span>
+        <span class="qv ${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn1u(v)}</span></button>`;
+    }).join('') : `<div class="nores">${Q ? '해당 이름의 쿼터 기록이 없습니다.' : '쿼터 점수 기록이 없습니다.'}</div>`}
+    <p class="qnote">평균 = <b>그 선수가 뛴 팀 기준</b> 쿼터 득실(내 팀 - 상대 팀)이며, 쿼터 점수가 기록된 경기만 셉니다. 지금 범위 ${gamesAll}경기 중 <b>${gamesNoQ}경기</b>는 쿼터 점수가 없어 빠졌습니다. +는 민트, -는 레드입니다.</p>`;
+}
+/* ---------- 개인 스탯 카테고리 ---------- */
+function renderStatRank() {
+  if (!ST) return;
+  if (ST.weeks.length && ST.weeks[ST.weeks.length - 1].date !== curDate) ST = computeAsOf(curDate);
+  const COLS = [['pts', '득점'], ['reb', '리바'], ['ast', '어시'], ['stl', '스틸'], ['blk', '블락'], ['mvp', 'MVP']];
+  const lab = (COLS.find(c => c[0] === RKSORT) || COLS[0])[1];
+  const names = new Set(ST.regular.map(p => p.name));
+  let rows = (DATA.stats.career.rows || []).filter(r => names.has(r.name) && r[RKSORT] != null)
+    .slice().sort((a, b) => b[RKSORT] - a[RKSORT] || (a.name < b.name ? -1 : 1));
+  if (Q) rows = rows.filter(r => r.name.includes(Q));
+  const fmt = v => RKSORT === 'mvp' ? v.toFixed(2) : fmtN(v);
+  $('#statRankView').innerHTML = `<div class="qsort">${COLS.map(([k, l]) =>
+      `<button type="button" data-ssort="${k}" aria-pressed="${RKSORT === k}">${l}${RKSORT === k ? ' ▼' : ''}</button>`).join('')}</div>
+    <div class="qhead s4"><span>순위</span><span>선수 · 출전</span><span style="text-align:right">${lab}</span><span></span></div>
+    ${rows.length ? rows.map((r, i) => {
+      const pf = effProfile(r.name), num = profNumberText(pf);
+      return `<button type="button" class="srowq" data-person="${esc(r.name)}">
+        <span class="rk">${i + 1}</span>
+        <span class="qn"><b>${hl(r.name, Q)}</b><i>${num ? esc(num) + ' · ' : ''}출전 ${fmtN(r.gp)}회</i></span>
+        <span class="qv">${fmt(r[RKSORT])}</span>
+        <span class="qg">${RKSORT === 'mvp' ? '/경기' : ''}</span></button>`;
+    }).join('') : `<div class="nores">스탯 기록이 없습니다.</div>`}
+    <p class="qnote">${esc(DATA.stats.career.label || '시즌 누적')}(${DATA.stats.career.date.slice(5).replace('-', '.')} 기준) · 정규 순위 ${names.size}명 · <b>MVP는 경기당 평균</b>입니다. 15개 열 전체 표는 아래 <b>개인 스탯</b> 섹션에서 볼 수 있습니다.</p>`;
+}
+function setRankCat(cat) {
+  RKCAT = cat;
+  if (!ST) { renderRank(); return; }
+  $$('#rkSeg [data-rkcat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rkcat === cat)));
+  $('#rateView').hidden = cat !== 'rate';
+  $('#qdiffView').hidden = cat !== 'qdiff';
+  $('#statRankView').hidden = cat !== 'stats';
+  renderRankView();
+}
+function renderRankView() {
+  if (RKCAT === 'qdiff') renderQdiff();
+  else if (RKCAT === 'stats') renderStatRank();
+}
+
+/* ---------- POTM 2K 카드 ---------- */
+function potmCardFor(name) {
+  if (!POTM_MONTH) return null;
+  const { rows } = potmTop(POTM_MONTH);
+  const i = rows.findIndex(r => r.name === name);
+  if (i < 0) return null;
+  const pf = effProfile(name);
+  return Object.assign({}, rows[i], { rank: i + 1, month: POTM_MONTH, number: pf.number, position: pf.position, height: pf.height });
+}
+const POTM_FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif';
+function rrPath(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+const TEAM_COLOR = { '레드': '#ff5c5c', '블랙': '#9fb0cc', '형광': '#c8ff3d', '화이트': '#eef4ff' };
+function drawPotmCard(cv, d) {
+  const W = 900, H = 1260, c = cv.getContext('2d');
+  c.clearRect(0, 0, W, H);
+  const bg = c.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#131f38'); bg.addColorStop(.45, '#0a1120'); bg.addColorStop(1, '#1b2744');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const glow = c.createRadialGradient(660, 300, 30, 660, 300, 720);
+  glow.addColorStop(0, 'rgba(255,209,102,.26)'); glow.addColorStop(1, 'rgba(255,209,102,0)');
+  c.fillStyle = glow; c.fillRect(0, 0, W, H);
+  /* 대각선 샤드 */
+  c.save(); c.globalAlpha = .5;
+  for (let i = -2; i < 9; i++) {
+    c.fillStyle = i % 2 ? 'rgba(91,156,255,.05)' : 'rgba(255,255,255,.03)';
+    c.beginPath(); c.moveTo(i * 150, H); c.lineTo(i * 150 + 190, 0); c.lineTo(i * 150 + 250, 0); c.lineTo(i * 150 + 60, H); c.fill();
+  }
+  c.restore();
+  /* 팀 색 하단 글로우 */
+  const tc = TEAM_COLOR[d.team] || '#33e0c4';
+  const tg = c.createRadialGradient(150, H - 60, 20, 150, H - 60, 520);
+  tg.addColorStop(0, tc + '55'); tg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = tg; c.fillRect(0, 0, W, H);
+  /* 프레임 */
+  rrPath(c, 24, 24, W - 48, H - 48, 36); c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 3; c.stroke();
+  rrPath(c, 36, 36, W - 72, H - 72, 28); c.strokeStyle = 'rgba(255,209,102,.2)'; c.lineWidth = 1.5; c.stroke();
+  /* 등번호 워터마크 */
+  const numTxt = d.number == null || d.number === '' ? '' : String(d.number);
+  if (numTxt) {
+    c.save(); c.textAlign = 'right'; c.font = '900 460px ' + POTM_FONT;
+    c.fillStyle = 'rgba(255,209,102,.055)'; c.strokeStyle = 'rgba(255,209,102,.10)'; c.lineWidth = 2.5;
+    c.fillText(numTxt, W - 40, H - 44); c.strokeText(numTxt, W - 40, H - 44); c.restore();
+  }
+  /* 헤더 */
+  c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.66)'; c.font = '800 22px ' + POTM_FONT;
+  c.fillText('STEPBACK BASKETBALL', 64, 96);
+  c.textAlign = 'right'; c.fillStyle = 'rgba(255,209,102,.9)'; c.font = '900 24px ' + POTM_FONT;
+  c.fillText(potmMonthLabel(d.month) + ' · 2026', W - 64, 96);
+  /* POTM 워드마크 */
+  const wg = c.createLinearGradient(60, 150, 520, 320);
+  wg.addColorStop(0, '#ffe9a8'); wg.addColorStop(.55, '#ffd166'); wg.addColorStop(1, '#e0a02a');
+  c.textAlign = 'left'; c.font = '900 168px ' + POTM_FONT; c.fillStyle = wg;
+  c.fillText('POTM', 60, 300);
+  c.font = '900 30px ' + POTM_FONT; c.fillStyle = 'rgba(255,255,255,.55)';
+  c.fillText('PLAYER OF THE MONTH', 66, 350);
+  /* 이름 */
+  let fs = 104; c.font = '900 ' + fs + 'px ' + POTM_FONT;
+  while (c.measureText(d.name).width > 640 && fs > 52) { fs -= 4; c.font = '900 ' + fs + 'px ' + POTM_FONT; }
+  c.fillStyle = '#f4f8ff'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 18;
+  c.fillText(d.name, 62, 560); c.shadowBlur = 0;
+  /* 메타 */
+  const meta = [numTxt ? '#' + numTxt : (d.number === null ? '번호없음' : ''), d.height ? d.height + 'cm' : '', d.position || ''].filter(Boolean).join(' · ');
+  c.fillStyle = '#b9c6dd'; c.font = '800 30px ' + POTM_FONT; c.fillText(meta, 66, 612);
+  /* 팀 필 */
+  const tw = c.measureText(d.team || '').width + 92;
+  rrPath(c, 62, 646, tw, 56, 28); c.fillStyle = 'rgba(255,255,255,.07)'; c.fill();
+  c.strokeStyle = tc + 'aa'; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.arc(92, 674, 11, 0, Math.PI * 2); c.fillStyle = tc; c.fill();
+  c.fillStyle = '#e8eefb'; c.font = '900 28px ' + POTM_FONT; c.fillText(d.team || '', 116, 684);
+  /* 스탯 3칸 */
+  const boxY = 790, boxH = 176, boxes = [
+    ['승률', pct(d.rate) + '%', '#8ef0bd'],
+    ['평균 득실차', sgn1(d.avgd), d.avgd > 0 ? '#8ef0bd' : d.avgd < 0 ? '#ff9a9a' : '#e8eefb'],
+    ['MVP 지수', d.mvp == null ? '–' : d.mvp.toFixed(2), '#ffd166'],
+  ];
+  boxes.forEach((b, i) => {
+    const x = 60 + i * 268, w = 248;
+    rrPath(c, x, boxY, w, boxH, 22);
+    c.fillStyle = 'rgba(255,255,255,.05)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1.5; c.stroke();
+    c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '800 24px ' + POTM_FONT;
+    c.fillText(b[0], x + 22, boxY + 48);
+    c.fillStyle = b[2];
+    let vf = 58; c.font = '900 ' + vf + 'px ' + POTM_FONT;
+    while (c.measureText(b[1]).width > w - 40 && vf > 30) { vf -= 3; c.font = '900 ' + vf + 'px ' + POTM_FONT; }
+    c.fillText(b[1], x + 20, boxY + 126);
+  });
+  /* 전적 */
+  c.textAlign = 'left'; c.fillStyle = '#c7d4e8'; c.font = '800 30px ' + POTM_FONT;
+  c.fillText(`${d.games}경기 · ${d.w}승 ${d.d ? d.d + '무 ' : ''}${d.l}패 · ${d.weeks}주 출전`, 62, 1030);
+  /* 하단 리본 */
+  c.fillStyle = 'rgba(255,209,102,.85)'; c.fillRect(60, 1080, 780, 2);
+  c.fillStyle = '#ffe6a8'; c.font = '900 34px ' + POTM_FONT;
+  c.fillText('이달의 선수 1위', 62, 1140);
+  c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,.6)'; c.font = '800 24px ' + POTM_FONT;
+  c.fillText('시흥 SH스포츠센터 · SUNDAY', W - 62, 1140);
+  c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.4)'; c.font = '800 24px ' + POTM_FONT;
+  c.fillText('STEPBACK', 62, 1186);
+}
+let potmLastFocus = null, POTM_CARD = null;
+function openPotm(name) {
+  const d = potmCardFor(name);
+  if (!d) return;
+  POTM_CARD = d;
+  drawPotmCard($('#potmCv'), d);
+  const note = $('#potmNote2');
+  if (note) note.textContent = '저장한 PNG를 단톡방에 공유하세요. 등번호·팀 색 기반으로 그린 카드입니다(선수 사진 없음).';
+  potmLastFocus = document.activeElement;
+  $('#potmModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  const x = $('#potmModal .x'); if (x) x.focus();
+}
+function closePotm() {
+  const m = $('#potmModal');
+  if (!m || m.hidden) return;
+  m.hidden = true; document.body.style.overflow = '';
+  if (potmLastFocus) potmLastFocus.focus();
+}
+function savePotm() {
+  const cv = $('#potmCv');
+  if (!cv) return;
+  const d = POTM_CARD || {};
+  cv.toBlob(b => {
+    if (!b) return;
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(b);
+    a.href = url;
+    a.download = '스텝백_POTM_' + (d.name || 'card') + '_' + (POTM_MONTH || '') + '_' + (d.rank || 1) + '위.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }, 'image/png');
+}
+
 let PEND = { rank: true, stats: true, roster: true, weeks: true };
 let LAZY_OBS = null;
 /* 섹션이 화면에 가까워질 때 처음 한 번만 그립니다(초기 렌더 비용 절감). */
@@ -6710,6 +7183,17 @@ function bind() {
     if (e.target.closest('[data-psave]')) { saveProf(lastProfName); return; }
     const posb = e.target.closest('#pInfo [data-ppos]');
     if (posb) { posb.setAttribute('aria-pressed', posb.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
+    /* 순위 카테고리 · 쿼터 정렬 · POTM 카드 */
+    const rkc = e.target.closest('[data-rkcat]');
+    if (rkc) { setRankCat(rkc.dataset.rkcat); return; }
+    const qs = e.target.closest('[data-qsort]');
+    if (qs) { QDIFF_KEY = qs.dataset.qsort; renderQdiff(); return; }
+    const ss = e.target.closest('[data-ssort]');
+    if (ss) { RKSORT = ss.dataset.ssort; renderStatRank(); return; }
+    const pm = e.target.closest('[data-potm]');
+    if (pm) { openPotm(pm.dataset.potm); return; }
+    if (e.target.closest('[data-potmclose]')) { closePotm(); return; }
+    if (e.target.closest('#potmSave')) { savePotm(); return; }
     const t = e.target.closest('[data-person]');
     if (t && t.dataset.person) { openPerson(t.dataset.person); return; }
     if (e.target.closest('[data-close]')) closeModal();
@@ -6723,6 +7207,11 @@ function bind() {
     }
   });
   document.addEventListener('change', e => {
+    if (e.target && e.target.id === 'potmMonth' && ST) {
+      POTM_MONTH = e.target.value || null;   /* 과거 월로 바뀌면 POTM 1~3위를 다시 계산 */
+      renderHlCards(heroHighlight(ST));
+      return;
+    }
     if (e.target && e.target.id === 'pNumNone') {
       const num = $('#pNumber');
       if (num) num.disabled = !!e.target.checked;   /* '없음' 선택 시 숫자 입력 비활성화 */
@@ -6731,6 +7220,7 @@ function bind() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('#chgModal').hidden) { closeChg(); return; }
     if (e.key === 'Escape' && !$('#navModal').hidden) { closeNav(); return; }
+    if (e.key === 'Escape' && !$('#potmModal').hidden) { closePotm(); return; }
     if (e.key === 'Escape' && !$('#modal').hidden) closeModal();
     if (e.target.id === 'weekSel') return;
     const row = e.target.closest && e.target.closest('tr.strow[data-person]');
