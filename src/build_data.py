@@ -299,7 +299,37 @@ ATT_STATUS = [
     {"id": "out", "label": "불참", "short": "불"},
     {"id": "inj", "label": "부상", "short": "부"},
 ]
+# 부상 자동 표시 — {이름: 시작일}. 시작일 주차부터 "경기 결과에 출전 기록이 다시 나타나기 전까지"
+# 자동으로 '부'(부상)로 표시하고 합계에서도 '부'로 셉니다. 다시 출전한 주차부터는 원래대로 돌아갑니다.
+ATT_INJ_FROM = {"정돈욱": "2026-11-29"}
+# 해당 주차만 '-' 로 표시(합계 미산입) — 예: 새로 합류한 회원의 첫 주차
+ATT_NONE = {"권태인": "2026-11-29"}
 ATT_OVERRIDE = {}
+
+
+def _att_played(name, wk):
+    for sh in wk.get("sheets", []):
+        for tm, names in (sh.get("rosters") or {}).items():
+            if name in (names or []):
+                return True
+    return False
+
+
+for _nm, _from in ATT_INJ_FROM.items():
+    _ret = next((w["date"] for w in weeks if w["date"] >= _from and _att_played(_nm, w)), None)
+    for w in weeks:
+        if w["date"] < _from:
+            continue
+        if _ret and w["date"] >= _ret:
+            continue
+        if _att_played(_nm, w):
+            continue
+        ATT_OVERRIDE.setdefault(w["date"], {})[_nm] = "inj"
+for _nm, _d in ATT_NONE.items():
+    if any(w["date"] == _d for w in weeks):
+        ATT_OVERRIDE.setdefault(_d, {})[_nm] = "none"
+if ATT_OVERRIDE:
+    print("출석부 예외:", ATT_OVERRIDE)
 
 print(f"주차 {len(weeks)} (2파전 {two_n} / 3파전 {three_n}) · 경기 {games_n} · 기록지 {sum(len(w['sheets']) for w in weeks)}장")
 print(f"정규 {len(members)} · 순위외 {len(outsiders)} · 게스트 {len(guests)}(미출전 {len(absent_guests)}) · 미출전 정회원 {absent}")

@@ -128,14 +128,14 @@ with sync_playwright() as pw:
         # ---- 📋 주요 변경점 기록 ----
         page.click('#chgBtn')
         page.wait_for_timeout(260)
-        first = txt(page, '#chgList .cl.top')
-        ok('%s: 주요 변경점 최상단 2026-11-29 기록(46회차)' % tag,
-           '2026-11-29' in first and '기록' in first and '46회차' in first,
+        # 12/4 수정 뒤로 최상단은 2026-12-04 항목입니다(이전 항목은 하나씩 아래로 밀립니다).
+        first = txt(page, '#chgList .cl:nth-of-type(1)')
+        ok('%s: 주요 변경점 최상단은 최신 날짜 항목' % tag,
+           '2026-12-04' in first and '기능' in first,
            first[:80].replace('\n', ' '))
         second = txt(page, '#chgList .cl:nth-of-type(2)')
-        ok('%s: 주요 변경점 2번째 2026-11-29 기능 · 미니게임 · 사진 저장' % tag,
-           '2026-11-29' in second and '기능' in second and '미니게임' in second
-           and '다중 선택' in second,
+        ok('%s: 주요 변경점 2번째 2026-12-04 기록' % tag,
+           '2026-12-04' in second and '기록' in second,
            second[:80].replace('\n', ' '))
         page.click('#chgModal .x')
         page.wait_for_timeout(200)

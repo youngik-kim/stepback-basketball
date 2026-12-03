@@ -327,7 +327,8 @@ with sync_playwright() as p:
           const b = document.querySelector('.hero .ytbadge').getBoundingClientRect();
           const h = document.querySelector('.hero h1').getBoundingClientRect();
           const l = document.querySelector('.heroLeft').getBoundingClientRect();
-          const e = document.querySelector('.hero .eyebrow').getBoundingClientRect();
+          const eb = document.querySelector('.hero .eyebrow');   /* 2026-12-03 히어로 개편으로 배지가 사라져 null 허용 */
+          const e = eb ? eb.getBoundingClientRect() : { left: -1, top: -1 };
           const p = document.querySelector('.hero .period').getBoundingClientRect();
           const cs = getComputedStyle(document.querySelector('.hero h1'));
           const h1 = document.querySelector('.hero h1');

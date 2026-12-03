@@ -139,20 +139,20 @@ body.locked .wrap{display:none}
 .heroRight{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto;margin-top:1px}
 .heroRight .ytbadge{margin-top:0}
 /* 네이버 밴드 바로가기 (유튜브 배지 아래 stack) */
-.bandbadge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:12px;
+.bandbadge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 3px;border-radius:11px;
   background:linear-gradient(150deg,#152a1e 0%,#101b15 58%,#0a1210 100%);
   border:1px solid rgba(0,199,60,.46);text-decoration:none;color:var(--tx);
   box-shadow:0 4px 12px rgba(0,0,0,.38);transition:transform .13s ease,border-color .15s ease}
-.bandbadge .bandico{width:24px;height:24px;border-radius:8px;background:#00c73c;color:#04240f;
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:0 0 auto;
+.bandbadge .bandico{width:20px;height:20px;border-radius:7px;background:#00c73c;color:#04240f;
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;flex:0 0 auto;
   letter-spacing:-.03em;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
-.bandbadge .bandtx{font-size:9.5px;font-weight:900;color:#c8f2d6;white-space:nowrap;letter-spacing:.01em}
-.bandbadge .ytarrow{font-size:9px;font-weight:900;color:#3ce56e}
+.bandbadge .bandtx{font-size:9px;font-weight:900;color:#c8f2d6;white-space:nowrap;letter-spacing:0}
+.bandbadge .ytarrow{font-size:8.5px;font-weight:900;color:#3ce56e}
 .bandbadge:active{transform:scale(.96)}
 .bandbadge:focus-visible{outline:2px solid rgba(0,199,60,.7);outline-offset:2px}
 @media (hover:hover){.bandbadge:hover{border-color:rgba(0,199,60,.8);box-shadow:0 6px 16px rgba(0,0,0,.45)}}
-.ytbadge{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
-  margin-top:1px;padding:5px 9px 5px 5px;border-radius:13px;overflow:hidden;
+.ytbadge{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  margin-top:1px;padding:4px 7px 4px 4px;border-radius:12px;overflow:hidden;
   background:linear-gradient(150deg,#1d2c47 0%,#111b2d 58%,#0a1120 100%);
   border:1px solid rgba(51,224,196,.36);
   box-shadow:0 6px 16px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);
@@ -161,22 +161,22 @@ body.locked .wrap{display:none}
 .ytbadge::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(200deg,rgba(255,209,102,.16),transparent 58%)}
 .ytbadge>*{position:relative;z-index:1}
-.ytball{width:26px;height:26px;flex:0 0 auto;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.ytball{width:22px;height:22px;flex:0 0 auto;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .ytmeta{display:flex;flex-direction:column;gap:2px;line-height:1;min-width:0}
-.ytname{font-size:8.5px;font-weight:900;letter-spacing:.17em;color:var(--gold);white-space:nowrap}
-.ytplay{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;
+.ytname{font-size:8px;font-weight:900;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+.ytplay{display:inline-flex;align-items:center;gap:2.5px;font-size:9px;font-weight:800;
   color:#cfdff6;white-space:nowrap;letter-spacing:.01em}
-.ytplay .pl{width:12px;height:9px;flex:0 0 auto;display:block}
-.ytarrow{font-size:9px;font-weight:900;color:var(--acc)}
+.ytplay .pl{width:10.5px;height:8px;flex:0 0 auto;display:block}
+.ytarrow{font-size:8.5px;font-weight:900;color:var(--acc)}
 .ytbadge:active{transform:scale(.96)}
 @media (hover:hover){.ytbadge:hover{border-color:rgba(255,209,102,.62);
   box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(51,224,196,.12)}}
 .ytbadge:focus-visible{outline:2px solid rgba(51,224,196,.65);outline-offset:2px}
-@media (max-width:430px){.heroRight{gap:5px}
-  .bandbadge{padding:3px 8px 3px 3px;gap:5px}.bandbadge .bandico{width:21px;height:21px;font-size:12px;border-radius:7px}
-  .bandbadge .bandtx{font-size:9px}.bandbadge .ytarrow{font-size:8.5px}}
-@media (max-width:370px){.ytball{width:23px;height:23px}.ytname{font-size:8px;letter-spacing:.12em}
-  .ytplay{font-size:9px}.ytplay .pl{width:11px;height:8.5px}}
+@media (max-width:430px){.heroRight{gap:4px}
+  .bandbadge{padding:3px 6px 3px 3px;gap:4px}.bandbadge .bandico{width:19px;height:19px;font-size:11px;border-radius:6px}
+  .bandbadge .bandtx{font-size:8.5px}.bandbadge .ytarrow{font-size:8px}}
+@media (max-width:370px){.ytball{width:20px;height:20px}.ytname{font-size:7.5px;letter-spacing:.1em}
+  .ytplay{font-size:8.5px;gap:2px}.ytplay .pl{width:10px;height:7.5px}}
 /* 상단 요약 카드 — 탭하면 해당 섹션으로 이동 · 390px 에서 라벨 잘림 없도록 여백/글자 크기 보정 */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 2px}
 .stat{appearance:none;-webkit-appearance:none;width:100%;min-width:0;display:flex;flex-direction:column;
@@ -254,7 +254,8 @@ body.locked .wrap{display:none}
 .tpos{font-size:10px;color:var(--tx3);font-weight:800;margin-top:4px;line-height:1.5}
 .tnames{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .tpn{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;
-  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);white-space:nowrap}
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);white-space:nowrap;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tpn b{font-size:10px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
 .tpn i{font-style:normal;font-size:8.5px;font-weight:900;color:var(--amber)}
 .tprod{font-size:10px;color:var(--tx2);font-weight:800;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}
@@ -1394,7 +1395,9 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pgrows{display:flex;flex-direction:column;gap:3px;align-content:start}
 .pgrow{display:flex;align-items:center;gap:1px;height:var(--pgrh);min-width:0;padding:0 2px;position:relative;
   background:var(--pg-row,rgba(255,255,255,.04));border:1px solid var(--pg-line);border-radius:6px;overflow:hidden;
-  user-select:none;-webkit-user-select:none}
+  user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+/* 명단 행 안쪽 글자에도 터치 스크롤·길게 누르기 메뉴가 끼어들지 않게 (2026-12-04) */
+.pgrow .pgnmw,.pgrow .pgnm,.pgrow .attb{-webkit-touch-callout:none;touch-action:none}
 .pgrow.dragging{opacity:.75;border-color:var(--pg-acc);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .pgdrag{flex:0 0 auto;color:var(--pg-tx3);font-size:9px;cursor:grab;touch-action:none;padding:0;line-height:1;letter-spacing:-1px}
 /* 이름 칸 — 이름 아래 2px 에 `게스트(첫출전)` 배지. 이름 폭은 칸 전체를 씁니다 */
@@ -1636,7 +1639,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #tbScreen.open{display:flex}
 #tbScreen.pg-light{background:#eef2f8;color:#0f1a26}
 #tbScreen.pg-mid{background:#dce3ec;color:#0f172a}
-.tbbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px;
+.tbbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px;
   border-bottom:1px solid rgba(255,255,255,.12);background:rgba(9,14,22,.92)}
 #tbScreen.pg-mid .tbbar{background:rgba(237,241,246,.96);border-bottom-color:rgba(15,23,42,.18)}
 #tbScreen.pg-light .tbbar{background:rgba(249,250,251,.96);border-bottom-color:rgba(15,23,42,.14)}
@@ -1650,7 +1653,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .tbx{flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;
   color:#c8d4e6;font-size:12px;line-height:1;padding:0;cursor:pointer;font-family:inherit}
 #tbScreen.pg-mid .tbx,#tbScreen.pg-light .tbx{border-color:rgba(15,23,42,.26);color:#33415a}
-.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 7px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .tbgrp{display:flex;align-items:center;gap:3px;min-width:0}
 .tbgl{font-size:9px;font-weight:900;letter-spacing:.04em;opacity:.5;margin-right:1px}
 .tbseg{display:flex;gap:2px;padding:2px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
@@ -1682,9 +1685,10 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .tbtok.t블랙{background:#2b3444;color:#eef4ff;box-shadow:0 0 0 2px #eef4ff,0 3px 10px rgba(0,0,0,.5)}
 .tbtok.t레드{background:#ff5a5a;color:#2a0608;box-shadow:0 0 0 2px rgba(8,13,20,.92),0 3px 10px rgba(0,0,0,.5)}
 .tbtok.ball{background:transparent;box-shadow:none;font-size:calc(var(--tb-tok,38px)*1.02);filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
-.tbfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px 8px;
+.tbfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 14px 11px;
   border-top:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:800;color:#8fa0b8}
 .tbfoot i{font-style:normal;display:inline-flex;align-items:center;gap:3px}
+.tbfoot i[hidden]{display:none}
 .tbfoot .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .tbfoot .hint{margin-left:auto;font-size:9px;opacity:.75;text-align:right;word-break:keep-all}
 #tbScreen.pg-mid .tbfoot,#tbScreen.pg-light .tbfoot{color:#5b6b80;border-top-color:rgba(15,23,42,.14)}
@@ -1693,7 +1697,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .tbfoot .dot.t레드{background:#ff5a5a;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 .tbfoot .dot.t블랙{background:#2b3444;box-shadow:0 0 0 1px rgba(238,244,255,.85)}
 @media (max-width:430px){
-  .tbtools{gap:4px;padding:5px 7px 6px}
+  .tbtools{gap:5px;padding:9px 11px 11px}
   .tbseg button{height:24px;padding:0 6px;font-size:10px}
   .tbgl{display:none}
 }
@@ -2242,9 +2246,21 @@ footer .vcnt[hidden]{display:none}
 .ytbadge.xmas .ytplay{color:#ffe9e4}
 .bandbadge{justify-content:center;gap:5px;padding:6px 8px;border-radius:11px;width:150px;min-height:32px}
 .bandbadge .bandtx{font-size:10px;font-weight:900;color:#c8f2d6;white-space:nowrap}
-@media (max-width:430px){.heroRight{width:136px;flex:0 0 136px}.heroRight>*{width:136px}
-  .bandbadge .bandtx{font-size:9px}.ytbadge.xmas{gap:5px;padding:5px 6px 5px 5px;min-height:32px}.ytbadge .xmball{width:22px;height:22px}}
-@media (max-width:370px){.heroRight{width:126px;flex:0 0 126px}.heroRight>*{width:126px}}
+/* 2026-12-04 — 히어로 우측 배지 폭 축소(136→114 · 126→106)로 왼쪽 로고 여백 확보 */
+@media (max-width:430px){.heroRight{width:114px;flex:0 0 114px;gap:4px}.heroRight>*{width:114px}
+  .bandbadge{padding:5px 6px;gap:4px;min-height:30px}
+  .bandbadge .bandtx{font-size:8.5px}.bandbadge .ytarrow{font-size:8px}
+  .ytbadge{padding:4px 6px 4px 4px;gap:4px}
+  .ytbadge.xmas{gap:4px;padding:4px 5px 4px 3px;min-height:30px}
+  .ytbadge .xmball{width:21px;height:21px}
+  .ytbadge .ytball{width:21px;height:21px}
+  .ytname{font-size:7.5px;letter-spacing:.1em}
+  .ytplay{font-size:8.5px;gap:2px}.ytplay .pl{width:10px;height:8px}.ytarrow{font-size:8px}}
+@media (max-width:370px){.heroRight{width:106px;flex:0 0 106px}.heroRight>*{width:106px}
+  .bandbadge{padding:4px 5px;gap:3px}.bandbadge .bandtx{font-size:8px}.bandbadge .ytarrow{font-size:7.5px}
+  .ytbadge{gap:3px;padding:4px 5px 4px 3px}.ytbadge .xmball,.ytbadge .ytball{width:19px;height:19px}
+  .ytname{font-size:7px;letter-spacing:.07em}
+  .ytplay{font-size:8px;gap:2px}.ytplay .pl{width:9.5px;height:7.5px}.ytarrow{font-size:7.5px}}
 /* 타이틀 옆 미니 크리스마스 포인트 */
 .xmasDot{display:inline-block;font-size:15px;line-height:1;margin-left:2px;transform:translateY(-1px);
   filter:drop-shadow(0 0 8px rgba(255,110,120,.55));animation:xd 3.4s ease-in-out infinite}
@@ -2427,7 +2443,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 /* ================= 2026-12-02 일괄 수정 ================= */
 /* ① 작전판 5탭 — 화면 하단 고정 탭 바(아이콘 위·짧은 글씨 아래) · 한 손으로 누르기 쉬운 크기 */
 #tbScreen .tbtabs{order:99;margin-top:auto;flex:0 0 auto;display:flex;gap:4px;
-  padding:6px 7px calc(6px + env(safe-area-inset-bottom,0px));overflow:visible;
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));overflow:visible;
   border-top:1px solid var(--line2);background:rgba(9,14,24,.94);backdrop-filter:blur(8px)}
 #tbScreen.pg-mid .tbtabs{background:rgba(237,241,246,.96);border-top-color:rgba(15,23,42,.18)}
 #tbScreen.pg-light .tbtabs{background:rgba(249,250,251,.97);border-top-color:rgba(15,23,42,.14)}
@@ -2812,7 +2828,20 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .drwselh{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .drwselh b{font-size:11.5px;font-weight:900}
 .drwselh span{font-size:10px;color:var(--tx3);font-weight:800}
-.drwchips{max-height:124px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drwchips{max-height:124px;overflow-y:auto;-webkit-overflow-scrolling:touch;gap:5px}
+/* 참가자 칩 선택 상태 시인성 (2026-12-04) — 선택: 포인트 컬러 채움 + 선명한 테두리·✓ / 해제: 흐린 무채색 테두리 */
+.drwchips .gxchip{border-color:rgba(148,163,184,.26);background:rgba(148,163,184,.06);color:#8b9bb0;
+  box-shadow:none}
+.drwchips .gxchip::before{content:'';display:inline-block;width:0;font-size:8.5px;font-weight:900;
+  color:#6ff0d6;overflow:hidden;vertical-align:1px;transition:width .12s ease,margin .12s ease}
+.drwchips .gxchip.on{background:linear-gradient(160deg,rgba(51,224,196,.32),rgba(51,224,196,.14));
+  border-color:rgba(51,224,196,.9);color:#f2fffc;
+  box-shadow:inset 0 0 0 1px rgba(51,224,196,.45),0 2px 9px rgba(51,224,196,.2)}
+.drwchips .gxchip.on::before{content:'✓';width:7px;margin-right:2px}
+.drwchips .gxchip.extra{color:#b9c6d8;border-color:rgba(148,163,184,.4)}
+.drwchips .gxchip.extra.on{background:linear-gradient(160deg,rgba(255,209,102,.28),rgba(255,209,102,.12));
+  border-color:rgba(255,209,102,.85);color:#fff4d6;box-shadow:inset 0 0 0 1px rgba(255,209,102,.4)}
+.drwchips .gxchip.extra.on::before{content:'';width:0;margin:0}
 .gxchip.extra{position:relative;border-color:rgba(255,209,102,.45);color:#ffe6a8}
 .gxchip.extra span{font-size:8px;color:var(--tx3);margin-left:2px}
 .drwadd{display:flex;gap:5px;margin-top:6px}
@@ -3188,7 +3217,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 
   <footer>
     <div class="foot1"><span><b>스텝백 (STEPBACK)</b> · 매주 일요일 · 시흥 SH스포츠센터</span><span class="vcnt" id="vcnt" hidden aria-live="polite">👀 오늘 – · 누적 –</span></div>
-    집계 기간 <span id="fPeriod"></span> · 3파전 35회 / 2파전 11회 · 총 138경기<br>
+    집계 기간 <span id="fPeriod"></span><span id="fCount"></span><br>
     개인 승패는 <b>경기(매치) 1경기 = 1승/1무/1패</b>로 셉니다. 승률 = 승 ÷ (승+무+패).<br>
     위 주차 선택에서 과거 날짜를 고르면 <b>그 주차까지의 누적 승률</b>로 화면이 바뀝니다.<br>
     <span id="fNote"></span>
@@ -3381,7 +3410,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 </div>
 <div id="tbScreen" hidden aria-label="작전판">
   <div class="tbbar">
-    <div class="tbttl">🏀 <b>작전판</b><span id="tbSub">3파전 · 반코트</span></div>
+    <div class="tbttl">🏀 <b>작전판</b><span id="tbSub">2파전 · 반코트</span></div>
     <button type="button" class="tbbtn" id="tbFull" title="전체화면" aria-label="전체화면">⛶</button>
     <button type="button" class="tbx" id="tbClose" aria-label="작전판 닫기">✕</button>
   </div>
@@ -3389,8 +3418,8 @@ details.qbreak .qbwrap{padding:0 9px 8px}
   <div class="tbtools">
     <div class="tbgrp"><span class="tbgl">팀</span>
       <div class="tbseg" id="tbMode" role="group" aria-label="경기 방식">
-        <button type="button" data-tbmode="3" aria-pressed="true">3파전</button>
-        <button type="button" data-tbmode="2" aria-pressed="false">2파전</button>
+        <button type="button" data-tbmode="3" aria-pressed="false">3파전</button>
+        <button type="button" data-tbmode="2" aria-pressed="true">2파전</button>
       </div></div>
     <div class="tbgrp"><span class="tbgl">코트</span>
       <div class="tbseg" id="tbCourtSel" role="group" aria-label="코트 종류">
@@ -4016,6 +4045,11 @@ function renderHero() {
     `><div class="v">${esc(c.v)}</div><div class="k">${esc(c.k)}</div></button>`
   ).join('');
   $('#fPeriod').textContent = `${sStart} ~ ${sEnd} (${CURYEAR ? '' : sEnd.slice(2, 4) + '년 '}${SC.length}주차)`;
+  /* 푸터 경기 수 — 화면 범위(연도·전체), 데이터에서 계산 (하드코딩 금지 · 2026-12-04 점검) */
+  const _twoN = SC.filter(w => String(w.type).startsWith('2')).length;
+  const _threeN = SC.filter(w => String(w.type).startsWith('3')).length;
+  const _gameN = SC.reduce((a, w) => a + w.sheets.reduce((x, s) => x + s.games.length, 0), 0);
+  $('#fCount').textContent = ` · 3파전 ${_threeN}회 / 2파전 ${_twoN}회 · 총 ${_gameN}경기`;
   $('#fNote').innerHTML = `${yearTag()} 기록은 <b>${sStart.replace(/-/g, '.')}</b>부터 <b>${SC.length}주차</b>분입니다. 기록지가 미완성인 주차(1/3 등)는 대진별 마지막 기재값을 최종 점수로 썼고, 그 사실을 해당 주차 메모에 남겼습니다.`;
 }
 
@@ -4199,7 +4233,7 @@ function renderRank() {
   $('#rankScope').textContent = `${yearTag()} · ${isLast ? '최종' : short(curDate) + ' 기준'} · ${ST.n}주 누적`;
   $('#rankCount').textContent = `${isLast ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
   $('#hRank').textContent = isLast ? '최종 승률' : `${ST.n}주차까지 승률`;
-  $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 ${DATA.period.weeks}회 중 <b>참여율 ${DATA.criteria.minRate}% 이상(18회 이상)</b>만 정규 순위에 들어갑니다.
+  $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 ${DATA.period.weeks}회 중 <b>참여율 ${DATA.criteria.minRate}% 이상(${DATA.criteria.minWeeks}회 이상)</b>만 정규 순위에 들어갑니다.
       (지금 기준 <b>${ST.n}회 중 ${ST.minWeeks}회 이상</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 경기수</span><span class="pill">④ 가나다 순</span></div></div>
       <div class="legend"><span>🔥 전 주차 개근</span><span>승률 = 승 ÷ (승+무+패)</span><span>이름을 누르면 개인 카드</span><span><b>G</b> 게스트</span><span>로스터 정회원 ${DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length} · 로스터 게스트 ${DATA.rosterMeta ? DATA.rosterMeta.guest : 0}</span></div>`;
@@ -4394,6 +4428,16 @@ function renderStats() {
     $$('#evView button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.evview === (src.perq ? 'perq' : 'total'))));
   }
   $('#statAsOf').textContent = `${src.label} · ${total}명`;
+  /* 표본 기준 안내 (2026-12-04 점검) — 정회원 중 이 기록지에 스탯이 없는 인원을 숨기지 않고 아래 안내에 밝힙니다 */
+  let missNote = '';
+  try {
+    if (STAT_MODE === 'career') {
+      const reg = (DATA.roster || []).filter(r => r.role === '정회원');
+      const shown = new Set(arr.map(r => r.name));
+      const miss = reg.filter(r => !shown.has(r.name));
+      if (miss.length) missNote = ` · <b style="color:var(--tx2)">정회원 ${reg.length}명 중 ${miss.length}명(${miss.map(r => r.name).join('·')})은 이 시즌 스탯 기록지에 이름이 없어 표에서 빠졌습니다.</b>`;
+    }
+  } catch (e) { missNote = ''; }
   $('#sortRow').innerHTML = ST_COLS.filter(c => !c.shot).map(c =>
     `<button class="sortchip" data-sort="${c.k}" aria-pressed="${STAT_SORT === c.k}">${c.l}${STAT_SORT === c.k ? (STAT_DIR === -1 ? ' ▲' : ' ▼') : ''}</button>`).join('');
   const rowEl = $('#sortRow'), act = rowEl.querySelector(`[data-sort="${STAT_SORT}"]`);
@@ -4448,7 +4492,7 @@ function renderStats() {
   const mvpNote = (ST_SRC && ST_SRC.perq) ? '총합 그대로(쿼터로 나누지 않음)' : '기록지 산식 그대로';
   syncStatScroll();  $('#statHint').innerHTML = (ST_SRC && ST_SRC.perq
     ? `↔ <b style="color:var(--tx)">쿼터당(/Q)</b> 보기 — 득점·리바·ORB·DRB·어시·스틸·블락·턴오버·파울을 각 선수 <b style="color:var(--tx2)">출전수로 나눈 평균</b>(소수점 1자리)으로 표시합니다 · 2점·3점·자유투는 <b style="color:var(--tx2)">성공률(%)</b> 기준 + 쿼터당 성공/시도 · MVP는 ${mvpNote}(소수점 2자리), 정렬도 그 수치 기준`
-    : `2점·3점·자유투는 <b style="color:var(--tx2)">성공률(%)</b> 기준, 나머지는 개수 기준 정렬 · 헤더나 위 칩을 눌러 바꿀 수 있습니다(다시 누르면 오름차순) · 리바운드 = ORB + DRB · MVP는 기록지 산식 그대로(쿼터당 보기에서도 총합 그대로)`);
+    : `2점·3점·자유투는 <b style="color:var(--tx2)">성공률(%)</b> 기준, 나머지는 개수 기준 정렬 · 헤더나 위 칩을 눌러 바꿀 수 있습니다(다시 누르면 오름차순) · 리바운드 = ORB + DRB · MVP는 기록지 산식 그대로(쿼터당 보기에서도 총합 그대로)` + missNote);
 }
 
 /* ---------------- roster ---------------- */
@@ -4481,7 +4525,7 @@ function renderRoster() {
     const first = gst && (r.first || mpIsFirstGuest(r.name));
     return `<button class="rcell ${gst ? 'gst' : ''}" data-person="${esc(r.name)}"${gst ? ` aria-label="${esc(r.name)} ${first ? '게스트(첫출전)' : '게스트'} 개인 카드 보기"` : ''}>
       <span class="no${pf.number === null ? ' none' : ''}">${pf.number === null ? '없음' : (pf.number === undefined || pf.number === '' ? '–' : esc(pf.number))}</span>
-      <span class="nmn"><b>${hl(r.name, Q)}${r.founding ? '<i class="rfnd" title="원년멤버 — 팀 창단 때부터 함께한 선수">원년</i>' : ''}</b><span>${pf.number === null ? '번호없음 · ' : ''}${(pf.height ? pf.height + 'cm' : '–')} · ${esc(pf.position || '–')}${gst ? ` <i class="rrole">${first ? '게스트(첫출전)' : '게스트'}</i>` : ''}</span></span>
+      <span class="nmn"><b>${hl(r.name, Q)}</b><span>${pf.number === null ? '번호없음 · ' : ''}${(pf.height ? pf.height + 'cm' : '–')} · ${esc(pf.position || '–')}${gst ? ` <i class="rrole">${first ? '게스트(첫출전)' : '게스트'}</i>` : ''}</span></span>
     </button>`;
   }).join('')
     : `<div class="nores" style="grid-column:1/-1">${Q ? '해당 이름이 없습니다.' : POS_FILTER === 'GST' ? '게스트가 없습니다.' : '해당 포지션이 없습니다.'}</div>`;
@@ -5059,6 +5103,19 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-12-04', tag: '기능', items: [
+    '<b>📱 경기 진행 명단 터치 드래그</b> — 명단 행에 <b>터치 스크롤·길게 누르기 메뉴 차단</b>(`touch-action:none` · `-webkit-touch-callout:none`)을 넣어 폰에서도 이름 칸을 잡아 순서를 바꿀 수 있습니다',
+    '<b>⚖️ 팀구성 결과 칩 드래그</b> — 결과 카드의 선수 칩에 <b>텍스트 선택·길게 누르기 메뉴 차단</b>을 넣어, 누르거나 끌 때 브라우저 <b>복사·모두 선택·웹 검색</b> 메뉴가 뜨지 않고 바로 드래그·맞교환이 됩니다',
+    '<b>🎲 제비뽑기 참가자 칩 구분</b> — 선택된 칩은 <b>에메랄드 채움 배경 + 선명한 테두리 + ✓</b>, 해제된 칩은 <b>흐린 무채색 테두리</b>로 한눈에 구분됩니다',
+    '<b>🏀 작전판 여백·기본 2파전</b> — 상단 도구 줄과 하단 범례·5탭 바를 화면 끝에서 <b>10~14px</b> 띄웠고, 처음 열 때와 <b>`↺ 전체 초기화`</b> 때 기본 팀이 <b>2파전</b>으로 표시됩니다',
+    '<b>▶ 히어로 유튜브·밴드 배지 폭 축소</b> — 좌우 패딩·간격·글씨/아이콘 크기를 줄여 폭을 <b>136→114px(360px 폰은 126→106px)</b>로 줄이고 왼쪽 로고 여백을 넓혔습니다',
+  ] },
+  { date: '2026-12-04', tag: '기록', items: [
+    '<b>📈 Best 5 조합 문구</b> — `5경기 2회` → <b>`2회 같은팀으로 5경기`</b>로 바꿔 의미가 바로 읽히게 했습니다(360px에서도 한 줄)',
+    '<b>🗓 정회원 출석부</b> — 부상으로 빠진 정회원 한 명은 11/29부터 <b>다시 출전하기 전까지 자동 `부`(부상)</b>로 표시되고 합계도 `불` 대신 `부`로 셉니다. 새로 합류한 정회원 한 명은 11/29 주차만 <b>`-`</b>(합계 미산입)로 표시됩니다',
+    '<b>🪪 로스터 카드 정리</b> — 3열 카드의 주황색 `원년` 배지를 없앴습니다(`원년멤버` 표기는 선수 상세 모달에만 남김)',
+    '<b>🔢 푸터·산정 기준 숫자 자동화</b> — `3파전 35회/2파전 11회·총 138경기` 하드코딩을 지우고 데이터에서 계산(<b>36회/11회·141경기</b>), 정규 순위 기준의 `(18회 이상)`도 실제 기준 <b>(19회 이상)</b>으로 바로잡았습니다. 개인 스탯 표 아래에는 <b>스탯 기록지에 없어 빠진 정회원</b>을 밝히는 안내를 넣었습니다',
+  ] },
   { date: '2026-12-03', tag: '기록', items: [
     '<b>🗓 2026-10-18 누락 회차 반영</b> — `261018 스텝백 3파전`(형광 1승1무 우승 · 블랙 53:50 레드 · 레드 41:41 형광 · 형광 70:37 블랙)을 넣어 <b>47회차 · 기록지 48장 · 141경기</b>가 됐습니다. 주차 번호·참여율·누적 승률·득실차·출석부·POTM을 모두 다시 계산했고, 새 얼굴 <b>게스트 2명</b>을 등록했습니다',
     '<b>🏆 events.html 정회원 18명</b> — <b>주최자(운영자)</b>를 누적 순위·이벤트 대상에서 빼 19명 → <b>18명</b>으로 맞췄습니다',
@@ -6814,6 +6871,13 @@ function pTogglePick(name) {
     var res = document.getElementById('tResult');
     if (!res) return;
     res.addEventListener('pointerdown', tDragDown);
+    /* 모바일 크롬: 칩을 누르거나 끌 때 텍스트 선택 메뉴(복사·모두 선택·웹 검색)와 길게 누르기 메뉴가 끼어들지 않게 (2026-12-04) */
+    res.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('#tResult .tpn')) { try { e.preventDefault(); } catch (err) { } }
+    });
+    res.addEventListener('contextmenu', function (e) {
+      if (e.target.closest('#tResult .tpn')) e.preventDefault();
+    });
     document.addEventListener('pointermove', tDragMove, { passive: true });
     document.addEventListener('pointerup', tDragUp);
     document.addEventListener('pointercancel', tDragUp);
@@ -10266,6 +10330,8 @@ function mpPhotoGo() {
    · 모든 조작은 pointer 이벤트 + touch-action:none — 페이지 스크롤과 간섭하지 않습니다.
    · 저장하지 않습니다(이 화면 안에서만). 닫아도 이번 세션의 배치는 유지됩니다. */
 const TB_TN = { 3: ['레드', '블랙', '형광'], 2: ['레드', '블랙'] };
+/* 기본 팀 모드 = 2파전 (2026-12-04 사용자 요청 — 처음 열 때·전체 초기화 시 2파전부터) */
+const TB_MODE_DEFAULT = 2;
 const TB_PRESET = {
   half: {
     '레드': [[.50, .30], [.28, .22], [.72, .22], [.20, .46], [.80, .46]],
@@ -10280,7 +10346,7 @@ const TB_PRESET = {
     'ball': [.36, .50]
   }
 };
-const TB = { open: false, mode: 3, court: 'half', tool: 'pen', pos: {}, strokes: [], drag: null, draw: null };
+const TB = { open: false, mode: TB_MODE_DEFAULT, court: 'half', tool: 'pen', pos: {}, strokes: [], drag: null, draw: null };
 function tbResetToks() {
   const pre = TB_PRESET[TB.court] || TB_PRESET.half;
   TB.pos = {};
@@ -10486,8 +10552,9 @@ function tbClearLines() {
 function tbResetAll() {
   TB.strokes = [];
   TB.tool = 'pen';
+  TB.mode = TB_MODE_DEFAULT;
   tbResetToks();
-  tbPlace();
+  tbToks();
   tbRedraw();
   tbSync();
 }
@@ -13705,11 +13772,12 @@ function attPlayed(name, week) {
   }
   return false;
 }
-/* 상태 → 'in' | 'out' | 'inj' | null(최초 가입일 이전 = `-`) */
+/* 상태 → 'in' | 'out' | 'inj' | 'none'(표시 -·합계 미산입: 최초 가입일 이전 또는 예외 지정) */
 function attStatusOf(name, week, joined) {
-  if (joined && week.date < joined) return null;
+  if (joined && week.date < joined) return 'none';
   const OV = attOverride();
   const ov = OV[week.date] && OV[week.date][name];
+  if (ov === 'none') return 'none';
   if (ov && ATT_STATUS[ov]) return ov;
   return attPlayed(name, week) ? 'in' : 'out';
 }
@@ -13717,22 +13785,22 @@ function attMembers() {
   return (DATA.roster || []).filter(function (r) { return r.role === '정회원'; });
 }
 function attCell(st) {
-  if (!st) return '<div class="attc none" aria-label="가입 전">-</div>';
+  if (!st || st === 'none') return '<div class="attc none" aria-label="해당 없음">-</div>';
   const m = ATT_STATUS[st];
   return '<div class="attc ' + m.cls + '">' + m.short + '</div>';
 }
 function attTotHtml(n, none) {
-  if (none) return '<div class="attc tot"><b>–</b><i>가입 전</i></div>';
+  if (none) return '<div class="attc tot"><b>–</b><i>미산입</i></div>';
   const s = '<b>출' + n.in + '</b><i>불' + n.out + (n.inj ? ' · 부' + n.inj : '') + '</i>';
   return '<div class="attc tot">' + s + '</div>';
 }
-/* 그 구간에서 이 선수가 대상인 주가 하나라도 있는지(최초 가입일 이전만 있는 구간은 `-`) */
-function attAnyWeek(list, joined) {
-  return list.some(function (w) { return !joined || w.date >= joined; });
+/* 그 구간에서 이 선수가 대상인 주가 하나라도 있는지(전부 `-` 인 구간은 합계도 `-`) */
+function attAnyWeek(list, name, joined) {
+  return list.some(function (w) { return attStatusOf(name, w, joined) !== 'none'; });
 }
 function attCount(list, name, joined) {
   const n = { in: 0, out: 0, inj: 0 };
-  list.forEach(function (w) { const st = attStatusOf(name, w, joined); if (st) n[st] += 1; });
+  list.forEach(function (w) { const st = attStatusOf(name, w, joined); if (st && n[st] !== undefined) n[st] += 1; });
   return n;
 }
 function paintAttendance() {
@@ -13753,7 +13821,7 @@ function paintAttendance() {
     + '<label class="attchk"><input type="checkbox" id="attSun"' + (ATT_SUN ? ' checked' : '') + '> 일요일만</label>'
     + '</div>';
   const legend = '<div class="attlegend">'
-    + '<span><i class="attc in">출</i>출석</span><span><i class="attc out">불</i>불참</span><span><i class="attc inj">부</i>부상</span><span><i class="attc none">-</i>최초 가입일 이전</span>'
+    + '<span><i class="attc in">출</i>출석</span><span><i class="attc out">불</i>불참</span><span><i class="attc inj">부</i>부상</span><span><i class="attc none">-</i>미산입(가입 전 등)</span>'
     + '</div>';
   let html = head + legend;
   if (ATT_VIEW === 'base') {
@@ -13769,11 +13837,10 @@ function paintAttendance() {
       const n = attCount(wl, r.name, r.joined);
       html += '<div class="attn" title="' + esc(r.name) + (r.founding ? ' · 원년멤버' : '') + '">' + esc(r.name) + (r.founding ? '<span class="fb">★</span>' : '') + '</div>';
       wl.forEach(function (w) { html += attCell(attStatusOf(r.name, w, r.joined)); });
-      html += attTotHtml(n, !attAnyWeek(wl, r.joined));
+      html += attTotHtml(n, !attAnyWeek(wl, r.name, r.joined));
     });
     html += '</div>';
-    const all = attCount(weeks, '', null);
-    html += '<p class="attnote">' + esc(ATT_YEAR) + '년 일요일 경기 <b>' + weeks.length + '회</b> 기준 · 2개월 합계는 <b>출석·불참</b>만 세고 부상은 따로 표시합니다 · 최초 가입일 이전은 <b>-</b>(합계 미산입).</p>';
+    html += '<p class="attnote">' + esc(ATT_YEAR) + '년 일요일 경기 <b>' + weeks.length + '회</b> 기준 · 2개월 합계는 <b>출석·불참</b>만 세고 부상은 따로 표시합니다 · 최초 가입일 이전·<b>-</b> 주차는 합계 미산입.</p>';
   } else {
     html += '<div class="attgrid ann" style="--nc:' + keys.length + '">';
     html += '<div class="atth hd">선수</div>';
@@ -13785,7 +13852,7 @@ function paintAttendance() {
       keys.forEach(function (k) {
         const wl = weeks.filter(function (w) { return attBucketKey(w.date) === k; });
         const n = attCount(wl, r.name, r.joined);
-        if (!attAnyWeek(wl, r.joined)) { html += '<div class="attc tot"><b>–</b><i>가입 전</i></div>'; return; }
+        if (!attAnyWeek(wl, r.name, r.joined)) { html += '<div class="attc tot"><b>–</b><i>미산입</i></div>'; return; }
         tot.in += n.in; tot.out += n.out; tot.inj += n.inj;
         html += '<div class="attc tot"><b>출' + n.in + '</b><i>불' + n.out + (n.inj ? '·부' + n.inj : '') + '</i></div>';
       });
@@ -13798,7 +13865,7 @@ function paintAttendance() {
   if (!ATT_SUN) html += '<p class="attnote">☑ 일요일만을 끄면 토·수요일 경기(예: 2026-01-03·06-03)까지 포함해 다시 계산합니다.</p>';
   box.innerHTML = html;
   const sub = $('#attSub');
-  if (sub) sub.innerHTML = '일요일 경기 기준 · 최초 가입일 이전은 <b>-</b> · 부상은 알려주시면 반영합니다';
+  if (sub) sub.innerHTML = '일요일 경기 기준 · 최초 가입일 이전·<b>-</b> 는 합계 미산입 · 부상은 알려주시면 반영합니다';
 }
 function openAttendance() {
   const m = $('#attModal');
@@ -13961,7 +14028,7 @@ function personFormHtml(name) {
     return '<div class="mbrow' + (i === 0 ? ' top1' : '') + '">'
       + '<span class="r1">' + (i + 1) + '</span>'
       + '<span class="nm5" title="' + esc([name].concat(a.names).join(' · ')) + '"><em>' + esc(name) + '</em> · ' + esc(a.names.join(' · ')) + '</span>'
-      + '<span class="rt2">' + pct(rate3(a)) + '%<i>' + g + '경기 ' + a.n + '회</i></span></div>';
+      + '<span class="rt2">' + pct(rate3(a)) + '%<i>' + a.n + '회 같은팀으로 ' + g + '경기</i></span></div>';
   }).join('') + '</div>'
     : '<div class="mempty">함께 뛴 조합 표본이 아직 부족합니다.</div>';
   return '<div class="msec">최근 5주 폼 <span class="as">출전 기준 · 최대 5주</span></div>'
