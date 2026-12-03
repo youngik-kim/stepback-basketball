@@ -394,8 +394,8 @@ for g in guests:
 if len(roster) != 23 or len(reg_names) != 19 or len(guest_names) != 4:
     errors.append(f"로스터 구분 인원 이상: 전체 {len(roster)} · 정회원 {len(reg_names)} · 게스트 {len(guest_names)} ({', '.join(guest_names)})")
 # 게스트 표(출전 + 미출전)와 로스터 게스트가 일치하는지
-if len(guests) != 74 or len([g for g in guests if not g["absent"]]) != 73:
-    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 73 출전 + 1 미출전 기대")
+if len(guests) != 76 or len([g for g in guests if not g["absent"]]) != 75:
+    errors.append(f"게스트 인원 이상: 표 {len(guests)}명(미출전 {len(absent_guests)}) — 75 출전 + 1 미출전 기대")
 missing_guest = [n for n in guest_names if n not in {g["name"] for g in guests}]
 if missing_guest:
     errors.append("로스터 게스트가 게스트 표에 없음: " + ", ".join(missing_guest))
@@ -532,6 +532,17 @@ h = dict(best=dict(name=best["name"], rate=best["rate"], w=best["w"], d=best["d"
          mostWeeks=dict(name=most_weeks["name"], weeks=most_weeks["weeks"]),
          perfect=perfect)
 
+# ---------------------------------------------------------------- POTM 일러스트
+# 2026-12-03 — 이달의 선수 2K 카드에 넣는 김영수 애니 일러스트.
+#   원본 downloads/potm-stepback-kimyeongsu-anime.png 를 웹용 webp(660px)로 줄여 data URI 로 담습니다.
+#   data.json 은 암호화 빌드에만 쓰이므로 그림도 암호문 안에 들어가 평문 노출이 없습니다.
+import base64
+potm_art = {}
+_art_path = os.path.join(SITE, "src", "potm-art-kimyeongsu.webp")
+if os.path.exists(_art_path):
+    potm_art["김영수"] = "data:image/webp;base64," + base64.b64encode(io.open(_art_path, "rb").read()).decode("ascii")
+    print("POTM 일러스트:", list(potm_art), os.path.getsize(_art_path), "bytes")
+
 # ---------------------------------------------------------------- 연도별 분기
 # weeks[].year · weeks[].weekNo — 연도별 보기(2026 · 전체 누적)의 기준값.
 # 새 해(2027 등) 기록이 들어오면 자동으로 years 에 추가되고 그 해 1주차부터 다시 셉니다.
@@ -561,6 +572,7 @@ data = dict(
                             label=e["date"][5:7] + "." + e["date"][8:10] + " 경기" + (" " + e["tag"] if e["tag"] else ""),
                             rows=e["rows"]) for e in events]),
     highlight=h,
+    potmArt=potm_art,
     years=years,
     attendance=dict(status=ATT_STATUS, override=ATT_OVERRIDE),
 

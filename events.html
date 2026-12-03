@@ -131,6 +131,23 @@ h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900
 .note{font-size:10px;color:var(--tx3);font-weight:700;line-height:1.6;margin:8px 0 0;word-break:keep-all}
 .share{width:100%;height:30px;border-radius:9px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);
   color:#ffe6a8;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;margin:4px 0 8px}
+
+/* 2026-12-03 밤 — 선수 카드 세로 여백 추가 축소 + 배지 인라인 초슬림 */
+.rank{gap:3px}
+.pr{padding:4px 6px;border-radius:8px;line-height:1.22}
+.pr .h{gap:5px}
+.pr .rk{width:15px;height:15px;font-size:9px;border-radius:4px}
+.pr .nm{font-size:11px}
+.pr .gd{font-size:8px}
+.pr .pt{font-size:11.5px}
+.pr .pt small{font-size:8.5px}
+.bdginline{display:flex;gap:3px;flex-wrap:wrap;margin:1px 0 0;line-height:1}
+.bdginline .bdg{font-size:6.8px;padding:0 2.5px;line-height:1.3;letter-spacing:-.02em}
+.gauge{margin:2px 0 0;gap:1px}
+.gauge i{height:2.5px;border-radius:1.5px}
+.pr .dt{font-size:8px;margin:1px 0 0;line-height:1.2}
+.pr .it{font-size:8px;margin:1px 0 0;line-height:1.18}
+.pr .it b{font-weight:800}
 footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding:10px 0 0}
 </style>
 </head>
@@ -181,7 +198,7 @@ footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding
 </div>
 
 <script>
-const ENC = {"v":1,"kdf":"PBKDF2-SHA256","iter":200000,"cipher":"AES-GCM","zip":"gzip","salt":"kJxaXNW2NHrHlQ6TTuzZlQ==","iv":"VmuYjOpb3l3Y0f+n","ct":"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","raw":7590};
+const ENC = {"v":1,"kdf":"PBKDF2-SHA256","iter":200000,"cipher":"AES-GCM","zip":"gzip","salt":"kJxaXNW2NHrHlQ6TTuzZlQ==","iv":"/Fcl68Mdkq48gSqn","ct":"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","raw":7430};
 const LS_KEY = 'stepback-lock-v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -254,10 +271,10 @@ function render(d) {
   /* 2026-12-03 — 아래 4칸 요약 바와 겹치지 않게 설명을 한 줄로 축약 */
   const rng = String(t.rounds).match(/(\d+)\s*~\s*(\d+)/);
   const rtxt = rng ? rng[1] + '~' + rng[2] + '회' : String(t.rounds);
-  $('#lede').innerHTML = esc(rtxt) + '(2026.03.01~) 기준 · 정회원 <b>19명</b> · 최대 <b>' + t.max + '점</b>';
+  $('#lede').innerHTML = esc(rtxt) + '(2026.03.01~) 기준 · 정회원 <b>' + t.players + '명</b>(주최자 제외) · 최대 <b>' + t.max + '점</b>';
   $('#sums').innerHTML = [['선수', t.players + '명'], ['상품', t.goods + '건'], ['누적', t.points + '점'], ['상한', t.max + '점']]
     .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
-  $('#cntRank').textContent = d.players.length + '명(정회원 전원) · 포인트 → 상품 수 → 1등 횟수 순';
+  $('#cntRank').textContent = d.players.length + '명(정회원 · 주최자 제외) · 포인트 → 상품 수 → 1등 횟수 순';
   $('#rank').innerHTML = d.players.map(p => {
     const b = [];
     if (p.limit === 'w2') b.push('<span class="bdg w2">' + esc(d.badges.w2) + '</span>');
@@ -266,7 +283,7 @@ function render(d) {
       + '<div class="h"><span class="rk">' + p.rank + '</span><span class="nm">' + esc(p.name) + '</span>'
       + '<span class="gd">상품 ' + p.goods + '개</span>'
       + '<span class="pt">' + p.points + '<small>/' + d.total.max + '점</small></span></div>'
-      + (b.length ? '<div class="badges">' + b.join('') + '</div>' : '')
+      + (b.length ? '<div class="bdginline">' + b.join('') + '</div>' : '')
       + gauge(p.points, d.total.max)
       + '<div class="dt">' + esc(p.detail) + '</div>'
       + '<div class="it">' + (p.items && p.items.length ? p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') : '아직 수상 없음') + '</div></div>';

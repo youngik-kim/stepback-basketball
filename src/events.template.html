@@ -131,6 +131,23 @@ h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900
 .note{font-size:10px;color:var(--tx3);font-weight:700;line-height:1.6;margin:8px 0 0;word-break:keep-all}
 .share{width:100%;height:30px;border-radius:9px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);
   color:#ffe6a8;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;margin:4px 0 8px}
+
+/* 2026-12-03 밤 — 선수 카드 세로 여백 추가 축소 + 배지 인라인 초슬림 */
+.rank{gap:3px}
+.pr{padding:4px 6px;border-radius:8px;line-height:1.22}
+.pr .h{gap:5px}
+.pr .rk{width:15px;height:15px;font-size:9px;border-radius:4px}
+.pr .nm{font-size:11px}
+.pr .gd{font-size:8px}
+.pr .pt{font-size:11.5px}
+.pr .pt small{font-size:8.5px}
+.bdginline{display:flex;gap:3px;flex-wrap:wrap;margin:1px 0 0;line-height:1}
+.bdginline .bdg{font-size:6.8px;padding:0 2.5px;line-height:1.3;letter-spacing:-.02em}
+.gauge{margin:2px 0 0;gap:1px}
+.gauge i{height:2.5px;border-radius:1.5px}
+.pr .dt{font-size:8px;margin:1px 0 0;line-height:1.2}
+.pr .it{font-size:8px;margin:1px 0 0;line-height:1.18}
+.pr .it b{font-weight:800}
 footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding:10px 0 0}
 </style>
 </head>
@@ -254,10 +271,10 @@ function render(d) {
   /* 2026-12-03 — 아래 4칸 요약 바와 겹치지 않게 설명을 한 줄로 축약 */
   const rng = String(t.rounds).match(/(\d+)\s*~\s*(\d+)/);
   const rtxt = rng ? rng[1] + '~' + rng[2] + '회' : String(t.rounds);
-  $('#lede').innerHTML = esc(rtxt) + '(2026.03.01~) 기준 · 정회원 <b>19명</b> · 최대 <b>' + t.max + '점</b>';
+  $('#lede').innerHTML = esc(rtxt) + '(2026.03.01~) 기준 · 정회원 <b>' + t.players + '명</b>(주최자 제외) · 최대 <b>' + t.max + '점</b>';
   $('#sums').innerHTML = [['선수', t.players + '명'], ['상품', t.goods + '건'], ['누적', t.points + '점'], ['상한', t.max + '점']]
     .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
-  $('#cntRank').textContent = d.players.length + '명(정회원 전원) · 포인트 → 상품 수 → 1등 횟수 순';
+  $('#cntRank').textContent = d.players.length + '명(정회원 · 주최자 제외) · 포인트 → 상품 수 → 1등 횟수 순';
   $('#rank').innerHTML = d.players.map(p => {
     const b = [];
     if (p.limit === 'w2') b.push('<span class="bdg w2">' + esc(d.badges.w2) + '</span>');
@@ -266,7 +283,7 @@ function render(d) {
       + '<div class="h"><span class="rk">' + p.rank + '</span><span class="nm">' + esc(p.name) + '</span>'
       + '<span class="gd">상품 ' + p.goods + '개</span>'
       + '<span class="pt">' + p.points + '<small>/' + d.total.max + '점</small></span></div>'
-      + (b.length ? '<div class="badges">' + b.join('') + '</div>' : '')
+      + (b.length ? '<div class="bdginline">' + b.join('') + '</div>' : '')
       + gauge(p.points, d.total.max)
       + '<div class="dt">' + esc(p.detail) + '</div>'
       + '<div class="it">' + (p.items && p.items.length ? p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') : '아직 수상 없음') + '</div></div>';

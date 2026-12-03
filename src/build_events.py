@@ -50,10 +50,10 @@ def load_board():
     return mod
 
 
-# 2026-12-02 — 정회원 19명 전원을 누적 순위에 표시합니다.
-#   수상자 12명 + 0개·0점 정회원 7명(이가람·빈기호·이준평·이진세·김영익·권태인·김준성).
+# 2026-12-03 — 이벤트 대상 정회원 18명(주최자 김영익 제외)을 누적 순위에 표시합니다.
+#   수상자 12명 + 0개·0점 정회원 6명(이가람·빈기호·이준평·이진세·권태인·김준성).
 #   게스트 4명(김재욱·강종은·김태원·박지수)은 순위표에 넣지 않고 아래 '게스트' 줄에만 둡니다.
-REGULAR_ZERO = ["이가람", "빈기호", "이준평", "이진세", "김영익", "권태인", "김준성"]
+REGULAR_ZERO = ["이가람", "빈기호", "이준평", "이진세", "권태인", "김준성"]
 
 
 def build_data():
@@ -69,12 +69,14 @@ def build_data():
                             detail="0개 · 0점 · 다음 이벤트를 노립니다",
                             items=[], limit=None, zero=True))
         nxt += 1
-    guests = [n for n in m.ZEROS_OTHER if n not in REGULAR_ZERO]
+    # 주최자(김영익)는 순위·게스트 어디에도 넣지 않습니다(이벤트 대상 18명).
+    HOST_EXCLUDE = {"김영익"}
+    guests = [n for n in m.ZEROS_OTHER if n not in REGULAR_ZERO and n not in HOST_EXCLUDE]
     zeros = [dict(name=n, cheer=dict(zip([z[0] for z in m.ZEROS], [z[2][0] for z in m.ZEROS])).get(n, "다음 이벤트를 노립니다")) for n in guests]
     rules = [dict(no=r[0], label=r[1], text=r[2]) for r in m.RULES]
     data = dict(
         title="스텝백 공식 이벤트",
-        updated="2026-12-02",
+        updated="2026-12-03",
         total=dict(players=len(players), awarded=len(m.PLAYERS), goods=34, points=62,
                    rounds="6~14회 (9개 회차)", max=12),
         players=players,
