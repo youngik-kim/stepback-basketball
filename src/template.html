@@ -294,7 +294,7 @@ body.locked .wrap{display:none}
 .preset{margin-left:auto;height:26px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);
   background:rgba(255,255,255,.05);color:var(--tx2);font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
 .preset[hidden]{display:none}
-.psearch{display:flex;align-items:center;gap:7px;height:34px;margin:0 0 7px;padding:0 10px;border-radius:9px;
+.psearch{display:flex;align-items:center;gap:7px;height:31px;margin:0 0 6px;padding:0 10px;border-radius:9px;
   border:1px solid var(--line2);background:rgba(255,255,255,.045)}
 .psearch input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--tx);
   font-size:12.5px;font-weight:700;padding:0;outline:none;font-family:inherit}
@@ -308,9 +308,9 @@ body.locked .wrap{display:none}
   background:rgba(255,255,255,.04);color:var(--tx3);font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
 .pfilter button[aria-pressed="true"]{color:var(--acc);border-color:rgba(51,224,196,.55);background:rgba(51,224,196,.14)}
 .pchips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.pchip{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;height:auto;min-height:34px;
-  flex-wrap:wrap;padding:3px 6px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.045);
-  color:var(--tx2);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.pchip{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;height:auto;min-height:28px;
+  flex-wrap:wrap;padding:2px 6px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.045);
+  color:var(--tx2);font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
 .pchip .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;letter-spacing:-.02em}
 .pchip .pb{flex:0 0 auto;font-size:8px;font-weight:900;padding:1px 3px;border-radius:4px;color:#9cc4ff;
   background:rgba(91,156,255,.14);border:1px solid rgba(91,156,255,.32);letter-spacing:-.01em}
@@ -1074,11 +1074,14 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pvcard-mp .mpsaved{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--tx3);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
 .pvcard-mp .pvsub{font-size:12px;color:var(--tx2);line-height:1.5;margin:9px 0 4px}
 .pvcard-mp .pvsub b{color:var(--tx);font-weight:900}
+.pvcard-mp .mpnote{font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:0 0 2px;word-break:keep-all}
 .pvcard-mp .pvteam{border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-top:8px;background:rgba(8,12,18,.45)}
 .pvcard-mp .pvteam.mpT{border-left:3px solid var(--tone,var(--line2));padding-left:9px}
 .pvcard-mp .pvteam .hrow{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;color:var(--tx)}
 .pvcard-mp .pvteam .hrow .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .pvcard-mp .pvteam .avg{margin-left:auto;font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:var(--tx)}
+.pvcard-mp .pvteam .hrow .mpexp{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--tx3);
+  border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
 .pvcard-mp .pvteam .roster{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
 .pvcard-mp .chip.mpn{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:4px 8px;
   border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx2);cursor:default}
@@ -1098,8 +1101,8 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpModal{z-index:210}
 #mpModal .sheet{max-width:560px}
 .mpsegs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.mpsegs button{height:36px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
-  color:var(--tx2);font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.mpsegs button{height:30px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx2);font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;padding:0 6px}
 .mpsegs button[aria-pressed="true"]{color:#04120f;border-color:transparent;
   background:linear-gradient(96deg,var(--acc),#8af2dd);box-shadow:0 4px 12px rgba(51,224,196,.22)}
 .mprule{font-size:10px;color:var(--tx3);font-weight:700;line-height:1.55;margin:5px 0 0;word-break:keep-all}
@@ -1134,16 +1137,16 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .mpmsg{font-size:10.5px;font-weight:800;color:var(--amber);margin:0 0 8px;line-height:1.5}
 .mpmsg[hidden]{display:none}
 .mpmsg.ok{color:var(--acc)}
-.mpnote2{margin:12px 0 6px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,179,71,.5);
-  background:rgba(255,179,71,.12);color:#ffb347;font-size:11px;font-weight:800;line-height:1.55;word-break:keep-all}
+.mpnote2{margin:9px 0 5px;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,179,71,.5);
+  background:rgba(255,179,71,.12);color:#ffb347;font-size:10.5px;font-weight:800;line-height:1.5;word-break:keep-all}
 .mpnote2 b{color:#ffd166;font-weight:900}
-.mpfoot{display:flex;gap:6px;margin:10px 0 0}
-.mpfoot button{flex:1 1 0;height:44px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:900}
+.mpfoot{display:flex;gap:6px;margin:8px 0 0}
+.mpfoot button{flex:1 1 0;height:34px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900}
 .mpSave{background:linear-gradient(120deg,var(--acc),#8af2dd);color:#04120f}
 .mpCancel{background:rgba(255,255,255,.08);color:var(--tx2);border:1px solid var(--line2)!important}
-.mpfoot2{display:flex;gap:6px;margin:6px 0 0}
-.mpfoot2 button{flex:1 1 0;min-height:40px;height:auto;border-radius:11px;cursor:pointer;font-family:inherit;
-  font-size:11.5px;font-weight:900;line-height:1.25;padding:4px 6px;white-space:normal;word-break:keep-all}
+.mpfoot2{display:flex;gap:6px;margin:5px 0 0}
+.mpfoot2 button{flex:1 1 0;min-height:31px;height:auto;border-radius:10px;cursor:pointer;font-family:inherit;
+  font-size:11px;font-weight:900;line-height:1.22;padding:3px 6px;white-space:normal;word-break:keep-all}
 .mpfoot2 .mpGo{flex:0 0 40%;background:rgba(51,224,196,.16);color:var(--acc);border:1px solid rgba(51,224,196,.6)}
 .mpfoot2 .mpGo:active{transform:translateY(1px)}
 .mpfoot2 .mpEdReset{background:rgba(255,255,255,.05);color:var(--tx3);border:1px solid var(--line2)}
@@ -1619,7 +1622,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpScreen.pg-full:not(.pg-tab) .pgrosters{gap:3px}
 #mpScreen.pg-full:not(.pg-tab) .pgrshead,#mpScreen.pg-full:not(.pg-tab) .pgrsbody{gap:3px}
 #mpScreen.pg-full:not(.pg-tab) .pgrsnum,#mpScreen.pg-full:not(.pg-tab) .pgrows{gap:3px}
-#mpScreen.pg-full:not(.pg-tab) .pgrow{padding:0 3px}
+#mpScreen.pg-full:not(.pg-tab) .pgrow{padding:0 2px 0 8px;gap:2px}
 #mpScreen.pg-full:not(.pg-tab) .pgtbl{border-spacing:3px}
 #mpScreen.pg-full:not(.pg-tab) .pgsums{gap:3px;margin-top:4px}
 /* 서 있는 폰에서도 매치업 헤더는 한 줄 — 두 줄로 쌓이면 칸이 비좁아집니다(폭이 모자라면 JS 가 글씨만 줄임) */
@@ -1629,6 +1632,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 }
 /* 명단 순서 드래그 — 이름 칸 어디를 잡아도 끌 수 있게(출전/휴식 알약만 제외) 터치 스크롤 간섭을 막습니다 */
 #mpScreen .pgrow{touch-action:none}
+#mpScreen .pgtbl th.mh{touch-action:none}
 /* 합계 행 승리팀 표기 — 팀 색 점 + 팀명 */
 #mpScreen .totw{display:inline-flex;align-items:center;justify-content:center;gap:.22em;white-space:nowrap}
 #mpScreen .totw .dot{flex:0 0 auto}
@@ -1869,29 +1873,33 @@ body.mp-open{overflow:hidden}
 .mempty{color:var(--tx3);font-size:12px;line-height:1.5}
 .masof{font-size:10.5px;color:var(--tx3);margin-top:9px}
 
-/* ---------- 구장 길찾기 시트 ---------- */
+/* ---------- 구장 길찾기 시트 (2026-12-05 리버스 스타일 통일) ---------- */
 #navModal .sheet{max-width:520px}
-.nvhead h2{margin:6px 40px 2px 0;font-size:20px;font-weight:900;letter-spacing:-.02em}
-.nvsub{font-size:11.5px;color:var(--acc);font-weight:800}
-.nvgym{margin:13px 0 12px;padding:12px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.04)}.nvgym .gname{font-size:15px;font-weight:900;letter-spacing:-.01em}
-.nvgym .gaddr{font-size:12px;color:var(--tx2);margin-top:3px;font-weight:700;word-break:keep-all}
-.nvgym .copyaddr{margin-top:9px;height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(51,224,196,.4);
-  background:rgba(51,224,196,.12);color:var(--acc);font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit}
-.nvgym .addrstat{font-size:10.5px;font-weight:800;color:var(--green);margin-top:7px;min-height:0;line-height:1.4}
-.nvgym .addrstat:empty{display:none}
-.nvgym .addrstat.wr{color:var(--amber)}
-.navpick{display:grid;gap:7px}
-.navpick button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:9px;
-  width:100%;padding:10px 12px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
-  color:var(--tx);cursor:pointer;text-align:left;font-family:inherit}
-.navpick button:active{transform:translateY(1px)}
-.navpick .nvico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:13px;font-weight:900;letter-spacing:-.02em}
-.navpick [data-nav="naver"] .nvico{background:#03c75a;color:#fff}
-.navpick [data-nav="kakao"] .nvico{background:#fee500;color:#3c1e1e}
-.navpick [data-nav="tmap"] .nvico{background:#0f5bd8;color:#fff}
-.navpick .nvt{font-size:13.5px;font-weight:900}
-.navpick .nvd{font-size:10.5px;color:var(--tx3);font-weight:800;white-space:nowrap}
+.vname{font-size:19px;font-weight:900;margin:8px 34px 2px 0;letter-spacing:-.02em}
+.vsub{font-size:11px;color:var(--tx3);font-weight:800;margin:0 0 12px}
+.vaddr{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:12px;padding:10px 11px}
+.vaddr .vtxt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;line-height:1.45;color:var(--tx);word-break:keep-all}
+.vcopy{flex:0 0 auto;border:1px solid rgba(51,224,196,.45);background:rgba(51,224,196,.12);color:var(--acc);
+  border-radius:9px;padding:7px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;font-family:inherit}
+.vcopy:active{background:rgba(51,224,196,.24)}
+.vstat{font-size:10.5px;font-weight:800;color:var(--green);margin:6px 0 0;line-height:1.4}
+.vstat:empty{display:none}
+.vstat.wr{color:var(--amber)}
+.vhint{font-size:10.5px;letter-spacing:.07em;color:var(--tx3);font-weight:800;margin:14px 0 7px}
+.vnavs{display:grid;gap:7px}
+.vnav{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:11px;width:100%;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--tx);font-size:13px;font-weight:900;
+  cursor:pointer;font-family:inherit;text-align:left}
+.vnav:hover{background:rgba(255,255,255,.09)}
+.vnav:active{transform:scale(.995)}
+.vnav .vico{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:11.5px;font-weight:900;color:#0b0f14}
+.vnav.na .vico{background:#03c75a;color:#fff}
+.vnav.ka .vico{background:#fee500;color:#3c1e1e}
+.vnav.tm .vico{background:#1a6dff;color:#fff}
+.vnav .vlab{font-size:13px;font-weight:900}
+.vnav .vsub2{font-size:10px;font-weight:800;color:var(--tx3)}
+.vnav .arw2{margin-left:auto;color:var(--tx3);font-weight:900}
 .nvnote{font-size:10.5px;color:var(--tx3);line-height:1.5;margin:11px 2px 0}
 .nvnote.wr{color:var(--amber);font-weight:800}
 
@@ -2065,8 +2073,8 @@ footer .vcnt{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:800;col
   font-variant-numeric:tabular-nums;white-space:nowrap}
 footer .vcnt b{color:var(--tx2);font-weight:900}
 footer .vcnt[hidden]{display:none}
-/* 3) 🎮 게임 허브 */
-.gsheet{max-height:92dvh}
+/* 3) 🎮 게임 허브 — 2026-12-05 화면 위끝까지 가득 차게(100dvh) */
+.gsheet{max-height:100dvh}
 .ghubLede{margin:0 0 8px;font-size:11px;color:var(--tx2);font-weight:700;line-height:1.5;word-break:keep-all}
 .gamehub{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px}
 .gamehub button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 11px;border-radius:12px;
@@ -2384,16 +2392,16 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .tbrotout .note b{color:var(--tx)}
 .tbcopy{width:100%;height:36px;border-radius:10px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.13);
   color:#ffe6a8;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;margin:0 0 6px}
-/* ---- 게임 모달: 모바일 높이 확대 · 팀전 배지 ---- */
-.gsheet{height:88dvh;max-height:88dvh;display:flex;flex-direction:column}
+/* ---- 게임 모달: 화면 위끝까지 가득 채우기(100dvh · 모서리 둥글기 0) · 팀전 배지 ---- */
+.gsheet{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;display:flex;flex-direction:column}
 .gsheet>#gamePane{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .gsheet .ghubLede{flex:0 0 auto}
 .gsheet .pnote{flex:0 0 auto}
 .gtitlewrap{display:flex;align-items:center;gap:6px;padding-right:40px}
 .gteamtag{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,209,102,.5);
   background:rgba(255,209,102,.15);color:#ffe6a8;white-space:nowrap;line-height:1.5}
-@media (max-width:600px){.gsheet{height:90dvh;max-height:90dvh}}
-@media (min-width:601px){.gsheet{height:88dvh;max-height:88dvh}}
+@media (max-width:600px){.gsheet{height:100vh;height:100dvh;max-height:100dvh}}
+@media (min-width:601px){.gsheet{height:100vh;height:100dvh;max-height:100dvh}}
 
 /* ================= 2026-12-01 2차 수정 =================
    ① ▶ 경기 영상 보기 · 📊 경기 기록 보기 규격 통일 — 높이·패딩·글씨·최소 폭·줄바꿈 없음이 모두 같습니다.
@@ -2571,13 +2579,21 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .rcell .rrole{font-size:clamp(6.5px,1.8vw,8px);padding:0 2px}
 .rcell .rfnd{display:inline-block;font-style:normal;font-size:clamp(6.5px,1.8vw,8px);font-weight:900;color:#20140a;
   background:linear-gradient(96deg,#ffd166,#ffb347);border-radius:3px;padding:0 2px;margin-left:2px;vertical-align:middle}
-/* ⑦-1 꽉차게 — 이름 칸을 넓히기 위해 드래그 핸들을 숨기고 출전/휴식 알약을 모서리 오버레이로 */
-#mpScreen.pg-full .pgrow{position:relative}
-#mpScreen.pg-full .pgrow .pgdrag{display:none}
-#mpScreen.pg-full .pgrow .pgpill{position:absolute;right:1px;bottom:1px;z-index:2;opacity:.92;
-  width:auto;min-width:0;padding:0 2px;font-size:calc(var(--pg-fs-meta)*.8);line-height:1.05;
-  background:rgba(10,16,28,.55);border-radius:4px}
-#mpScreen.pg-full .pgrow .pgnmw{flex:1 1 100%;padding:0 1px}
+/* ⑦-1 꽉차게 — 리버스 #pg 와 같은 배치(2026-12-05): 왼쪽 홈통에 ⠿ 핸들(절대 위치),
+   이름은 가운데, 출전/휴식 알약은 오른쪽에 **고정 폭 칸**으로 나란히 둡니다.
+   알약을 모서리에 겹쳐 얹지 않으므로 이름과 `출전0`/`휴식0` 배지가 겹치지 않고,
+   이름 칸 폭은 알약 폭만큼만 비워 둡니다(5명·6명 팀 모두 동일). */
+#mpScreen.pg-full .pgrow{position:relative;gap:.2em;padding:0 .3em 0 calc(.3em + 7px)}
+#mpScreen.pg-full .pgrow .pgdrag{position:absolute;left:1px;top:50%;transform:translateY(-50%);width:7px;
+  text-align:center;font-size:calc(var(--pg-fs-meta)*.95);letter-spacing:-1px;padding:0;z-index:1;overflow:hidden}
+#mpScreen.pg-full .pgrow[data-att="in"] .pgdrag,#mpScreen.pg-full .pgrow[data-att="out"] .pgdrag{visibility:hidden}
+#mpScreen.pg-full .pgrow .pgnmw{flex:1 1 auto;min-width:0;padding:0 1px}
+#mpScreen.pg-full .pgrow .pgpill{position:static;width:clamp(26px,calc(var(--pg-fs-meta)*2.9),32px);min-width:0;
+  padding:1px 0;font-size:clamp(7.5px,calc(var(--pg-fs-meta)*.95),9px);overflow:hidden;
+  line-height:1.06;max-height:100%;opacity:1;background:transparent;border-radius:5px}
+#mpScreen.pg-full .pgrow .pgpill.one{width:clamp(24px,calc(var(--pg-fs-meta)*2.7),30px);min-width:0}
+#mpScreen.pg-full.pg-tab .pgrow .pgpill{width:clamp(28px,calc(var(--pg-fs-meta)*3.1),34px);padding:2px 1px;font-size:clamp(8px,calc(var(--pg-fs-meta)*1.0),9.5px)}
+#mpScreen.pg-full.pg-tab .pgrow .pgpill.one{width:clamp(26px,calc(var(--pg-fs-meta)*2.9),32px)}
 /* ⑧ 정회원 최초 가입일 · 원년멤버 */
 .prow .pk.join{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.4);color:#ffe6a8}
 .mbadge.fnd{background:linear-gradient(96deg,rgba(255,209,102,.22),rgba(255,179,71,.14));
@@ -2714,6 +2730,13 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .potmWin .cnt{flex:0 0 auto;font-size:8.5px;font-weight:900;color:#241a05;background:linear-gradient(96deg,#ffd166,#ffb347);
   border-radius:999px;padding:3px 7px;white-space:nowrap;line-height:1.1}
 .potmRows{display:flex;flex-direction:column;gap:1px;margin-top:2px}
+/* 산정 기준 한 줄 — 헤더 아래 */
+.potmFormula{font-size:8.5px;font-weight:800;color:var(--tx3);margin:2px 0 1px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.potmFormula b{color:#ffe6a8;font-weight:900}
+/* 항목별 반영 점수(예: 37.5+18.6+14.2) — 이름과 종합 점수 사이 작고 흐린 보조 수치 */
+.potmParts{font-size:8.5px;font-weight:700;color:var(--tx3);opacity:.9;font-variant-numeric:tabular-nums;
+  white-space:nowrap;letter-spacing:-.03em;text-align:right}
 .potmR{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:5px;align-items:center;font-size:10px;color:var(--tx2);font-weight:800}
 .potmR .r{font-size:9px;font-weight:900;color:var(--tx3);text-align:center}
 .potmR .nmv{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2777,7 +2800,9 @@ details.qbreak .qbwrap{padding:0 9px 8px}
   color:rgba(255,209,102,.07);letter-spacing:-.02em;pointer-events:none}
 .potm1:active{transform:scale(.995)}
 .potm1 .p1top{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;color:var(--gold);letter-spacing:.02em}
-.potm1 .p1top .sc{margin-left:auto;color:var(--tx2);letter-spacing:0;font-variant-numeric:tabular-nums}
+.potm1 .p1top .sc{margin-left:5px;color:var(--tx2);letter-spacing:0;font-variant-numeric:tabular-nums}
+.potm1 .p1top .parts{margin-left:auto;font-size:8px;font-weight:800;color:var(--tx3);opacity:.9;
+  font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em}
 .potm1 .p1main{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
 .potm1 .p1num{font-size:30px;line-height:.84;font-weight:900;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums}
 .potm1 .p1nm{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
@@ -2786,12 +2811,17 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .potm1 .p1st b{color:var(--tx)}
 .potm1 .p1hint{display:inline-block;margin-top:4px;font-size:8.5px;font-weight:900;color:#20140a;
   background:linear-gradient(96deg,#ffd166,#ffb347);border-radius:999px;padding:2px 7px;line-height:1.2}
-.potmrow{display:grid;grid-template-columns:18px minmax(0,1fr) 40px;gap:5px;align-items:center;width:100%;
+.potmrow{display:grid;grid-template-columns:18px minmax(0,1fr) auto 40px;
+  grid-template-areas:"rk nm parts sc" "rk st st sc";column-gap:4px;row-gap:0;align-items:center;width:100%;
   padding:3px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;
   color:inherit;text-align:left;cursor:pointer;font-family:inherit;touch-action:manipulation}
 .potmrow:last-child{border-bottom:0}
 .potmrow:active{background:rgba(255,255,255,.04)}
-.potmrow .rk{font-size:11px;font-weight:900;color:var(--tx3);text-align:center}
+.potmrow .rk{grid-area:rk;font-size:11px;font-weight:900;color:var(--tx3);text-align:center}
+.potmrow .nn{grid-area:nm}
+.potmrow .nm2{grid-area:st}
+.potmrow .potmParts{grid-area:parts}
+.potmrow .psc{grid-area:sc;align-self:center}
 .potmrow .rk.s2{color:#dfe7f2} .potmrow .rk.s3{color:#e0a273}
 .potmrow .nn{display:block;font-size:12px;font-weight:800;line-height:1.1}
 .potmrow .nm2{display:block;font-size:8.5px;color:var(--tx3);margin-top:0;font-variant-numeric:tabular-nums;
@@ -2805,7 +2835,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .potmAllBtn span{color:var(--tx3);font-weight:800}
 .potmAllList{margin-top:3px;border-top:1px dashed rgba(255,209,102,.25);padding-top:2px;
   max-height:250px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.potmAllRow{display:grid;grid-template-columns:20px minmax(0,1fr) 42px;gap:5px;align-items:center;
+.potmAllRow{display:grid;grid-template-columns:20px minmax(0,1fr) auto 42px;gap:4px;align-items:center;
   padding:2px;border-bottom:1px solid rgba(255,255,255,.04);font-size:10px}
 .potmAllRow .ar{font-size:9.5px;color:var(--tx3);font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
 .potmAllRow .an{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;color:var(--tx2)}
@@ -3474,36 +3504,34 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 
 <div class="modal" id="navModal" hidden>
   <div class="bd" data-navclose></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="navTitle">
+  <div class="sheet vsheet" role="dialog" aria-modal="true" aria-labelledby="navTitle">
     <div class="grab"></div>
     <button class="x" data-navclose aria-label="닫기">✕</button>
-    <div class="nvhead">
-      <h2 id="navTitle">구장 길찾기</h2>
-      <div class="nvsub">매주 일요일 · 스텝백</div>
+    <h3 class="vname" id="navTitle">🏀 시흥 SH스포츠센터</h3>
+    <p class="vsub">매주 일요일 · 스텝백</p>
+    <div class="vaddr">
+      <span class="vtxt" id="navAddr">경기도 시흥시 대야동 500-2</span>
+      <button type="button" class="vcopy" id="addrCopy">주소 복사</button>
     </div>
-    <div class="nvgym">
-      <div class="gname">시흥 SH스포츠센터</div>
-      <div class="gaddr">경기도 시흥시 대야동 500-2</div>
-      <button type="button" class="copyaddr" id="addrCopy">주소 복사</button>
-      <div class="addrstat" id="addrStat" role="status" aria-live="polite"></div>
-    </div>
-    <div class="navpick" id="navPick" role="group" aria-label="지도·내비 앱 선택">
-      <button type="button" data-nav="naver"
+    <p class="vstat" id="addrStat" role="status" aria-live="polite"></p>
+    <p class="vhint">길찾기 앱 선택</p>
+    <div class="vnavs" id="navPick" role="group" aria-label="지도·내비 앱 선택">
+      <button type="button" class="vnav na" data-nav="naver"
         data-app="nmap://route/car?dlat=37.4418653&amp;dlng=126.7873274&amp;dname=%EC%8B%9C%ED%9D%A5%20SH%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%84%BC%ED%84%B0&amp;appname=stepback-basketball"
         data-web="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%8C%80%EC%95%BC%EB%8F%99%20500-2"
         data-webnote="네이버지도 앱이 없어 웹 지도로 열었습니다.">
-        <span class="nvico" aria-hidden="true">N</span><span class="nvt">네이버지도</span><span class="nvd">길찾기</span></button>
-      <button type="button" data-nav="kakao"
+        <span class="vico" aria-hidden="true">N</span><span class="vlab">네이버지도</span><span class="vsub2">길찾기</span><span class="arw2" aria-hidden="true">→</span></button>
+      <button type="button" class="vnav ka" data-nav="kakao"
         data-app="kakaomap://route?ep=37.4418653,126.7873274&amp;by=CAR"
         data-web="https://map.kakao.com/link/to/%EC%8B%9C%ED%9D%A5%20SH%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%84%BC%ED%84%B0,37.4418653,126.7873274"
         data-webnote="카카오맵 앱이 없어 웹 지도로 열었습니다.">
-        <span class="nvico" aria-hidden="true">K</span><span class="nvt">카카오맵</span><span class="nvd">길찾기</span></button>
-      <button type="button" data-nav="tmap"
+        <span class="vico" aria-hidden="true">K</span><span class="vlab">카카오맵</span><span class="vsub2">길찾기</span><span class="arw2" aria-hidden="true">→</span></button>
+      <button type="button" class="vnav tm" data-nav="tmap"
         data-app="tmap://route?goalname=%EC%8B%9C%ED%9D%A5%20SH%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%84%BC%ED%84%B0&amp;goalx=126.7873274&amp;goaly=37.4418653"
         data-store="https://play.google.com/store/apps/details?id=com.skt.tmap.ku"
         data-ios-store="https://apps.apple.com/kr/app/tmap/id431589174"
         data-note="티맵 앱이 필요합니다. 설치 후 다시 눌러 주세요.">
-        <span class="nvico" aria-hidden="true">T</span><span class="nvt">티맵</span><span class="nvd">내비게이션</span></button>
+        <span class="vico" aria-hidden="true">T</span><span class="vlab">티맵</span><span class="vsub2">TMAP</span><span class="arw2" aria-hidden="true">→</span></button>
     </div>
     <p class="nvnote" id="navNote">앱이 설치되어 있으면 앱으로, 없으면 웹 지도로 열립니다. (티맵은 앱 설치 필요)</p>
   </div>
@@ -5085,7 +5113,7 @@ function openNav() {
   const m = $('#navModal');
   if (!m) return;
   setNavNote('');
-  const st = $('#addrStat'); if (st) { st.textContent = ''; st.className = 'addrstat'; }
+  const st = $('#addrStat'); if (st) { st.textContent = ''; st.className = 'vstat'; }
   lastNavFocus = document.activeElement;
   m.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -5103,6 +5131,15 @@ function closeNav() {
    새 기록은 맨 위에 { date:'YYYY-MM-DD', tag:'기록', items:['46주차(11/29) 경기 결과·승률·개인 스탯 반영'] }
    형태로 추가하면 팝업에 날짜순(최신순)으로 그대로 나타납니다. */
 const CHANGELOG = [
+  { date: '2026-12-05', tag: '기능', items: [
+    '<b>🏀 경기 진행 — 리버스 양식으로 통일</b> — 명단 칸을 <b>⠿ 핸들 · 이름 · 출전/휴식 알약 고정 칸</b>으로 나눠 이름과 <b>`출전0`/`휴식0`</b> 배지가 <b>겹치지 않게</b> 했고(크게·꽉차게 · 5명/6명 공통), 폰에서도 <b>이름 칸을 잡아 순서를 바꾸는 터치 드래그</b>가 되도록 드래그 처리를 리버스와 같게 맞췄습니다(기본 화면·전체화면)',
+    '<b>📝 매치 프리뷰</b> — <b>12/06(일) 3파전</b> 프리뷰를 등록했습니다(형광 5 · 레드 5 · 블랙 5). 레드는 한 명의 수치를 빼고 <b>나머지 4명 평균 53.2%</b>로 계산했고, 팀별 <b>예상 승패</b>도 함께 표시합니다',
+    '<b>🌟 이달의 선수(POTM)</b> — 카드 위에 <b>산정 기준</b>을 한 줄로 넣고, 1위 카드·2·3위·전체 순위에 <b>항목별 반영 점수</b>(예: `42.4+18.6+14.2`)를 작게 표시합니다',
+    '<b>🧭 구장 길찾기</b> — 로고를 누르면 열리는 창을 리버스와 같은 모양(<b>🏀 시흥 SH스포츠센터 · 주소 왼쪽 + 주소 복사 오른쪽 · 길찾기 앱 선택 · 컴팩트 행</b>)으로 바꿨습니다',
+    '<b>🏀 작전판</b> — 누를 때 자동 전체화면으로 들어가지 않고 <b>일반 화면으로 바로</b> 열립니다(전체화면은 상단 ⛶ 버튼)',
+    '<b>🗓 출석부</b> — 부상으로 빠진 정회원은 <b>경기 결과지에 다시 나오기 전까지</b> 자동 <b>`부`(부상)</b>로 표시합니다 — 12/06 경기부터 한 명이 추가됩니다',
+    '<b>🎮 미니게임</b> — 창을 <b>화면 위끝까지</b> 가득 채우고(100dvh · 모서리 둥글기 0) 버튼을 슬림하게 줄였습니다',
+  ] },
   { date: '2026-12-04', tag: '기능', items: [
     '<b>📱 경기 진행 명단 터치 드래그</b> — 명단 행에 <b>터치 스크롤·길게 누르기 메뉴 차단</b>(`touch-action:none` · `-webkit-touch-callout:none`)을 넣어 폰에서도 이름 칸을 잡아 순서를 바꿀 수 있습니다',
     '<b>⚖️ 팀구성 결과 칩 드래그</b> — 결과 카드의 선수 칩에 <b>텍스트 선택·길게 누르기 메뉴 차단</b>을 넣어, 누르거나 끌 때 브라우저 <b>복사·모두 선택·웹 검색</b> 메뉴가 뜨지 않고 바로 드래그·맞교환이 됩니다',
@@ -5327,13 +5364,13 @@ function setNavNote(t, wr) {
   el.className = 'nvnote' + (wr ? ' wr' : '');
 }
 function copyGymAddr() {
-  const el = $('#navModal .nvgym .gaddr');
+  const el = $('#navModal .vaddr .vtxt');
   const addr = el ? el.textContent.trim() : '';
   const st = $('#addrStat');
   if (!addr) return;
   copyText(addr).then(ok => {
     if (!st) return;
-    st.className = 'addrstat' + (ok ? '' : ' wr');
+    st.className = 'vstat' + (ok ? '' : ' wr');
     st.textContent = ok ? '주소가 복사되었습니다.' : '자동 복사가 막혔습니다. 주소를 길게 눌러 직접 복사해 주세요.';
   });
 }
@@ -7112,10 +7149,22 @@ function potmStatLine(r, hasMvp) {
     + (hasMvp ? ` · MVP지수 ${r.mvp == null ? '—' : Math.round(clamp100(r.mvp * 100))}` : '')
     + ` · ${r.games}경기`;
 }
+/* 종합 점수 합산 내역 — 산정식에 실제로 들어간 항목별 점수를 `37.5+18.6+14.2` 로 표시 */
+function potmPartsOf(r, hasMvp) {
+  const dv = 0.3 * r.dscore;
+  if (!hasMvp) return [(0.6 * r.rate).toFixed(1), (0.4 * r.dscore).toFixed(1)].join('+');
+  const mv = 0.2 * (r.mvp == null ? 50 : clamp100(r.mvp * 100));
+  return [(0.5 * r.rate).toFixed(1), dv.toFixed(1), mv.toFixed(1)].join('+');
+}
+function potmFormulaText(hasMvp, gate) {
+  return (hasMvp ? '<b>승률 50%</b>+<b>평균 득실 30%</b>+<b>MVP 20%</b>' : '<b>승률 60%</b>+<b>평균 득실 40%</b>')
+    + ' · 출전 ' + gate + '경기↑(최다 출전의 50%)';
+}
 function renderPotm() {
   const box = $('#potmBody'); if (!box) return;
   if (!POTM_MONTH) { box.innerHTML = '<div class="potmEmpty">이 달 출전 기록이 없습니다.</div>'; return; }
-  const { rows, all, gate, hasMvp } = potmTop(POTM_MONTH);
+  const PT = potmTop(POTM_MONTH);
+  const { rows, all, gate, hasMvp, maxG } = PT;
   if (!rows.length) {
     box.innerHTML = '<div class="potmEmpty">' + potmMonthLabel(POTM_MONTH) + '에는 표본(' + gate + '경기)을 채운 정회원이 없습니다.</div>';
   } else {
@@ -7123,18 +7172,22 @@ function renderPotm() {
     const pf = effProfile(t.name) || {};
     const meta = [pf.position, pf.height ? pf.height + 'cm' : ''].filter(Boolean).join(' · ');
     box.innerHTML = `<button type="button" class="potm1" data-potm="${esc(t.name)}" aria-label="${esc(t.name)} 이달의 선수 1위 — NBA 2K 카드 열기">
-        <span class="p1top">🥇 POTM 1위<span class="sc">종합 ${t.score.toFixed(1)}</span></span>
+        <span class="p1top">🥇 POTM 1위<span class="parts" title="종합 점수 합산: ${potmPartsOf(t, hasMvp)}">${potmPartsOf(t, hasMvp)}</span><span class="sc">종합 ${t.score.toFixed(1)}</span></span>
         <span class="p1main">${pf.number ? `<span class="p1num">${esc(String(pf.number))}</span>` : ''}<span>
           <span class="p1nm">${esc(t.name)}</span><span class="p1meta">${esc(meta || '정회원')}</span></span></span>
         <span class="p1st">${potmStatLine(t, hasMvp)}</span>
         <span class="p1hint">탭해서 NBA 2K 스타일 카드 보기 →</span></button>
       ${rest.map((r, i) => `<button type="button" class="potmrow" data-potm="${esc(r.name)}" aria-label="${esc(r.name)} ${i + 2}위 — 개인 카드 열기">
         <span class="rk s${i + 2}">${i + 2}</span>
-        <span><span class="nn">${esc(r.name)}</span><span class="nm2">${potmStatLine(r, hasMvp)}</span></span>
+        <span class="nn">${esc(r.name)}</span>
+        <span class="nm2">${potmStatLine(r, hasMvp)}</span>
+        <span class="potmParts" title="종합 점수 합산: ${potmPartsOf(r, hasMvp)}">${potmPartsOf(r, hasMvp)}</span>
         <span class="psc">${r.score.toFixed(1)}</span></button>`).join('')}`;
   }
+  const fml = $('#potmFormula');
+  if (fml) fml.innerHTML = potmFormulaText(hasMvp, gate);
   const hint = $('#potmHint');
-  if (hint) hint.innerHTML = potmMonthLabel(POTM_MONTH) + ' 정회원 중 <b>최다 출전(' + potmTop(POTM_MONTH).maxG + '경기)의 절반 이상 · 최소 2경기</b> 출전자(' + rows.length + '명) 대상.'
+  if (hint) hint.innerHTML = potmMonthLabel(POTM_MONTH) + ' 정회원 중 <b>최다 출전(' + maxG + '경기)의 절반 이상 · 최소 2경기</b> 출전자(' + rows.length + '명) 대상.'
     + ' <b>' + (hasMvp ? '승률 50% + 평균 득실차 30% + MVP지수 20%' : '승률 60% + 평균 득실차 40%') + '</b> 종합 순 — 득실차는 -20~+20점을 0~100으로 환산하고 동점은 출전 → 승률 → 평균 득실차 → 이름순입니다.'
     + (hasMvp ? ' MVP지수는 주차별 스케일을 없앤 상대 순위(0~100)입니다.' : '');
   const allBtn = $('#potmAllBtn');
@@ -7149,6 +7202,7 @@ function renderPotm() {
       list.innerHTML = all.map((r, i) => `<div class="potmAllRow${r.eligible ? '' : ' cut'}">
         <span class="ar">${i + 1}</span>
         <span class="an">${esc(r.name)}${r.eligible ? '' : ' <i>출전 ' + r.games + '경기</i>'}</span>
+        <span class="potmParts" title="종합 점수 합산: ${potmPartsOf(r, hasMvp)}">${potmPartsOf(r, hasMvp)}</span>
         <span class="av">${r.score.toFixed(1)}</span></div>`).join('')
         + `<p class="potmAllNote">출전 부족(<b>${gate}경기</b> 미만) 인원은 순위만 참고하고 수상 대상에서는 빠집니다.</p>`;
     }
@@ -7168,6 +7222,7 @@ function renderHlCards(H) {
     potm = `<div class="hlcard potm">
       <div class="potmHd"><span class="n">🌟 이달의 선수 (POTM)</span>
         <select id="potmMonth" aria-label="이달의 선수 월 선택">${sel}</select></div>
+      <div class="potmFormula" id="potmFormula"></div>
       <div class="potmBody" id="potmBody"></div>
       <p class="potmHint" id="potmHint"></p>
       <button type="button" class="potmAllBtn" id="potmAllBtn" aria-expanded="${POTM_ALL ? 'true' : 'false'}" aria-controls="potmAllList">전체 순위 보기 ▾</button>
@@ -8235,7 +8290,7 @@ function mpPvCardHtml(o) {
         .filter(function (v) { return v != null; });
       const rate = t.rate == null
         ? (rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null) : Number(t.rate);
-      return { name: t.team, players: names.map(function (n) {
+      return { name: t.team, expected: t.expected || '', players: names.map(function (n) {
         const f = mpCanonFakeRate(pv, n);
         return { name: n, kind: f != null ? 'fake' : mpKindOf(n), fakeRate: f };
       }), rate: rate };
@@ -8244,7 +8299,7 @@ function mpPvCardHtml(o) {
     const rates = mpTeamRates(p);
     teams = p.tOrder.map(function (slot) {
       const t = p.teams[slot];
-      return { name: t.name, players: t.players.slice(), rate: rates[slot].rate };
+      return { name: t.name, expected: '', players: t.players.slice(), rate: rates[slot].rate };
     });
   }
   const ranked = teams.slice().sort(function (a, b) {
@@ -8269,7 +8324,8 @@ function mpPvCardHtml(o) {
       : '<span class="chip mpn">명단 없음</span>';
     return '<div class="pvteam mpT" style="--tone:' + (MP_CARD_TONE[t.name] || 'var(--line2)') + '">'
       + '<div class="hrow"><span class="dot ' + dotCls(t.name) + '"></span>' + esc(t.name)
-      + '<span class="avg">예상 ' + t.pos + '위 · 평균 ' + (t.rate == null ? '–' : pct(t.rate) + '%') + '</span></div>'
+      + '<span class="avg">예상 ' + t.pos + '위 · 평균 ' + (t.rate == null ? '–' : pct(t.rate) + '%') + '</span>'
+      + (t.expected ? '<span class="mpexp">' + esc(t.expected) + '</span>' : '') + '</div>'
       + '<div class="roster">' + pls + '</div></div>';
   }).join('');
   const go = canon
@@ -8278,6 +8334,7 @@ function mpPvCardHtml(o) {
   const ed = canon
     ? '<button type="button" class="mpedit" data-mpcanon="edit:' + esc(date) + '">✏️ 수정하기</button>'
     : '<button type="button" class="mpedit" data-mpedit="1">✏️ 매치 프리뷰 수정하기</button>';
+  const cond = canon ? (pv && pv.note ? String(pv.note) : '') : '';
   return '<div class="pvcard pvcard-mp"' + (canon ? ' data-canon="1"' : ' id="mpCard"') + '>'
     + '<div class="pvhead"><span class="pvbadge">' + (canon ? '🔮 정본 매치 프리뷰' : '📝 등록 매치 프리뷰')
     + ' · ' + esc(date) + ' (' + wd(date) + ') · ' + type + '</span>'
@@ -8285,6 +8342,7 @@ function mpPvCardHtml(o) {
     + '<div class="pvsub">' + esc(o.venue || '시흥 SH스포츠센터') + ' · ' + (two ? '2파전' : '3파전(팀당 2경기)')
     + ' · ' + total + '명 · 예상 1위 <b>' + (win ? esc(win.name) : '–') + '</b>'
     + (win && win.rate != null ? ' (평균 ' + pct(win.rate) + '%)' : '') + '</div>'
+    + (cond ? '<p class="mpnote">' + esc(cond) + '</p>' : '')
     + rows
     + '<div class="mpbtns">' + go + ed + '</div>'
     + '</div>';
@@ -8882,7 +8940,7 @@ function mpRosterCol(p, slot) {
     const pick = on ? (p.type === '3' ? ((p.restNo[slot] || {})[n] || 0) : i + 1) : 0;
     const bt = mpBadgeText(n, pl.kind);
     const atv = (p.att[slot] || {})[n] || '';
-    return '<div class="pgrow" data-prow="' + slot + '|' + esc(n) + '"' + (atv ? ' data-att="' + atv + '"' : '')
+    return '<div class="pgrow" data-prow="' + slot + '|' + esc(n) + '" data-row-team="' + esc(t.name) + '" data-row-name="' + esc(n) + '"' + (atv ? ' data-att="' + atv + '"' : '')
       + ' title="' + esc(n) + (atv === 'in' ? ' · 출석' : atv === 'out' ? ' · 불참' : '') + ' — 짧게 탭: 출석 → 불참 → 기본">'
       + '<span class="pgdrag" data-dragp="' + slot + '|' + esc(n) + '" role="button" aria-label="명단 순서 드래그">⠿</span>'
       + '<span class="attb" aria-hidden="true"></span>'
@@ -9788,6 +9846,7 @@ function mpInit() {
 
 /* ---------- 드래그(터치·포인터) ---------- */
 function mpDragDown(e) {
+  if (e.button != null && e.button > 0) return;
   if (e.target.closest('button')) return;
   /* 명단은 왼쪽 ⠿ 핸들뿐 아니라 이름 칸(.pgrow) 어디를 잡고 끌어도 순서가 바뀝니다 — `0회` 버튼만 제외 */
   const h = e.target.closest('[data-dragg],[data-dragq],[data-dragp]') || e.target.closest('#mpBody .pgrow[data-prow]');
@@ -9810,19 +9869,22 @@ function mpDragDown(e) {
     kind = 'p';
     const v = (h.getAttribute('data-dragp') || h.getAttribute('data-prow')).split('|');
     slot = Number(v[0]);
-    const ul = h.closest('.pgrows');
-    $$('[data-prow]', ul).forEach(function (li, i) {
+    const row = h.closest('.pgrow') || h;
+    const ul = row.parentNode;
+    $$('.pgrow[data-prow]', ul).forEach(function (li, i) {
       rects.push({ el: li, idx: i, r: li.getBoundingClientRect() });
-      if (li.getAttribute('data-prow') === v[0] + '|' + v[1]) from = i;
+      if ((li.getAttribute('data-prow') || '') === v[0] + '|' + v[1]) from = i;
     });
+    if (!rects.length) return;
   }
   MPDG = { kind: kind, axis: axis, slot: slot, from: from, target: from, moved: false, x: e.clientX, y: e.clientY, rects: rects,
     el: kind === 'p' ? (h.closest('.pgrow') || h) : h,
     tap: (kind === 'p' && !h.hasAttribute('data-dragp') && !h.hasAttribute('data-dragg') && !h.hasAttribute('data-dragq')),
     name: kind === 'p' ? String((h.getAttribute('data-dragp') || h.getAttribute('data-prow') || '')).split('|')[1] : '',
     t0: Date.now(), ghost: null };
+  /* 리버스 #pg 와 같게 — pointerdown 에서 preventDefault() 를 부르지 않고 포인터 캡처로만 잡습니다.
+     (예전에는 preventDefault 가 실기기 터치에서 이어지는 pointermove 를 끊어 드래그가 먹히지 않았습니다) */
   try { h.setPointerCapture && h.setPointerCapture(e.pointerId); } catch (err) { }
-  e.preventDefault();
 }
 /* 집어 올림 — 손가락을 따라오는 고스트(살짝 확대·진한 그림자·강조 테두리) + 원래 자리는 점선 빈칸 + 햅틱 */
 function mpGhostMake(el, e) {
@@ -10570,7 +10632,7 @@ function tbOpen() {
   tbToks();
   tbSync();
   tbFit();
-  mpFsAuto(el);
+  /* 2026-12-05 — 작전판은 리버스처럼 일반 오버레이로 바로 열고, 전체화면은 상단 ⛶ 버튼에서만(자동 전체화면 호출 제거) */
 }
 function tbClose() {
   const el = $('#tbScreen');

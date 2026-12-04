@@ -301,7 +301,7 @@ ATT_STATUS = [
 ]
 # 부상 자동 표시 — {이름: 시작일}. 시작일 주차부터 "경기 결과에 출전 기록이 다시 나타나기 전까지"
 # 자동으로 '부'(부상)로 표시하고 합계에서도 '부'로 셉니다. 다시 출전한 주차부터는 원래대로 돌아갑니다.
-ATT_INJ_FROM = {"정돈욱": "2026-11-29"}
+ATT_INJ_FROM = {"정돈욱": "2026-11-29", "김준성": "2026-12-06"}
 # 해당 주차만 '-' 로 표시(합계 미산입) — 예: 새로 합류한 회원의 첫 주차
 ATT_NONE = {"권태인": "2026-11-29"}
 ATT_OVERRIDE = {}
@@ -502,7 +502,7 @@ def parse_previews(text):
             continue
         date, wtype = dm.group(1), dm.group(2)
         written, expected, note, teams = None, None, "", []
-        fakes = {}
+        fakes, exp_teams = {}, {}
         mode = None
         for ln in body.splitlines():
             s = ln.strip()
@@ -518,6 +518,9 @@ def parse_previews(text):
                 mode = None
             elif "**팀별 예상**" in s:
                 mode = "teams"
+            elif "**예상 승패**" in s:
+                # 선택 값 — 팀별 예상 전적 한 줄: `- 레드 2승 0패 또는 1승 1패`
+                mode = "exp"
             elif "**가상**" in s or "**게스트(첫출전)**" in s:
                 seg = re.split(r"[:：]", s, 1)[1] if re.search(r"[:：]", s) else ""
                 for tok in re.split(r"[,·]", seg):
@@ -533,9 +536,15 @@ def parse_previews(text):
                 if mt:
                     players = [p.strip() for p in re.split(r"[,·]", mt.group(3)) if p.strip()]
                     teams.append(dict(team=mt.group(1).strip(), rate=float(mt.group(2)), players=players))
+            elif mode == "exp" and re.match(r"^[-*]\s+", s):
+                me = re.match(r"^[-*]\s*(\S+)\s+(.+?)\s*$", s)
+                if me:
+                    exp_teams[me.group(1).strip()] = me.group(2).strip()
         teams.sort(key=lambda t: -t["rate"])
         if not teams:
             continue
+        for t in teams:
+            t["expected"] = exp_teams.get(t["team"], "")
         if not expected:
             expected = dict(team=teams[0]["team"], rate=teams[0]["rate"])
         out[date] = dict(date=date, type=wtype, written=written, expected=expected,
