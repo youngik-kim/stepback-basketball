@@ -1444,8 +1444,9 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 /* 집어 올린 원래 자리 — 졸인 점선 빈칸 */
 .mpdragon{opacity:.3;outline:2px dashed var(--pg-acc);outline-offset:-3px;background:transparent!important}
 .mpdragon *{visibility:hidden}
-/* 손가락을 따라오는 고스트 — 살짝 확대 + 진한 그림자 + 강조 테두리 */
-.mpghost{position:fixed;z-index:9990;pointer-events:none;margin:0;left:0;top:0;
+/* 손가락을 따라오는 고스트 — 살짝 확대 + 진한 그림자 + 강조 테두리.
+   #mpScreen.pg-full .pgrow 가 position:relative 를 걸므로 특이성을 높여 fixed 를 보장합니다 */
+.mpghost,#mpScreen.pg-full .pgrow.mpghost{position:fixed;z-index:9990;pointer-events:none;margin:0;left:0;top:0;
   transform:translate(-50%,-50%) scale(1.05);transform-origin:center;
   border-radius:9px;background:var(--pg-card2);border:2px solid var(--pg-acc);
   box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 0 3px rgba(255,179,71,.22);opacity:.97;overflow:hidden}
@@ -9848,8 +9849,9 @@ function mpInit() {
 function mpDragDown(e) {
   if (e.button != null && e.button > 0) return;
   if (e.target.closest('button')) return;
-  /* 명단은 왼쪽 ⠿ 핸들뿐 아니라 이름 칸(.pgrow) 어디를 잡고 끌어도 순서가 바뀝니다 — `0회` 버튼만 제외 */
-  const h = e.target.closest('[data-dragg],[data-dragq],[data-dragp]') || e.target.closest('#mpBody .pgrow[data-prow]');
+  /* 명단은 왼쪽 ⠿ 핸들뿐 아니라 이름 칸(.pgrow) 어디를 잡고 끌어도 행 전체가 잡히도록 통일합니다 */
+  const dragHandle = e.target.closest('[data-dragp]');
+  const h = e.target.closest('[data-dragg],[data-dragq]') || e.target.closest('#mpBody .pgrow[data-prow]');
   if (!h) return;
   const rects = [];
   let axis = 'y', kind = '', from = 0, slot = -1;
@@ -9867,10 +9869,9 @@ function mpDragDown(e) {
     });
   } else {
     kind = 'p';
-    const v = (h.getAttribute('data-dragp') || h.getAttribute('data-prow')).split('|');
+    const v = (h.getAttribute('data-prow') || '').split('|');
     slot = Number(v[0]);
-    const row = h.closest('.pgrow') || h;
-    const ul = row.parentNode;
+    const ul = h.parentNode;
     $$('.pgrow[data-prow]', ul).forEach(function (li, i) {
       rects.push({ el: li, idx: i, r: li.getBoundingClientRect() });
       if ((li.getAttribute('data-prow') || '') === v[0] + '|' + v[1]) from = i;
@@ -9878,9 +9879,9 @@ function mpDragDown(e) {
     if (!rects.length) return;
   }
   MPDG = { kind: kind, axis: axis, slot: slot, from: from, target: from, moved: false, x: e.clientX, y: e.clientY, rects: rects,
-    el: kind === 'p' ? (h.closest('.pgrow') || h) : h,
-    tap: (kind === 'p' && !h.hasAttribute('data-dragp') && !h.hasAttribute('data-dragg') && !h.hasAttribute('data-dragq')),
-    name: kind === 'p' ? String((h.getAttribute('data-dragp') || h.getAttribute('data-prow') || '')).split('|')[1] : '',
+    el: h, id: e.pointerId,
+    tap: (kind === 'p' && !dragHandle),
+    name: kind === 'p' ? String(h.getAttribute('data-prow') || '').split('|')[1] : '',
     t0: Date.now(), ghost: null };
   /* 리버스 #pg 와 같게 — pointerdown 에서 preventDefault() 를 부르지 않고 포인터 캡처로만 잡습니다.
      (예전에는 preventDefault 가 실기기 터치에서 이어지는 pointermove 를 끊어 드래그가 먹히지 않았습니다) */
@@ -9934,7 +9935,7 @@ function mpLand(sel, idx) {
   setTimeout(function () { el.classList.remove('mpland'); }, 200);
 }
 function mpDragMove(e) {
-  if (!MPDG) return;
+  if (!MPDG || (MPDG.id != null && e.pointerId !== MPDG.id)) return;
   if (!MPDG.moved && Math.abs(e.clientY - MPDG.y) + Math.abs(e.clientX - MPDG.x) < 7) return;
   if (!MPDG.moved) { MPDG.moved = true; mpDragLift(MPDG, e); }
   if (MPDG.ghost) { MPDG.ghost.style.left = e.clientX + 'px'; MPDG.ghost.style.top = e.clientY + 'px'; }
@@ -9951,8 +9952,8 @@ function mpDragMove(e) {
     MPDG.rects.forEach(function (it) { it.el.classList.toggle('mpdropt', it.idx === target && it.idx !== MPDG.from); });
   }
 }
-function mpDragUp() {
-  if (!MPDG) return;
+function mpDragUp(e) {
+  if (!MPDG || (e && MPDG.id != null && e.pointerId != null && e.pointerId !== MPDG.id)) return;
   const d = MPDG;
   MPDG = null;
   /* 짧게 탭(끝기 없음) = 명단 이름 영역이면 출석 3단계 토글 — 쉬는 순서 지정 중에는 번호 지정이 우선 */
