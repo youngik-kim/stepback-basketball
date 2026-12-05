@@ -1051,10 +1051,12 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pvacts button.go{border-color:rgba(51,224,196,.6);
   background:linear-gradient(120deg,rgba(51,224,196,.88),rgba(140,240,216,.88));color:#04120f}
 .pvacts button:active{transform:translateY(1px)}
-/* 경기 결과 카드 안 🔮 매치 프리뷰 배지 */
-.mpwbtn{margin-left:6px;height:22px;padding:0 7px;border-radius:6px;cursor:pointer;vertical-align:middle;
+/* 경기 결과 카드 안 🔮 매치 프리뷰 버튼 — ▶ 경기 영상 보기·📊 경기 기록 보기와 같은 규격(2026-12-06)
+   높이·패딩·글씨·모서리·최소 폭을 같게 두어 나란히 놓아도 크기가 어긋나지 않습니다. */
+.mpwbtn{margin-left:6px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:23px;min-width:88px;padding:0 8px;border-radius:999px;cursor:pointer;vertical-align:middle;box-sizing:border-box;
   border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.14);color:var(--gold);
-  font-family:inherit;font-size:9.5px;font-weight:900;white-space:nowrap}
+  font-family:inherit;font-size:9.5px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .mpwbtn:active{transform:translateY(1px)}
 /* ▶ 경기 영상 보기 — 회차별 유튜브 링크(data.json week.youtube) */
 .ytbtn{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 9px;border-radius:999px;
@@ -1072,6 +1074,13 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pvcard-mp .pvbadge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:-.01em;
   color:#170d04;background:linear-gradient(92deg,var(--gold),var(--amber));padding:5px 10px;border-radius:999px}
 .pvcard-mp .mpsaved{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--tx3);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+/* 예상 기준 전환 — 승률 기반 | 스탯 기반 (2026-12-06) */
+.pvcard-mp .pvseg{display:inline-flex;gap:3px;margin-top:8px;padding:2px;border-radius:999px;
+  border:1px solid rgba(255,122,24,.34);background:rgba(8,12,18,.5)}
+.pvcard-mp .pvseg button{height:24px;padding:0 11px;border-radius:999px;border:0;background:transparent;
+  color:var(--tx3);font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1}
+.pvcard-mp .pvseg button[aria-pressed="true"]{background:linear-gradient(92deg,var(--gold),var(--amber));color:#170d04}
+.pvcard-mp .pvseg button:disabled{opacity:.42;cursor:default}
 .pvcard-mp .pvsub{font-size:12px;color:var(--tx2);line-height:1.5;margin:9px 0 4px}
 .pvcard-mp .pvsub b{color:var(--tx);font-weight:900}
 .pvcard-mp .mpnote{font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:0 0 2px;word-break:keep-all}
@@ -1403,13 +1412,15 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pgrow .pgnmw,.pgrow .pgnm,.pgrow .attb{-webkit-touch-callout:none;touch-action:none}
 .pgrow.dragging{opacity:.75;border-color:var(--pg-acc);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .pgdrag{flex:0 0 auto;color:var(--pg-tx3);font-size:9px;cursor:grab;touch-action:none;padding:0;line-height:1;letter-spacing:-1px}
-/* 이름 칸 — 이름 아래 2px 에 `게스트(첫출전)` 배지. 이름 폭은 칸 전체를 씁니다 */
-.pgnmw{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-.pgnm{flex:0 0 auto;align-self:stretch;min-width:0;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* 이름 칸 — 이름은 카드 세로 정중앙 고정, `게스트(첫출전)` 배지와 쿼터 트래킹 칩은
+   흐름에서 빼서 각각 위·아래 전용 여백에 겹쳐 띄웁니다(2026-12-06).
+   → 배지가 이름을 밀어 올려 옆 열과 세로 정렬이 어긋나던 문제 해결 + 쿼터 트래킹과도 비겹침 */
+.pgnmw{position:relative;flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.pgnm{flex:0 0 auto;align-self:stretch;min-width:0;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.1}
 .pgnm .crown{margin-right:0;font-size:8.5px}
-#mpScreen .pgnk{margin-top:2px;max-width:100%;text-align:center;pointer-events:none;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
-#mpScreen .pgnk i{display:inline-block;font-style:normal;font-size:var(--pg-fs-meta,8px);font-weight:900;line-height:1.15;
+#mpScreen .pgnk{position:absolute;left:0;right:0;top:0;margin:0;max-width:100%;text-align:center;pointer-events:none;z-index:2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+#mpScreen .pgnk i{display:inline-block;font-style:normal;font-size:calc(var(--pg-fs-meta,8px)*.92);font-weight:900;line-height:1.1;
   color:var(--pg-acc);background:rgba(255,179,71,.14);border:1px solid rgba(255,179,71,.35);
   border-radius:3px;padding:0 .26em;letter-spacing:-.02em}
 #mpScreen.pg-light .pgnk i{color:#8f4c00;background:rgba(255,179,71,.24);border-color:rgba(162,91,18,.45)}
@@ -1525,6 +1536,22 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpScreen[data-attstyle="5"] .pgrow[data-att="out"] .attb::before{content:'○';display:inline-block;font-size:1.02em;color:#b3c0d0;
   background:none;box-shadow:none;padding:0;line-height:1;font-weight:900}
 #mpScreen.pg-light[data-attstyle="5"] .pgrow[data-att="out"] .attb::before{color:#6f6656}
+/* ── 출석 표시 6·7·8안 (2026-12-06) — 이름 가로 폭을 차지하지 않는 방식 ── */
+/* 6안 배경 틴트 — 출석한 칸 바탕이 은은한 초록으로 물듭니다 */
+#mpScreen[data-attstyle="6"]{--att-w:0em}
+#mpScreen[data-attstyle="6"] .pgrow[data-att="in"]{background:linear-gradient(180deg,rgba(78,227,154,.22),rgba(78,227,154,.10));border-color:rgba(78,227,154,.42)}
+#mpScreen.pg-light[data-attstyle="6"] .pgrow[data-att="in"]{background:linear-gradient(180deg,rgba(18,119,71,.16),rgba(18,119,71,.07));border-color:rgba(18,119,71,.35)}
+/* 7안 코너 리본 — 왼쪽 위 모서리에 작은 초록 삼각 마크 */
+#mpScreen[data-attstyle="7"]{--att-w:0em}
+#mpScreen[data-attstyle="7"] .pgrow[data-att="in"]{overflow:hidden}
+#mpScreen[data-attstyle="7"] .pgrow[data-att="in"]::after{content:'';position:absolute;left:0;top:0;width:0;height:0;
+  border-top:8px solid var(--pg-hi);border-right:8px solid transparent;z-index:3;pointer-events:none}
+#mpScreen.pg-light[data-attstyle="7"] .pgrow[data-att="in"]::after{border-top-color:#127747}
+/* 8안 이름 강조 — 출석한 선수 이름 글씨만 민트/에메랄드로 */
+#mpScreen[data-attstyle="8"]{--att-w:0em}
+#mpScreen[data-attstyle="8"] .pgrow[data-att="in"] .pgnm{color:#5df0c4;font-weight:900;text-shadow:0 0 8px rgba(78,227,154,.35)}
+#mpScreen.pg-light[data-attstyle="8"] .pgrow[data-att="in"] .pgnm{color:#0b7a4b;text-shadow:none}
+#mpScreen.pg-court[data-attstyle="8"] .pgrow[data-att="in"] .pgnm{color:#0d5c3a;text-shadow:none}
 /* 출석 표시 OFF(0안) — 자리도 표시도 없음, 이름 탭으로 출석/불참이 바뀌지 않습니다 */
 #mpScreen[data-attstyle="0"]{--att-w:0em}
 #mpScreen[data-attstyle="0"] .pgrow .attb{display:none}
@@ -2255,21 +2282,22 @@ footer .vcnt[hidden]{display:none}
 .ytbadge.xmas .ytplay{color:#ffe9e4}
 .bandbadge{justify-content:center;gap:5px;padding:6px 8px;border-radius:11px;width:150px;min-height:32px}
 .bandbadge .bandtx{font-size:10px;font-weight:900;color:#c8f2d6;white-space:nowrap}
-/* 2026-12-04 — 히어로 우측 배지 폭 축소(136→114 · 126→106)로 왼쪽 로고 여백 확보 */
-@media (max-width:430px){.heroRight{width:114px;flex:0 0 114px;gap:4px}.heroRight>*{width:114px}
-  .bandbadge{padding:5px 6px;gap:4px;min-height:30px}
-  .bandbadge .bandtx{font-size:8.5px}.bandbadge .ytarrow{font-size:8px}
-  .ytbadge{padding:4px 6px 4px 4px;gap:4px}
-  .ytbadge.xmas{gap:4px;padding:4px 5px 4px 3px;min-height:30px}
-  .ytbadge .xmball{width:21px;height:21px}
-  .ytbadge .ytball{width:21px;height:21px}
+/* 2026-12-04 — 히어로 우측 배지 폭 축소(136→114 · 126→106)로 왼쪽 로고 여백 확보
+   2026-12-06 — 360px 에서도 글자 넘칠·줄바꿈 없이 더 컴팩트하게(114→108 · 106→98) */
+@media (max-width:430px){.heroRight{width:108px;flex:0 0 108px;gap:4px}.heroRight>*{width:108px}
+  .bandbadge{padding:5px 5px;gap:3px;min-height:30px}
+  .bandbadge .bandtx{font-size:8.2px;letter-spacing:-.02em}.bandbadge .ytarrow{font-size:8px}
+  .ytbadge{padding:4px 5px 4px 4px;gap:3px}
+  .ytbadge.xmas{gap:3px;padding:4px 4px 4px 3px;min-height:30px}
+  .ytbadge .xmball{width:20px;height:20px}
+  .ytbadge .ytball{width:20px;height:20px}
   .ytname{font-size:7.5px;letter-spacing:.1em}
-  .ytplay{font-size:8.5px;gap:2px}.ytplay .pl{width:10px;height:8px}.ytarrow{font-size:8px}}
-@media (max-width:370px){.heroRight{width:106px;flex:0 0 106px}.heroRight>*{width:106px}
-  .bandbadge{padding:4px 5px;gap:3px}.bandbadge .bandtx{font-size:8px}.bandbadge .ytarrow{font-size:7.5px}
-  .ytbadge{gap:3px;padding:4px 5px 4px 3px}.ytbadge .xmball,.ytbadge .ytball{width:19px;height:19px}
-  .ytname{font-size:7px;letter-spacing:.07em}
-  .ytplay{font-size:8px;gap:2px}.ytplay .pl{width:9.5px;height:7.5px}.ytarrow{font-size:7.5px}}
+  .ytplay{font-size:8.2px;gap:2px}.ytplay .pl{width:10px;height:8px}.ytarrow{font-size:8px}}
+@media (max-width:370px){.heroRight{width:98px;flex:0 0 98px}.heroRight>*{width:98px}
+  .bandbadge{padding:4px 4px;gap:3px}.bandbadge .bandtx{font-size:7.9px;letter-spacing:-.03em}.bandbadge .ytarrow{font-size:7.5px}
+  .ytbadge{gap:2.5px;padding:4px 4px 4px 3px}.ytbadge .xmball,.ytbadge .ytball{width:18px;height:18px}
+  .ytname{font-size:7px;letter-spacing:.06em}
+  .ytplay{font-size:7.9px;gap:1.5px}.ytplay .pl{width:9px;height:7px}.ytarrow{font-size:7.5px}}
 /* 타이틀 옆 미니 크리스마스 포인트 */
 .xmasDot{display:inline-block;font-size:15px;line-height:1;margin-left:2px;transform:translateY(-1px);
   filter:drop-shadow(0 0 8px rgba(255,110,120,.55));animation:xd 3.4s ease-in-out infinite}
@@ -2298,12 +2326,20 @@ footer .vcnt[hidden]{display:none}
 #mpScreen .qst.wait{color:var(--tx3)}
 #mpScreen .qst.done{color:var(--acc2)}
 #mpScreen .qh.qon{background:rgba(51,224,196,.10)}
-#mpScreen .pgnmw .qtr{display:flex;flex-wrap:nowrap;gap:2px;margin-top:1px;overflow:hidden;max-width:100%}
-#mpScreen .pgnmw .qtr i{font-style:normal;display:inline-flex;align-items:center;gap:1.5px;font-size:8px;font-weight:900;
-  color:var(--tx2);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:4px;padding:0 2px;line-height:1.35;white-space:nowrap}
-#mpScreen .pgnmw .qtr i b{width:4px;height:4px;border-radius:50%;display:inline-block;background:var(--qc,var(--tx3))}
-#mpScreen .qtr .qrest{color:#241a05;background:#ffd166;border-color:transparent;font-weight:900}
-#mpScreen .pgnmw .qtr .qrest b{background:#241a05}
+/* 쿼터 트래킹 칩 — 카드 아래쪽 전용 여백에 4칸 × 2줄 그리드. 이름·배지를 침범하지 않습니다(2026-12-06).
+   출전 = 밝은 채움 · 휴식 = 어두운 빈칸 · 현재 진행 쿼터 = 테두리 강조 */
+#mpScreen .pgnmw .qtr{position:absolute;left:-2px;right:-2px;bottom:0;z-index:2;display:grid;
+  grid-template-columns:repeat(var(--qcols,4),minmax(0,1fr));grid-auto-rows:var(--qtrh,7px);gap:1px;margin:0;padding:0;overflow:visible}
+#mpScreen .pgnmw .qtr i{font-style:normal;display:flex;align-items:center;justify-content:center;
+  height:var(--qtrh,7px);font-size:calc(var(--qtrh,7px)*.82);font-weight:900;letter-spacing:-.06em;line-height:1;white-space:nowrap;
+  color:rgba(226,232,240,.34);background:rgba(0,0,0,.26);border:1px solid transparent;border-radius:2px}
+#mpScreen .pgnmw .qtr i.on{color:#07130d;background:var(--lime,#7ef0d8);border-color:rgba(0,0,0,.18)}
+#mpScreen .pgnmw .qtr i.cur{box-shadow:0 0 0 1px var(--gold,#ffd166);border-color:var(--gold,#ffd166)}
+#mpScreen.pg-light .pgnmw .qtr i{color:rgba(39,34,25,.42);background:rgba(39,34,25,.08)}
+#mpScreen.pg-light .pgnmw .qtr i.on{color:#06211a;background:#26b98a}
+#mpScreen.pg-light .pgnmw .qtr i.cur{border-color:#a2690f;box-shadow:0 0 0 1px #a2690f}
+/* 경기(1차전·2차전) 경계 — 둘째 줄부터 위에 얇은 선 */
+#mpScreen .pgnmw .qtr i.gsep{border-top-color:rgba(255,255,255,.22)}
 /* ---- 경기 결과: 쿼터별 펼쳐보기 + 버튼 줄 ---- */
 .rbtnrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
 .rbtnrow .ytbtn{flex:0 0 auto}
@@ -2785,7 +2821,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .qnote{font-size:8.5px;line-height:1.45;margin:5px 10px 7px}
 /* ⑥ 경기 결과 카드 — ▶ 영상 · 📊 기록 버튼을 주간 결과 전체와 같은 작은 배지형으로 */
 .rbtnrow{justify-content:flex-start;gap:5px}
-.rbtnrow .ytbtn,.rbtnrow .recbtn2{flex:0 0 auto;width:auto;min-width:0;max-width:none;
+.rbtnrow .ytbtn,.rbtnrow .recbtn2{flex:0 0 auto;width:auto;min-width:88px;max-width:none;
   height:23px;padding:0 8px;font-size:9.5px;gap:3px}
 /* ⑫ 개인 스탯 표 — 선수 열은 이름 1줄만, sticky 폭 최소화 */
 .stab .pcol{min-width:60px;max-width:82px}
@@ -2812,6 +2848,13 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .potm1 .p1st b{color:var(--tx)}
 .potm1 .p1hint{display:inline-block;margin-top:4px;font-size:8.5px;font-weight:900;color:#20140a;
   background:linear-gradient(96deg,#ffd166,#ffb347);border-radius:999px;padding:2px 7px;line-height:1.2}
+/* POTM 공동 1위 — 1위 카드 아래에 각 공동 1위 선수의 2K 카드를 여는 버튼 목록(2026-12-06) */
+.potmJoint{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:2px 0 1px;padding:3px 5px;
+  border:1px dashed rgba(255,209,102,.4);border-radius:8px;background:rgba(255,209,102,.07)}
+.potmJoint>span{font-size:8.5px;font-weight:900;color:#ffe6a8;letter-spacing:-.01em}
+.potmJoint button{height:21px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,209,102,.5);
+  background:rgba(255,209,102,.14);color:#ffe6a8;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+.potmJoint button:active{transform:scale(.97)}
 .potmrow{display:grid;grid-template-columns:18px minmax(0,1fr) auto 40px;
   grid-template-areas:"rk nm parts sc" "rk st st sc";column-gap:4px;row-gap:0;align-items:center;width:100%;
   padding:3px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;
@@ -3381,6 +3424,9 @@ details.qbreak .qbwrap{padding:0 9px 8px}
           <button type="button" data-mpatt="3" title="테두리 하이라이트 — 불참은 굵은 회색 점선 테두리 + 칸 전체 무채색 비활성 + 굵은 취소선">3안 테두리</button>
           <button type="button" data-mpatt="4" title="칸 왼쪽 끝 세로 초록 컬러 바 — 불참은 회색 바 + 칸 전체 무채색 빗금">4안 컬러바</button>
           <button type="button" data-mpatt="5" title="이름 왼쪽 상태점 ● — 불참은 ○ + 무채색 빗금·취소선">5안 상태점</button>
+          <button type="button" data-mpatt="6" title="배경 틴트 — 출석한 선수 칸 바탕 전체가 은은한 초록빛으로 물듭니다(이름 폭을 차지하지 않음)">6안 틴트</button>
+          <button type="button" data-mpatt="7" title="코너 리본 — 칸 왼쪽 위 모서리에 작은 초록 삼각 리본이 찍힙니다(도장 느낌)">7안 리본</button>
+          <button type="button" data-mpatt="8" title="이름 강조 — 출석한 선수 이름 글씨를 민트/에메랄드로 강조(기호·테두리 없음)">8안 이름</button>
         </div></div>
       <div class="row"><span class="k">화면</span>
         <div class="seg" id="mpSetScreen">
@@ -3393,6 +3439,11 @@ details.qbreak .qbwrap{padding:0 9px 8px}
       <div class="row"><span class="k">쿼터 추적</span>
         <div class="seg" id="mpSetQtrSeg">
           <button type="button" class="tog" id="mpSetQtr" aria-pressed="false" title="켜면 왼쪽 쿼터 행에 순번·진행중, 선수 이름 아래에 뛴 쿼터와 현재 쿼터 휴식이 표시됩니다">🕐 쿼터별 트래킹 OFF</button>
+        </div></div>
+      <div class="row" id="mpSetQnumRow" hidden><span class="k">쿼터 번호</span>
+        <div class="seg" id="mpSetQnum">
+          <button type="button" class="tog" id="mpSetQnum1" aria-pressed="true" title="1안 — 경기 순서대로 고유 번호 1~4 / 5~8 (3파전 8쿼터 전체)">1안 1~8</button>
+          <button type="button" class="tog" id="mpSetQnum2" aria-pressed="false" title="2안 — 경기별로 ① 1~4 / ② 1~4 로 표기">2안 ①·②</button>
         </div></div>
       <div class="row"><span class="k">눈 효과</span>
         <div class="seg" id="mpSetSnowSeg">
@@ -7006,6 +7057,13 @@ function pTogglePick(name) {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !modal.hidden) closeTeam();
   });
+  /* 매치 프리뷰 `스탯 기반` 전환에서 같은 개인 스탯 종합 점수(0~100)를 쓰도록 내보냅니다(2026-12-06) */
+  window.stepbackStatAvailable = function () { return tStatAvail(); };
+  window.stepbackStatScore = function (name) {
+    if (!tStatAvail()) return null;
+    var s = tStatIndex().score[name];
+    return (s == null || isNaN(s)) ? null : s;
+  };
 })();
 
 /* ---------------- events ---------------- */
@@ -7142,8 +7200,23 @@ function potmTop(month) {
     || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   /* 수상 대상(출전 충족)을 먼저, 출전 부족 인원은 뒤에 — 목록 순위가 1~3위 카드와 어긋나지 않게 */
   all.sort((a, b) => (a.eligible === b.eligible ? 0 : a.eligible ? -1 : 1) || cmp(a, b));
+  /* 공동 순위(2026-12-06) — 종합 점수·출전·승률·평균 득실차·MVP가 모두 같으면 가나다순으로 등수를 가르지 않습니다. */
+  potmRankRows(all);
   const rows = all.filter(r => r.eligible);
   return { rows, all, gate, hasMvp, maxG };
+}
+function potmRankRows(all) {
+  const rkKey = (r) => {
+    const f = (v) => (v == null ? 'n' : (Math.round(v * 1e4) / 1e4).toFixed(4));
+    return [f(r.score), r.games, f(r.rate), f(r.avgd), f(r.mvp)].join('|');
+  };
+  let prevK = null, prevR = 0;
+  all.forEach((r, i) => {
+    const k = rkKey(r);
+    r.rank = (k === prevK) ? prevR : (i + 1);
+    prevK = k; prevR = r.rank;
+  });
+  return all;
 }
 function potmStatLine(r, hasMvp) {
   return `승률 ${pct(r.rate)}% · ${r.w}승 ${r.d ? r.d + '무 ' : ''}${r.l}패 · 평균 득실 ${r.avgd == null ? '—' : sgn1(r.avgd)}`
@@ -7169,17 +7242,21 @@ function renderPotm() {
   if (!rows.length) {
     box.innerHTML = '<div class="potmEmpty">' + potmMonthLabel(POTM_MONTH) + '에는 표본(' + gate + '경기)을 채운 정회원이 없습니다.</div>';
   } else {
-    const t = rows[0], rest = rows.slice(1, 3);
+    const tops = rows.filter(r => r.rank === rows[0].rank);
+    const t = tops[0];
+    const rest = rows.filter(r => r.rank > t.rank).slice(0, 2);
+    const joint = tops.length > 1;
     const pf = effProfile(t.name) || {};
     const meta = [pf.position, pf.height ? pf.height + 'cm' : ''].filter(Boolean).join(' · ');
-    box.innerHTML = `<button type="button" class="potm1" data-potm="${esc(t.name)}" aria-label="${esc(t.name)} 이달의 선수 1위 — NBA 2K 카드 열기">
-        <span class="p1top">🥇 POTM 1위<span class="parts" title="종합 점수 합산: ${potmPartsOf(t, hasMvp)}">${potmPartsOf(t, hasMvp)}</span><span class="sc">종합 ${t.score.toFixed(1)}</span></span>
+    box.innerHTML = `<button type="button" class="potm1" data-potm="${esc(t.name)}" aria-label="${esc(t.name)} 이달의 선수 ${joint ? '공동 ' : ''}1위 — NBA 2K 카드 열기">
+        <span class="p1top">🥇 POTM ${joint ? '공동 ' : ''}1위<span class="parts" title="종합 점수 합산: ${potmPartsOf(t, hasMvp)}">${potmPartsOf(t, hasMvp)}</span><span class="sc">종합 ${t.score.toFixed(1)}</span></span>
         <span class="p1main">${pf.number ? `<span class="p1num">${esc(String(pf.number))}</span>` : ''}<span>
           <span class="p1nm">${esc(t.name)}</span><span class="p1meta">${esc(meta || '정회원')}</span></span></span>
         <span class="p1st">${potmStatLine(t, hasMvp)}</span>
         <span class="p1hint">탭해서 NBA 2K 스타일 카드 보기 →</span></button>
-      ${rest.map((r, i) => `<button type="button" class="potmrow" data-potm="${esc(r.name)}" aria-label="${esc(r.name)} ${i + 2}위 — 개인 카드 열기">
-        <span class="rk s${i + 2}">${i + 2}</span>
+        ${joint ? `<div class="potmJoint"><span>공동 1위 ${tops.length}명</span>${tops.map(x => `<button type="button" data-potm="${esc(x.name)}" aria-label="${esc(x.name)} 공동 1위 2K 카드 열기">${esc(x.name)}</button>`).join('')}</div>` : ''}
+      ${rest.map((r, i) => `<button type="button" class="potmrow" data-potm="${esc(r.name)}" aria-label="${esc(r.name)} ${r.rank}위 — 개인 카드 열기">
+        <span class="rk s${i + 2}">${r.rank}</span>
         <span class="nn">${esc(r.name)}</span>
         <span class="nm2">${potmStatLine(r, hasMvp)}</span>
         <span class="potmParts" title="종합 점수 합산: ${potmPartsOf(r, hasMvp)}">${potmPartsOf(r, hasMvp)}</span>
@@ -7189,7 +7266,8 @@ function renderPotm() {
   if (fml) fml.innerHTML = potmFormulaText(hasMvp, gate);
   const hint = $('#potmHint');
   if (hint) hint.innerHTML = potmMonthLabel(POTM_MONTH) + ' 정회원 중 <b>최다 출전(' + maxG + '경기)의 절반 이상 · 최소 2경기</b> 출전자(' + rows.length + '명) 대상.'
-    + ' <b>' + (hasMvp ? '승률 50% + 평균 득실차 30% + MVP지수 20%' : '승률 60% + 평균 득실차 40%') + '</b> 종합 순 — 득실차는 -20~+20점을 0~100으로 환산하고 동점은 출전 → 승률 → 평균 득실차 → 이름순입니다.'
+    + ' <b>' + (hasMvp ? '승률 50% + 평균 득실차 30% + MVP지수 20%' : '승률 60% + 평균 득실차 40%') + '</b> 종합 순 — 득실차는 -20~+20점을 0~100으로 환산합니다. '
+    + ' <b>종합 점수·출전·승률·평균 득실차·MVP가 모두 같은 선수는 가나다순으로 등수를 가르지 않고 공동 순위(공동 1위·공동 6위)로 표시</b>합니다.'
     + (hasMvp ? ' MVP지수는 주차별 스케일을 없앤 상대 순위(0~100)입니다.' : '');
   const allBtn = $('#potmAllBtn');
   if (allBtn) {
@@ -7201,7 +7279,7 @@ function renderPotm() {
     list.hidden = !POTM_ALL;
     if (POTM_ALL) {
       list.innerHTML = all.map((r, i) => `<div class="potmAllRow${r.eligible ? '' : ' cut'}">
-        <span class="ar">${i + 1}</span>
+        <span class="ar">${r.rank}</span>
         <span class="an">${esc(r.name)}${r.eligible ? '' : ' <i>출전 ' + r.games + '경기</i>'}</span>
         <span class="potmParts" title="종합 점수 합산: ${potmPartsOf(r, hasMvp)}">${potmPartsOf(r, hasMvp)}</span>
         <span class="av">${r.score.toFixed(1)}</span></div>`).join('')
@@ -7344,10 +7422,10 @@ function renderRankView() {
 function potmCardFor(name) {
   if (!POTM_MONTH) return null;
   const { rows } = potmTop(POTM_MONTH);
-  const i = rows.findIndex(r => r.name === name);
-  if (i < 0) return null;
+  const hit = rows.filter(r => r.name === name)[0];
+  if (!hit) return null;
   const pf = effProfile(name);
-  return Object.assign({}, rows[i], { rank: i + 1, month: POTM_MONTH, number: pf.number, position: pf.position, height: pf.height });
+  return Object.assign({}, hit, { rank: hit.rank || 1, month: POTM_MONTH, number: pf.number, position: pf.position, height: pf.height });
 }
 const POTM_FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif';
 function rrPath(c, x, y, w, h, r) {
@@ -7377,115 +7455,177 @@ function drawPotmCard(cv, d) {
   const W = 900, H = 1260, c = cv.getContext('2d');
   cv.width = W; cv.height = H;
   c.clearRect(0, 0, W, H);
-  const bg = c.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#131f38'); bg.addColorStop(.45, '#0a1120'); bg.addColorStop(1, '#1a1307');
-  c.fillStyle = bg; c.fillRect(0, 0, W, H);
-  const glow = c.createRadialGradient(W * .5, 520, 30, W * .5, 520, 640);
-  glow.addColorStop(0, 'rgba(255,209,102,.20)'); glow.addColorStop(.55, 'rgba(255,170,60,.07)');
-  glow.addColorStop(1, 'rgba(255,170,60,0)');
-  c.fillStyle = glow; c.fillRect(0, 0, W, H);
-  /* 대각선 샤드 */
-  c.save(); c.globalAlpha = .5;
-  for (let i = -2; i < 9; i++) {
-    c.fillStyle = i % 2 ? 'rgba(91,156,255,.05)' : 'rgba(255,255,255,.03)';
-    c.beginPath(); c.moveTo(i * 150, H); c.lineTo(i * 150 + 190, 0); c.lineTo(i * 150 + 250, 0); c.lineTo(i * 150 + 60, H); c.fill();
-  }
-  c.restore();
-  /* 팀 색 하단 글로우 */
   const tc = TEAM_COLOR[d.team] || '#33e0c4';
-  const tg = c.createRadialGradient(W / 2, 760, 20, W / 2, 760, 430);
+  /* ── 바탕 — 짙은 네이비 + 팀 컬러·골드 스포트라이트 ───────────────── */
+  const bg = c.createLinearGradient(0, 0, W * .35, H);
+  bg.addColorStop(0, '#070b14'); bg.addColorStop(.42, '#0d1626'); bg.addColorStop(.72, '#0a1019'); bg.addColorStop(1, '#05070c');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const spot = c.createRadialGradient(W / 2, 545, 40, W / 2, 545, 560);
+  spot.addColorStop(0, 'rgba(255,222,150,.26)'); spot.addColorStop(.42, 'rgba(255,196,92,.10)');
+  spot.addColorStop(1, 'rgba(255,196,92,0)');
+  c.fillStyle = spot; c.fillRect(0, 0, W, H);
+  const tg = c.createRadialGradient(W / 2, 900, 30, W / 2, 900, 480);
   tg.addColorStop(0, tc + '33'); tg.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = tg; c.fillRect(0, 0, W, H);
-  /* 프레임 — 리버스와 같은 이중 골드 프레임 */
-  c.strokeStyle = 'rgba(255,209,102,.85)'; c.lineWidth = 14; c.strokeRect(7, 7, W - 14, H - 14);
-  c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 2; c.strokeRect(30, 30, W - 60, H - 60);
-  /* 헤더 */
-  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.fillStyle = '#ffd166'; c.font = '900 34px ' + POTM_FONT; c.fillText('STEPBACK', 62, 96);
-  c.fillStyle = 'rgba(238,243,250,.55)'; c.font = '800 20px ' + POTM_FONT;
-  c.fillText('BASKETBALL CLUB', 62, 126);
-  c.textAlign = 'right';
-  c.fillStyle = 'rgba(238,243,250,.62)'; c.font = '800 20px ' + POTM_FONT;
-  c.fillText(potmMonthLabel(d.month) + ' · PLAYER OF THE MONTH', W - 62, 96);
-  c.fillStyle = '#ffd166'; c.font = '900 22px ' + POTM_FONT; c.fillText('POTM', W - 62, 126);
-  /* OVR 박스 */
-  rrPath(c, 62, 158, 158, 158, 26);
-  c.fillStyle = 'rgba(255,255,255,.06)'; c.fill();
-  c.strokeStyle = 'rgba(255,209,102,.7)'; c.lineWidth = 3; c.stroke();
-  c.textAlign = 'center';
-  const ovr = Math.max(60, Math.min(99, Math.round(55 + (d.score || 0) * 0.45)));
-  c.fillStyle = '#ffd166'; c.font = '900 62px ' + POTM_FONT; c.fillText(String(ovr), 141, 246);
-  c.fillStyle = 'rgba(238,243,250,.6)'; c.font = '900 19px ' + POTM_FONT; c.fillText('OVR', 141, 282);
-  /* 엠블럼 — 농구공 */
-  const ex = W - 152, ey = 236, er = 78;
-  c.beginPath(); c.arc(ex, ey, er, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.05)'; c.fill();
-  c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 3; c.stroke();
+  /* ── 기하학 패턴 — 뒤쪽 회전 사각·육각 링 ────────────────────── */
   c.save();
-  const bgr = c.createRadialGradient(ex - 20, ey - 22, 6, ex, ey, er - 6);
-  bgr.addColorStop(0, '#ffcf5a'); bgr.addColorStop(1, '#b06f10');
-  c.beginPath(); c.arc(ex, ey, er - 16, 0, Math.PI * 2); c.fillStyle = bgr; c.fill();
-  c.strokeStyle = 'rgba(36,20,5,.75)'; c.lineWidth = 3;
-  c.beginPath(); c.moveTo(ex - er + 16, ey); c.lineTo(ex + er - 16, ey); c.stroke();
-  c.beginPath(); c.moveTo(ex, ey - er + 16); c.lineTo(ex, ey + er - 16); c.stroke();
-  c.beginPath(); c.ellipse(ex, ey, (er - 16) * .55, er - 16, 0, 0, Math.PI * 2); c.stroke();
+  c.translate(W / 2, 600);
+  c.globalAlpha = .16;
+  c.strokeStyle = 'rgba(255,225,160,.9)'; c.lineWidth = 2;
+  for (let k = 0; k < 3; k++) {
+    c.save(); c.rotate(Math.PI / 4 * k + .2);
+    c.strokeRect(-250 - k * 46, -250 - k * 46, 500 + k * 92, 500 + k * 92);
+    c.restore();
+  }
+  c.globalAlpha = .22;
+  c.beginPath();
+  for (let k = 0; k < 6; k++) {
+    const a = Math.PI / 3 * k - Math.PI / 6, r = 330;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    if (k === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  }
+  c.closePath(); c.stroke();
+  c.globalAlpha = .12;
+  for (let k = 1; k <= 3; k++) { c.beginPath(); c.arc(0, 0, 120 * k, 0, Math.PI * 2); c.stroke(); }
   c.restore();
-  /* 그림(있으면) — 가슴 위로 이름이 오도록 아래를 부드럽게 지웁니다 */
+  /* 대각선 프리즘 샤드 */
+  c.save(); c.globalAlpha = .5;
+  for (let i = -2; i < 9; i++) {
+    c.fillStyle = i % 2 ? 'rgba(126,232,255,.045)' : 'rgba(255,255,255,.028)';
+    c.beginPath(); c.moveTo(i * 150, H); c.lineTo(i * 150 + 190, 0); c.lineTo(i * 150 + 238, 0); c.lineTo(i * 150 + 48, H); c.fill();
+  }
+  c.restore();
+  /* ── 메탈릭·프리즘 프레임 ───────────────────────────────────── */
+  const fm = c.createLinearGradient(0, 0, W, H);
+  fm.addColorStop(0, '#7a5416'); fm.addColorStop(.12, '#ffe6a2'); fm.addColorStop(.26, '#fffbe8');
+  fm.addColorStop(.4, '#c8922a'); fm.addColorStop(.55, '#ffd166'); fm.addColorStop(.7, '#8ce8ff');
+  fm.addColorStop(.84, '#d8b6ff'); fm.addColorStop(1, '#8a5f18');
+  c.save();
+  rrPath(c, 16, 16, W - 32, H - 32, 38);
+  c.strokeStyle = fm; c.lineWidth = 16; c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.5; c.stroke();
+  rrPath(c, 44, 44, W - 88, H - 88, 26);
+  c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1.5; c.stroke();
+  c.restore();
+  /* ── 헤더 ─────────────────────────────────────────────────── */
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#ffd166'; c.font = '900 34px ' + POTM_FONT; c.fillText('STEPBACK', 64, 100);
+  c.fillStyle = 'rgba(238,243,250,.52)'; c.font = '800 18px ' + POTM_FONT;
+  c.fillText('BASKETBALL CLUB', 64, 128);
+  c.textAlign = 'right';
+  c.fillStyle = 'rgba(238,243,250,.66)'; c.font = '800 19px ' + POTM_FONT;
+  c.fillText(potmMonthLabel(d.month) + ' · PLAYER OF THE MONTH', W - 64, 98);
+  c.fillStyle = '#ffd166'; c.font = '900 17px ' + POTM_FONT;
+  c.fillText('MYTEAM  ·  STEPBACK EDITION', W - 64, 126);
+  /* ── OVR 플레이트 ────────────────────────────────────────── */
+  const ovr = Math.max(60, Math.min(99, Math.round(55 + (d.score || 0) * 0.45)));
+  c.save();
+  const opg = c.createLinearGradient(64, 152, 250, 322);
+  opg.addColorStop(0, 'rgba(255,235,180,.20)'); opg.addColorStop(1, 'rgba(255,190,70,.05)');
+  rrPath(c, 64, 152, 186, 168, 22); c.fillStyle = opg; c.fill();
+  c.strokeStyle = 'rgba(255,214,120,.85)'; c.lineWidth = 2.5; c.stroke();
+  rrPath(c, 72, 160, 170, 152, 16); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1; c.stroke();
+  c.restore();
+  c.textAlign = 'center';
+  c.fillStyle = 'rgba(255,240,200,.72)'; c.font = '900 15px ' + POTM_FONT; c.fillText('OVR', 157, 186);
+  c.fillStyle = '#fff3cf'; c.font = '900 82px ' + POTM_FONT; c.fillText(String(ovr), 157, 268);
+  c.fillStyle = 'rgba(238,243,250,.45)'; c.font = '800 14px ' + POTM_FONT; c.fillText('OVERALL', 157, 296);
+  /* 포지션·팀 배지 */
+  c.textAlign = 'left';
+  const posTxt = (d.position || 'PLAYER').toUpperCase();
+  c.font = '900 20px ' + POTM_FONT;
+  const posW = Math.max(66, c.measureText(posTxt).width + 30);
+  rrPath(c, 264, 168, posW, 44, 12); c.fillStyle = 'rgba(255,255,255,.07)'; c.fill();
+  c.strokeStyle = 'rgba(255,214,120,.6)'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#ffe6a8'; c.textAlign = 'center'; c.fillText(posTxt, 264 + posW / 2, 198);
+  const teamTxt = (d.team || 'STEPBACK') + ' TEAM';
+  c.font = '900 19px ' + POTM_FONT;
+  const teamW = Math.max(120, c.measureText(teamTxt).width + 34);
+  rrPath(c, 264, 222, teamW, 44, 12); c.fillStyle = tc + '2e'; c.fill();
+  c.strokeStyle = tc + 'aa'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#f4f8ff'; c.textAlign = 'left';
+  c.beginPath(); c.arc(284, 244, 7, 0, Math.PI * 2); c.fillStyle = tc; c.fill();
+  c.fillStyle = '#f4f8ff'; c.font = '900 18px ' + POTM_FONT; c.fillText(teamTxt, 300, 251);
+  /* 순위 배지 (오른쪽) */
+  const rk = d.rank || 1;
+  const rkTxt = rk === 1 ? 'POTM 1위' : 'POTM ' + rk + '위';
+  c.font = '900 20px ' + POTM_FONT;
+  const rkW = c.measureText(rkTxt).width + 34;
+  rrPath(c, W - 64 - rkW, 168, rkW, 44, 12);
+  c.fillStyle = 'rgba(255,209,102,.16)'; c.fill();
+  c.strokeStyle = 'rgba(255,209,102,.75)'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = '#ffe6a8'; c.textAlign = 'center'; c.fillText(rkTxt, W - 64 - rkW / 2, 198);
+  /* ── 인물 — 스포트라이트 위 그림(없으면 등번호 워터마크) ──────────── */
   const art = potmArtFor(d.name);
   const numTxt = d.number == null || d.number === '' ? '' : String(d.number);
+  const py = 322, ph = 572;
+  c.save();
+  const cone = c.createLinearGradient(W / 2, py, W / 2, py + ph + 120);
+  cone.addColorStop(0, 'rgba(255,240,200,.16)'); cone.addColorStop(1, 'rgba(255,240,200,0)');
+  c.fillStyle = cone;
+  c.beginPath(); c.moveTo(W / 2 - 120, py - 30); c.lineTo(W / 2 + 120, py - 30);
+  c.lineTo(W / 2 + 330, py + ph + 90); c.lineTo(W / 2 - 330, py + ph + 90); c.closePath(); c.fill();
+  c.restore();
   if (art && art.dataset && art.dataset.ok === '1') {
-    const ph = 566, pw = Math.round(ph * art.width / art.height);
-    const px = (W - pw) / 2, py = 306;
+    const pw = Math.round(ph * art.width / art.height);
+    const px = (W - pw) / 2;
     c.save();
     rrPath(c, px - 2, py - 2, pw + 4, ph + 4, 26); c.clip();
     c.drawImage(art, px, py, pw, ph);
-    const fade = c.createLinearGradient(0, py + ph * .56, 0, py + ph);
-    fade.addColorStop(0, 'rgba(10,17,32,0)'); fade.addColorStop(1, 'rgba(10,17,32,.96)');
+    const fade = c.createLinearGradient(0, py + ph * .58, 0, py + ph);
+    fade.addColorStop(0, 'rgba(8,12,20,0)'); fade.addColorStop(1, 'rgba(8,12,20,.97)');
     c.fillStyle = fade; c.fillRect(px - 2, py, pw + 4, ph + 4);
     c.restore();
     rrPath(c, px - 2, py - 2, pw + 4, ph + 4, 26);
-    c.strokeStyle = 'rgba(255,209,102,.35)'; c.lineWidth = 2; c.stroke();
+    c.strokeStyle = 'rgba(255,214,120,.38)'; c.lineWidth = 2; c.stroke();
   } else if (numTxt) {
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '900 430px ' + POTM_FONT;
-    c.fillStyle = 'rgba(255,255,255,.06)'; c.fillText(numTxt, W / 2, 620);
-    c.lineWidth = 4; c.strokeStyle = 'rgba(255,209,102,.16)'; c.strokeText(numTxt, W / 2, 620);
+    c.font = '900 400px ' + POTM_FONT;
+    c.fillStyle = 'rgba(255,255,255,.055)'; c.fillText(numTxt, W / 2, 650);
+    c.lineWidth = 4; c.strokeStyle = 'rgba(255,214,120,.16)'; c.strokeText(numTxt, W / 2, 650);
     c.restore();
   } else {
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '900 120px ' + POTM_FONT; c.fillStyle = 'rgba(255,255,255,.05)';
-    c.fillText('STEPBACK', W / 2, 620); c.restore();
+    c.fillText('STEPBACK', W / 2, 650); c.restore();
   }
-  /* 이름·메타 */
+  /* ── 이름 · 메타 ────────────────────────────────────────── */
   c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   let fs = 92; c.font = '900 ' + fs + 'px ' + POTM_FONT;
-  while (c.measureText(d.name).width > 700 && fs > 48) { fs -= 4; c.font = '900 ' + fs + 'px ' + POTM_FONT; }
-  c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 16;
-  c.fillText(d.name, W / 2, 938); c.shadowBlur = 0;
-  const meta = [numTxt ? '#' + numTxt : '', d.height ? d.height + 'cm' : '', d.position || ''].filter(Boolean).join('  ·  ');
-  if (meta) { c.fillStyle = 'rgba(238,243,250,.6)'; c.font = '800 28px ' + POTM_FONT; c.fillText(meta, W / 2, 984); }
-  /* 스탯 3칸 — 리버스와 같은 규격(승률·전적·평균 득실) */
-  const boxes = [
-    { k: '승률', v: pct(d.rate) + '%' },
-    { k: '전적', v: d.w + '승 ' + (d.d ? d.d + '무 ' : '') + d.l + '패' },
-    { k: '평균 득실', v: d.avgd == null ? '—' : sgn1(d.avgd) }
+  while (c.measureText(d.name).width > 690 && fs > 46) { fs -= 4; c.font = '900 ' + fs + 'px ' + POTM_FONT; }
+  c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.65)'; c.shadowBlur = 18;
+  c.fillText(d.name, W / 2, 972); c.shadowBlur = 0;
+  const nameW = c.measureText(d.name).width;
+  const ug = c.createLinearGradient(W / 2 - nameW / 2, 0, W / 2 + nameW / 2, 0);
+  ug.addColorStop(0, 'rgba(255,209,102,0)'); ug.addColorStop(.5, 'rgba(255,209,102,.95)'); ug.addColorStop(1, 'rgba(255,209,102,0)');
+  c.fillStyle = ug; c.fillRect(W / 2 - nameW / 2 - 10, 988, nameW + 20, 3);
+  const meta = [numTxt ? '#' + numTxt : '', d.height ? d.height + 'cm' : '', d.position || ''].filter(Boolean).join('   ·   ');
+  if (meta) { c.fillStyle = 'rgba(238,243,250,.62)'; c.font = '800 26px ' + POTM_FONT; c.fillText(meta, W / 2, 1022); }
+  /* ── 하단 스탯 바 ──────────────────────────────────────── */
+  const mv = d.mvp == null ? null : Math.round(clamp100(d.mvp * 100));
+  const bars = [
+    { k: '승률', v: pct(d.rate) + '%', x: Math.max(0, Math.min(1, d.rate / 100)), col: '#7ee8ff' },
+    { k: '평균 득실', v: d.avgd == null ? '—' : sgn1(d.avgd), x: d.avgd == null ? 0 : Math.max(0, Math.min(1, (d.avgd + 20) / 40)), col: d.avgd == null ? '#8a97ab' : (d.avgd > 0 ? '#8ef0bd' : d.avgd < 0 ? '#ff9a9a' : '#c9d4e2') },
+    mv != null ? { k: 'MVP지수', v: String(mv), x: mv / 100, col: '#ffd166' }
+      : { k: '출전', v: d.games + '경기', x: Math.max(0, Math.min(1, d.games / 12)), col: '#ffd166' }
   ];
-  const bw = 236, gap = 18, x0 = (W - (bw * 3 + gap * 2)) / 2;
-  boxes.forEach(function (b, i) {
-    const x = x0 + i * (bw + gap), y = 1016;
-    rrPath(c, x, y, bw, 120, 20);
-    c.fillStyle = 'rgba(255,255,255,.055)'; c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = 'rgba(238,243,250,.55)'; c.font = '800 22px ' + POTM_FONT; c.fillText(b.k, x + bw / 2, y + 40);
-    c.fillStyle = i === 2 ? (d.avgd == null ? '#ffffff' : d.avgd > 0 ? '#8ef0bd' : d.avgd < 0 ? '#ff9a9a' : '#ffffff') : '#ffffff';
-    let vf = 40; c.font = '900 ' + vf + 'px ' + POTM_FONT;
-    while (c.measureText(b.v).width > bw - 24 && vf > 22) { vf -= 2; c.font = '900 ' + vf + 'px ' + POTM_FONT; }
-    c.fillText(b.v, x + bw / 2, y + 92);
+  const bx = 78, bw = W - 156, bh = 8;
+  bars.forEach(function (b, i) {
+    const y = 1050 + i * 47;
+    c.textAlign = 'left'; c.fillStyle = 'rgba(238,243,250,.62)'; c.font = '800 21px ' + POTM_FONT;
+    c.fillText(b.k, bx, y);
+    c.textAlign = 'right'; c.fillStyle = '#f4f8ff'; c.font = '900 24px ' + POTM_FONT;
+    c.fillText(b.v, bx + bw, y);
+    rrPath(c, bx, y + 12, bw, bh, bh / 2); c.fillStyle = 'rgba(255,255,255,.09)'; c.fill();
+    const fw = Math.max(4, bw * b.x);
+    const bgr = c.createLinearGradient(bx, 0, bx + fw, 0);
+    bgr.addColorStop(0, b.col + '99'); bgr.addColorStop(1, b.col);
+    rrPath(c, bx, y + 12, fw, bh, bh / 2); c.fillStyle = bgr; c.fill();
   });
-  /* 하단 — 월·종합·표본 (MVP지수는 기록이 있는 달만) */
+  /* ── 하단 요약 ─────────────────────────────────────────── */
   const bits = [potmMonthLabel(d.month) + ' 이달의 선수', '종합 ' + (d.score || 0).toFixed(1), '표본 ' + d.games + '경기'];
-  if (d.mvp != null) bits.push('MVP지수 ' + Math.round(clamp100(d.mvp * 100)));
-  c.fillStyle = 'rgba(238,243,250,.45)'; c.font = '800 22px ' + POTM_FONT;
-  c.fillText(bits.join(' · '), W / 2, 1196);
+  c.textAlign = 'center'; c.fillStyle = 'rgba(238,243,250,.5)'; c.font = '800 20px ' + POTM_FONT;
+  c.fillText(bits.join('   ·   '), W / 2, 1206);
 }
 
 let potmLastFocus = null, POTM_CARD = null;
@@ -7791,7 +7931,10 @@ const MP_LIM = { 3: { min: 1, max: 6 }, 2: { min: 5, max: 8 } };
 const MP_QLABEL = { small: '작게', normal: '보통', large: '크게', full: '꽉차게' };
 
 let MP = { preview: null, previews: [], theme: 'dark', font: 'large', att: '1', lock: false };
-const MP_ATT_LABEL = { 1: '1안 ✓', 2: '2안 배지', 3: '3안 테두리', 4: '4안 컬러바', 5: '5안 상태점', 0: '표시 안 함' };
+const MP_ATT_LABEL = { 1: '1안 ✓', 2: '2안 배지', 3: '3안 테두리', 4: '4안 컬러바', 5: '5안 상태점', 6: '6안 틴트', 7: '7안 리본', 8: '8안 이름', 0: '표시 안 함' };
+/* 매치 프리뷰 카드 예상 기준 — 승률 기반(기본) / 스탯 기반. 기기에 기억합니다. */
+let MP_PV_BASIS = 'rate';
+try { if (localStorage.getItem('stepback-pvbasis-v1') === 'stat') MP_PV_BASIS = 'stat'; } catch (e) { }
 const MP_THEME_LABEL = { dark: '어두운', mid: '중간', light: '밝은', court: '🏀 코트', paper: '📄 페이퍼' };
 let MPED = null, MPED_SLOT = 0;
 let MPQ = '', MPPOS = '', MP_PICK = -1, MPDG = null, MPWL = null, MPFS = false, MPDG_AT = 0;
@@ -8279,28 +8422,40 @@ function mpPvCardHtml(o) {
   const date = canon ? (o.date || pv.date || '') : (p.date || mpNextSunday());
   const type = canon ? ((String(pv.type || '3').indexOf('2') === 0) ? '2파전' : '3파전') : (p.type === '2' ? '2파전' : '3파전');
   const two = type === '2파전';
+  /* 예상 기준 — 승률 기반(기본) ↔ 스탯 기반(팀 구성 추천과 같은 개인 스탯 종합 점수 0~100) */
+  const statOk = !!(window.stepbackStatAvailable && window.stepbackStatScore && stepbackStatAvailable());
+  const statOn = MP_PV_BASIS === 'stat' && statOk;
+  const valOf = function (name, fakeRate) {
+    if (statOn) { const s = window.stepbackStatScore(name); return s == null ? null : s; }
+    if (fakeRate != null) return fakeRate;
+    const r = mpRateOf(name);
+    return r ? r.rate : null;
+  };
+  const fmtV = function (v) {
+    return v == null ? '–' : (statOn ? (Math.round(v * 10) / 10).toFixed(1) + '점' : pct(v) + '%');
+  };
+  const avgOf = function (players) {
+    const rs = players.map(function (x) { return x.val; }).filter(function (v) { return v != null; });
+    return rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null;
+  };
   let teams;
   if (canon) {
     teams = (pv.teams || []).map(function (t) {
       const names = (t.players || []).slice();
-      const rs = names.map(function (n) {
+      const players = names.map(function (n) {
         const f = mpCanonFakeRate(pv, n);
-        if (f != null) return f;
-        const r = mpRateOf(n); return r ? r.rate : null;
-      })
-        .filter(function (v) { return v != null; });
-      const rate = t.rate == null
-        ? (rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null) : Number(t.rate);
-      return { name: t.team, expected: t.expected || '', players: names.map(function (n) {
-        const f = mpCanonFakeRate(pv, n);
-        return { name: n, kind: f != null ? 'fake' : mpKindOf(n), fakeRate: f };
-      }), rate: rate };
+        return { name: n, kind: f != null ? 'fake' : mpKindOf(n), fakeRate: f, val: valOf(n, f) };
+      });
+      const rate = (!statOn && t.rate != null) ? Number(t.rate) : avgOf(players);
+      return { name: t.team, expected: t.expected || '', players: players, rate: rate };
     });
   } else {
-    const rates = mpTeamRates(p);
     teams = p.tOrder.map(function (slot) {
       const t = p.teams[slot];
-      return { name: t.name, expected: '', players: t.players.slice(), rate: rates[slot].rate };
+      const players = t.players.map(function (pl) {
+        return { name: pl.name, kind: pl.kind, fakeRate: pl.fakeRate, val: valOf(pl.name, pl.fakeRate) };
+      });
+      return { name: t.name, expected: '', players: players, rate: avgOf(players) };
     });
   }
   const ranked = teams.slice().sort(function (a, b) {
@@ -8315,17 +8470,16 @@ function mpPvCardHtml(o) {
   const rows = ranked.map(function (t) {
     const pls = t.players.length
       ? t.players.map(function (pl) {
-        const fr = pl.fakeRate != null ? pl.fakeRate : (canon ? mpCanonFakeRate(pv, pl.name) : null);
-        const r = fr != null ? { rate: fr } : mpRateOf(pl.name);
+        const v = pl.val;
         return '<span class="chip mpn">' + esc(pl.name)
           + (mpIsFirstGuest(pl.name) ? '<i class="mpfk">게스트(첫출전)</i>' : '')
           + '<i class="mprt">'
-          + (r == null ? '무출전' : pct(r.rate) + '%') + '</i></span>';
+          + (v == null ? (statOn ? '스탯 없음' : '무출전') : fmtV(v)) + '</i></span>';
       }).join('')
       : '<span class="chip mpn">명단 없음</span>';
     return '<div class="pvteam mpT" style="--tone:' + (MP_CARD_TONE[t.name] || 'var(--line2)') + '">'
       + '<div class="hrow"><span class="dot ' + dotCls(t.name) + '"></span>' + esc(t.name)
-      + '<span class="avg">예상 ' + t.pos + '위 · 평균 ' + (t.rate == null ? '–' : pct(t.rate) + '%') + '</span>'
+      + '<span class="avg">예상 ' + t.pos + '위 · 평균 ' + fmtV(t.rate) + '</span>'
       + (t.expected ? '<span class="mpexp">' + esc(t.expected) + '</span>' : '') + '</div>'
       + '<div class="roster">' + pls + '</div></div>';
   }).join('');
@@ -8340,9 +8494,12 @@ function mpPvCardHtml(o) {
     + '<div class="pvhead"><span class="pvbadge">' + (canon ? '🔮 정본 매치 프리뷰' : '📝 등록 매치 프리뷰')
     + ' · ' + esc(date) + ' (' + wd(date) + ') · ' + type + '</span>'
     + '<span class="mpsaved">' + (canon ? '정본 데이터' : '이 기기에 저장') + '</span></div>'
+    + '<div class="pvseg" role="group" aria-label="예상 기준 전환">'
+    + '<button type="button" data-pvbasis="rate" aria-pressed="' + (!statOn) + '" title="개인 누적 승률로 팀 평균·예상 순위를 계산">승률 기반</button>'
+    + '<button type="button" data-pvbasis="stat" aria-pressed="' + (statOn) + '"' + (statOk ? '' : ' disabled') + ' title="팀 구성 추천하기와 같은 개인 스탯 종합 점수(0~100)로 계산">스탯 기반</button></div>'
     + '<div class="pvsub">' + esc(o.venue || '시흥 SH스포츠센터') + ' · ' + (two ? '2파전' : '3파전(팀당 2경기)')
     + ' · ' + total + '명 · 예상 1위 <b>' + (win ? esc(win.name) : '–') + '</b>'
-    + (win && win.rate != null ? ' (평균 ' + pct(win.rate) + '%)' : '') + '</div>'
+    + (win && win.rate != null ? ' (평균 ' + fmtV(win.rate) + ')' : '') + (statOn ? ' · 개인 스탯 종합 점수 기준' : '') + '</div>'
     + (cond ? '<p class="mpnote">' + esc(cond) + '</p>' : '')
     + rows
     + '<div class="mpbtns">' + go + ed + '</div>'
@@ -9051,6 +9208,8 @@ function mpRender() {
   const p = MP.preview;
   if (!p) return;
   mpNormalize(p);
+  const scr = $('#mpScreen');
+  if (scr) scr.classList.toggle('pg-qtr', mpQtrOn());
   MPPL = null;
   const st = mpStandings(p);
   const title = $('#mpGameTitle');
@@ -9202,6 +9361,9 @@ function mpTabFit(pg, body, p) {
   /* 2) 칸 실측 — 명단 행 높이 · 점수 칸 크기 · 이름이 쓸 수 있는 폭 */
   const rowsBox = $('#mpScreen .pgrows'), rows = rowsBox ? rowsBox.children : [];
   const rh = rows.length ? rows[0].getBoundingClientRect().height : 0;
+  /* 쿼터 트래킹 칩 높이 — 행 높이에 맞춰 키우되 이름·배지 자리를 침범하지 않게 10% 이내로 */
+  if (pg.classList.contains('pg-qtr')) pg.style.setProperty('--qtrh', (Math.max(7.5, Math.min(12, rh * 0.11)) || 8).toFixed(1) + 'px');
+  else pg.style.removeProperty('--qtrh');
   /* 2파전에서 경기 수가 적으면(1~2경기) 행 하나가 화면 절반을 차지하므로 표 높이를 적당히 묶습니다 */
   const trAll = $$('#mpScreen .pgtbl tbody tr');
   if (p.type === '2' && trAll.length && trAll.length <= 3) {
@@ -9244,7 +9406,7 @@ function mpTabFit(pg, body, p) {
   /* 3) '크게'일 때의 최대 크기 — 이름은 행 높이·가로 폭, 점수는 칸 높이·가로 폭이 한계 */
   /* 2026-12-03 — `꽉차게`에서 이름이 출전/휴식 알약·배지에 밀리지 않도록 행 높이 비중을 조금 올리고(0.38→0.42),
      배지·알약은 더 슬림하게 둡니다. 넘치면 아래 루프가 이름만 정확히 줄입니다. */
-  const nameCap = Math.max(9, Math.min(rh ? rh * 0.42 : 999, wFit, 68));
+  const nameCap = Math.max(9, Math.min(rh ? rh * (pg.classList.contains('pg-qtr') ? 0.34 : 0.42) : 999, wFit, 68));
   const scoreCap = Math.max(9, Math.min(ch ? ch * 0.40 : 999, cw ? cw * 0.92 / 4.4 : 999, 72));
   pg.style.setProperty('--pg-h-score', Math.round(ch ? Math.max(30, Math.min(ch * 0.55, 140)) : 0) + 'px');
   const cap = {
@@ -9334,7 +9496,7 @@ function mpTabFit(pg, body, p) {
   }
   /* 6) 알약·출석·배지 자리 때문에 이름이 과하게 줄었으면, 실제로 들어가는 만큼 다시 키웁니다
      (고정 슬롯을 두면서도 이름 크기가 예전과 같게 보이는 핵심 보정) */
-  const growCap = Math.max(cap.name, Math.min(rh ? rh * 0.38 : 999, 64));
+  const growCap = Math.max(cap.name, Math.min(rh ? rh * (pg.classList.contains('pg-qtr') ? 0.32 : 0.38) : 999, 64));
   if (v.name < growCap - 0.2) {
     let cand = growCap;
     $$('#mpScreen .pgnm').forEach(function (n) {
@@ -9442,23 +9604,52 @@ function mpNudgeQuarter(qi, dir) {
   const p = MP.preview, i = p.qOrder.indexOf(qi);
   if (mpMoveOrder(p.qOrder, i, i + dir)) { mpSave(); mpRender(); }
 }
-/* ⇄ 매치업 좌우 바꾸기 — 세 경기를 한번에 뒤집습니다.
-   한 경기만 뒤집으면 3파전 꼬리물기(A:B → B:C → C:A)가 깨지므로,
-   모든 경기의 a/b 와 그 경기 점수 a/b 를 함께 바꿔 꼬리물기를 항상 유지합니다(다시 누르면 원래대로). */
-function mpSwapAll() {
-  const p = MP.preview;
-  if (!p) return;
-  p.games.forEach(function (g) { const t = g.a; g.a = g.b; g.b = t; });
+/* 한 경기의 좌우 팀과 그 경기 점수(a/b)를 함께 바꿉니다 */
+function mpSwapPair(p, gi) {
+  const g = p.games[gi];
+  if (!g) return;
+  const t = g.a; g.a = g.b; g.b = t;
   Object.keys(p.scores || {}).forEach(function (k) {
+    if (k.indexOf('g' + gi + 'q') !== 0) return;
     const s = p.scores[k];
     if (!s) return;
-    const t = s.a; s.a = s.b; s.b = t;
+    const tt = s.a; s.a = s.b; s.b = tt;
   });
+}
+/* ⇄ 매치업 좌우 바꾸기 — 누른 경기의 좌우 팀이 뒤집히고(점수 포함),
+   전체 3경기는 `블랙:레드 → 레드:형광 → 형광:블랙`처럼 앞 경기의 오른쪽 팀이
+   다음 경기의 왼쪽 팀으로 이어지는 꼬리물기 순서로 자동 정렬됩니다(2026-12-06).
+   2파전은 세 경기가 같은 A:B라 모두 함께 뒤집습니다. */
+function mpSwapAll(gi) {
+  const p = MP.preview;
+  if (!p) return;
+  if (p.type === '2') {
+    p.games.forEach(function (g, i) { mpSwapPair(p, i); });
+  } else if ((p.teams || []).length === 3) {
+    let clicked = Number(gi);
+    if (!(clicked >= 0 && clicked < p.games.length)) clicked = p.gOrder[0];
+    mpSwapPair(p, clicked);
+    const A = p.games[clicked].a, B = p.games[clicked].b;
+    const third = p.teams.map(function (_, i) { return i; }).filter(function (i) { return i !== A && i !== B; })[0];
+    const findPair = function (x, y) {
+      return p.games.findIndex(function (g, i) {
+        return i !== clicked && ((g.a === x && g.b === y) || (g.a === y && g.b === x));
+      });
+    };
+    const g2 = findPair(B, third);
+    if (g2 >= 0 && p.games[g2].a !== B) mpSwapPair(p, g2);
+    const g3 = findPair(third, A);
+    if (g3 >= 0 && p.games[g3].a !== third) mpSwapPair(p, g3);
+    if (g2 >= 0 && g3 >= 0) p.gOrder = [clicked, g2, g3];
+    else p.games.forEach(function (g, i) { if (i !== clicked) mpSwapPair(p, i); });
+  } else {
+    p.games.forEach(function (g, i) { mpSwapPair(p, i); });
+  }
   /* 2026-12-03 — ⇄ 뒤에는 오른쪽 명단(팀 열)도 매치업 첫 팀 순서로 자동 정렬합니다.
      (리버스처럼 `1경기 첫 팀 → 2경기 첫 팀 → 3경기 첫 팀` 순서로 열이 따라갑니다) */
   const firstSeq = [];
-  p.gOrder.forEach(function (gi) {
-    const g = p.games[gi];
+  p.gOrder.forEach(function (gi2) {
+    const g = p.games[gi2];
     if (g && firstSeq.indexOf(g.a) < 0) firstSeq.push(g.a);
   });
   (p.tOrder || []).forEach(function (s) { if (firstSeq.indexOf(s) < 0) firstSeq.push(s); });
@@ -9648,7 +9839,9 @@ function mpConfirmOpen(kind) {
   }
   if (box) box.hidden = false;
 }
-/* 🧩 편집 모달에서 초기화 — 그 날짜의 기기 임시 저장을 지우고 정본(없으면 0명 빈칸)으로 */
+/* 🧩 편집 모달에서 초기화 — 그 날짜의 기기 임시 저장을 지우고 정본(없으면 0명 빈칸)으로
+   2026-12-06 — 기기 저장본(MP.preview)을 정본 복사본으로 다시 채우지 않고 **비웁니다**.
+   그래야 홈 화면의 `📝 등록 매치 프리뷰` 중복 카드가 즉시 사라지고 `🔮 정본 매치 프리뷰` 1개만 남습니다. */
 function mpRestoreEditor() {
   const dEl = $('#mpDate');
   const date = ((dEl && dEl.value) || (MPED && MPED.date) || '').trim() || mpNextSunday();
@@ -9659,10 +9852,13 @@ function mpRestoreEditor() {
   MPED_SLOT = MPED.tOrder[0] || 0;
   MP_PICK = -1;
   if (dEl) dEl.value = date;
-  if (MP.preview && MP.preview.date === date) MP.preview = r.c ? mpFromCanonical(r.c) : mpBlankPreview(date, MPED.type, MPED.quarters);
+  /* 편집 중인 날짜의 기기 저장본을 완전히 비웁니다(정본 복사본을 다시 저장하지 않음) */
+  if (MP.preview && MP.preview.date === date) MP.preview = null;
   mpSave();
   mpPaintHome();
-  if ($('#mpScreen') && !$('#mpScreen').hidden) mpRender();
+  if ($('#mpScreen') && !$('#mpScreen').hidden) {
+    if (MP.preview) mpRender(); else mpCloseScreen();
+  }
   mpRenderEditor();
   mpRenderHist();
   mpEditMsg(r.c
@@ -9670,18 +9866,20 @@ function mpRestoreEditor() {
     : '기기 임시 저장을 지우고 빈 프리뷰(0명)로 초기화했습니다. 명단에서 인원을 다시 구성해 주세요.', true);
   mpToast(r.c ? '🧩 서버 정본 프리뷰로 되돌렸습니다.' : '🧩 매치 프리뷰를 빈칸(0명)으로 초기화했습니다.');
 }
-/* 🧩 매치 프리뷰 초기화 — 기기에 임시 저장한 그 날짜 프리뷰를 지우고 서버 정본 기준으로 되돌립니다 */
+/* 🧩 매치 프리뷰 초기화 — 기기에 임시 저장한 그 날짜 프리뷰를 지우고 서버 정본 기준으로 되돌립니다.
+   2026-12-06 — 초기화하면 기기 저장본(MP.preview)은 비우고, 홈에는 정본 카드 1개만 남깁니다. */
 function mpRestoreCanonical() {
   const p = MP.preview;
   const date = ((p && p.date) || '').trim() || mpDateStr();
   const r = mpResetPreviewTo(date, p ? p.type : '3', p ? p.quarters : 4);
-  MP.preview = r.p;   /* 정본 기준 재렌더링 (기기 저장은 지운 상태 유지) */
+  MP.preview = null;
   mpSave();
   mpSetOpen(false);
-  mpPaintHome();
-  if ($('#mpScreen') && !$('#mpScreen').hidden) mpRender();
+  if ($('#mpScreen') && !$('#mpScreen').hidden) mpCloseScreen();
+  else mpPaintHome();
+  mpRenderHist();
   mpToast(r.c
-    ? '🧩 기기 임시 프리뷰를 지우고 서버 정본(' + short(r.c.date) + ') 기준으로 되돌렸습니다.'
+    ? '🧩 기기 임시 프리뷰를 지웠습니다 · 서버 정본(' + short(r.c.date) + ') 카드만 남깁니다.'
     : '🧩 기기 임시 프리뷰를 지우고 빈 프리뷰(0명)로 초기화했습니다.');
 }
 
@@ -9782,7 +9980,7 @@ function mpInit() {
     }
     const gm = e.target.closest('[data-gmove]');
     if (gm) { const v = gm.getAttribute('data-gmove').split(':'); mpNudgeGame(Number(v[0]), Number(v[1])); return; }
-    if (e.target.closest('[data-gswap]')) { mpSwapAll(); return; }
+    if (e.target.closest('[data-gswap]')) { mpSwapAll(e.target.closest('[data-gswap]').getAttribute('data-gswap')); return; }
     if (e.target.closest('[data-qrot]')) { mpRotateGames(); return; }
     const qm = e.target.closest('[data-qmove]');
     if (qm) { const v = qm.getAttribute('data-qmove').split(':'); mpNudgeQuarter(Number(v[0]), Number(v[1])); return; }
@@ -11075,6 +11273,15 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (e.target.closest('[data-mpweek]')) { mpOpenHist(e.target.closest('[data-mpweek]').getAttribute('data-mpweek')); return; }
+  /* 매치 프리뷰 카드 — 승률 기반 ↔ 스탯 기반 전환(2026-12-06) */
+  const pb = e.target.closest('[data-pvbasis]');
+  if (pb && !pb.disabled) {
+    MP_PV_BASIS = pb.getAttribute('data-pvbasis') === 'stat' ? 'stat' : 'rate';
+    try { localStorage.setItem('stepback-pvbasis-v1', MP_PV_BASIS); } catch (err) { }
+    mpPaintHome();
+    if (typeof renderResult === 'function' && DATA && curDate) renderResult();
+    return;
+  }
   const goD = e.target.closest('[data-mpopendate]');
   if (goD) {
     const dt = goD.getAttribute('data-mpopendate');
@@ -13199,7 +13406,7 @@ const BGM_OFF_KEY = 'stepback-bgm-default-off-v1';
 /* 2026-12-03 — 히어로·설정에서 BGM 버튼을 모두 삭제했습니다. 오디오 루프·Web Audio 컨텍스트는
    아예 만들지 않고, 이전 방문에서 켜 둔 기기는 첫 실행에서 자원을 해제합니다. */
 const BGM_REMOVED = true;
-let PREFS = { snow: true, bgm: false, qtr: false, bgmSong: 'seq' };
+let PREFS = { snow: true, bgm: false, qtr: false, qtrNum: '1', bgmSong: 'seq' };
 try { const _raw = localStorage.getItem(PREFS_KEY2); if (_raw) PREFS = Object.assign(PREFS, JSON.parse(_raw) || {}); } catch (e) { }
 try {
   if (!localStorage.getItem(BGM_OFF_KEY)) {
@@ -13220,6 +13427,12 @@ function prefUI() {
     else if (el.id === 'mpSetSnow') el.textContent = (pair[1] ? '❄️ 눈 ON' : '❄️ 눈 OFF');
     else el.textContent = pair[1] ? 'ON' : 'OFF';
   });
+  /* 쿼터 번호 1안·2안 — 트래킹이 켜져 있을 때만 보이고, 누른 쪽이 ON(다시 누르면 OFF) */
+  const qnRow = $('#mpSetQnumRow');
+  if (qnRow) qnRow.hidden = !PREFS.qtr;
+  const qn1 = $('#mpSetQnum1'), qn2 = $('#mpSetQnum2');
+  if (qn1) qn1.setAttribute('aria-pressed', PREFS.qtrNum === '1' ? 'true' : 'false');
+  if (qn2) qn2.setAttribute('aria-pressed', PREFS.qtrNum === '2' ? 'true' : 'false');
   const b = $('#bgmBtn');
   if (b) { b.setAttribute('aria-pressed', PREFS.bgm ? 'true' : 'false'); b.textContent = PREFS.bgm ? '🔊 BGM' : '🔇 BGM'; }
   const dot = $('#xmasDot');
@@ -13249,8 +13462,9 @@ function prefUI() {
 function setPref(k, v) {
   PREFS[k] = v; prefSave(); prefUI();
   snowSync(); bgmSync();
+  if (k === 'qtr') { const sc = $('#mpScreen'); if (sc) sc.classList.toggle('pg-qtr', !!PREFS.qtr); }
   const mp = $('#mpBody');
-  if (k === 'qtr' && mp && MP.preview && $('#mpScreen') && !$('#mpScreen').hidden) mpRender();
+  if ((k === 'qtr' || k === 'qtrNum') && mp && MP.preview && $('#mpScreen') && !$('#mpScreen').hidden) mpRender();
 }
 /* 곡을 바꾸면 그 곡 처음부터 — 재생 중이었으면 바로 이어서 재생합니다 */
 function setBgmSong(id) {
@@ -13515,6 +13729,9 @@ document.addEventListener('click', function (e) {
   if (e.target.closest('#setQtr')) { setPref('qtr', !PREFS.qtr); return; }
   if (e.target.closest('#mpSetSnow')) { setPref('snow', !PREFS.snow); return; }
   if (e.target.closest('#mpSetQtr')) { setPref('qtr', !PREFS.qtr); return; }
+  /* 쿼터 번호 1안·2안 — 같은 것을 다시 누르면 OFF, 다른 것을 누르면 그쪽으로 전환 */
+  if (e.target.closest('#mpSetQnum1')) { setPref('qtrNum', PREFS.qtrNum === '1' ? 'off' : '1'); return; }
+  if (e.target.closest('#mpSetQnum2')) { setPref('qtrNum', PREFS.qtrNum === '2' ? 'off' : '2'); return; }
   const rd = e.target.closest('[data-recdetail]');
   if (rd) { openRecModal(rd.getAttribute('data-recdetail')); return; }
   if (e.target.closest('[data-recclose]')) { const m = $('#recModal'); if (m) m.hidden = true; return; }
@@ -13552,18 +13769,26 @@ function mpTeamGameInQ(p, slot, qi) {
   }
   return -1;
 }
+/* 그 팀이 뛰는 경기 인덱스를 화면 순서(gOrder)대로 — 3파전이면 2경기, 2파전이면 3경기 */
+function mpTeamGames(p, slot) {
+  const out = [];
+  p.gOrder.forEach(function (gi) {
+    const g = p.games[gi];
+    if (g && (g.a === slot || g.b === slot)) out.push(gi);
+  });
+  return out;
+}
 function mpOppColor(p, slot, qi) {
   const gi = mpTeamGameInQ(p, slot, qi);
   if (gi < 0) return 'var(--tx3)';
   const g = p.games[gi], other = g.a === slot ? g.b : g.a;
   return 'var(--c-' + (p.teams[other] ? p.teams[other].name : '') + ')';
 }
-/* 그 쿼터에 쉬는가 — 2파전 자동 순번 · 3파전은 순번(restNo) 기준 */
-function mpQtrRest(p, slot, name, qi) {
+/* 그 경기·그 쿼터에 쉬는가 — 2파전 자동 순번 · 3파전은 순번(restNo) 기준 */
+function mpQtrRestIn(p, slot, name, gi, qi) {
   const n = (p.teams[slot].players || []).length;
   if (n <= 5) return false;
   if (((p.att[slot] || {})[name] || '') === 'out') return false;
-  const gi = mpTeamGameInQ(p, slot, qi);
   if (gi < 0) return false;
   const idx = mpCellIndex(p, gi, qi);
   if (idx < 0) return false;
@@ -13573,13 +13798,21 @@ function mpQtrRest(p, slot, name, qi) {
   if (ord < 1) return false;
   return mpRestNums(n, idx).indexOf(ord) >= 0;
 }
+/* 그 쿼터(어느 경기든)에 쉬는가 — 예전 이름 호환 */
+function mpQtrRest(p, slot, name, qi) {
+  return mpTeamGames(p, slot).some(function (gi) { return mpQtrRestIn(p, slot, name, gi, qi); });
+}
 function mpQtrPlayed(p, slot, qi, name) {
   if (((p.att[slot] || {})[name] || '') === 'out') return false;
-  if (!mpQAnyOn(p, qi)) return false;
-  if (mpQtrRest(p, slot, name, qi)) return false;
-  return mpTeamGameInQ(p, slot, qi) >= 0;
+  return mpTeamGames(p, slot).some(function (gi) {
+    return mpQOn(p, gi, qi) && !mpQtrRestIn(p, slot, name, gi, qi);
+  });
 }
 const QSEQ = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+/* 쿼터 트래킹 번호 방식 — 1안 `1~4 / 5~8` · 2안 `① 1~4 / ② 1~4` · off 는 쿼터 숫자만 */
+function mpQtrNumMode() {
+  return (typeof PREFS !== 'undefined' && (PREFS.qtrNum === '2' || PREFS.qtrNum === 'off')) ? PREFS.qtrNum : '1';
+}
 function mpQHeadHtml(p, qi, i) {
   if (!mpQtrOn()) return '<span class="ql">' + (i + 1) + 'Q</span>';
   const cur = mpCurQ(p);
@@ -13590,18 +13823,38 @@ function mpQHeadHtml(p, qi, i) {
     + '<span class="ql"><span class="qnum">' + (QSEQ[i] || (i + 1)) + '</span> ' + (i + 1) + 'Q</span>'
     + '<span class="qst ' + cls + '">' + label + '</span></button>';
 }
+/* 선수 카드의 쿼터 칸 — 그 팀이 뛰는 모든 경기 × 모든 쿼터(3파전 8칸)를 4칸×2줄로 표기.
+   출전=밝은 채움 · 휴식=어두운 빈칸 · 현재 진행 쿼터=테두리 강조. */
+function mpQtrCells(p, slot, name) {
+  const att = (p.att[slot] || {})[name] || '';
+  const curQ = p.qOrder[mpCurQ(p)];
+  const games = mpTeamGames(p, slot);
+  const cells = [];
+  games.forEach(function (gi, gk) {
+    p.qOrder.forEach(function (qi, qn) {
+      const rest = mpQtrRestIn(p, slot, name, gi, qi);
+      const played = att !== 'out' && mpQOn(p, gi, qi) && !rest;
+      cells.push({ gi: gi, gk: gk, qi: qi, qn: qn, played: played, rest: rest,
+        started: mpQOn(p, gi, qi), cur: qi === curQ, out: att === 'out' });
+    });
+  });
+  return cells;
+}
 function mpQtrNameHtml(p, slot, name) {
   if (!mpQtrOn()) return '';
-  const cur = mpCurQ(p);
-  const parts = [];
-  p.qOrder.forEach(function (qi, i) {
-    if (!mpQtrPlayed(p, slot, qi, name)) return;
-    parts.push('<i title="' + (i + 1) + 'Q 출전"><b style="background:' + mpOppColor(p, slot, qi) + '"></b>' + (i + 1) + 'Q</i>');
-  });
-  if (mpQAnyOn(p, p.qOrder[cur]) && mpQtrRest(p, slot, name, p.qOrder[cur]) && ((p.att[slot] || {})[name] || '') !== 'out') {
-    parts.push('<i class="qrest" title="' + (cur + 1) + 'Q 휴식"><b></b>' + (cur + 1) + 'Q 휴식</i>');
-  }
-  return parts.length ? '<span class="qtr">' + parts.join('') + '</span>' : '';
+  const cells = mpQtrCells(p, slot, name);
+  if (!cells.length) return '<span class="qtr" hidden></span>';
+  const mode = mpQtrNumMode();
+  const gname = function (gk) { return (gk + 1) + '경기'; };
+  const html = cells.map(function (c) {
+    const label = mode === '2' ? ((QSEQ[c.gk] || (c.gk + 1)) + (c.qn + 1))
+      : mode === '1' ? String(c.gk * p.qOrder.length + c.qn + 1)
+      : String(c.qn + 1);
+    const st = c.out ? '불참' : c.played ? '출전' : (c.started && c.rest ? '휴식' : '미진행');
+    const title = gname(c.gk) + ' ' + (c.qn + 1) + 'Q ' + st + (c.cur ? ' · 현재 쿼터' : '');
+    return '<i class="' + (c.played ? 'on' : 'off') + (c.cur ? ' cur' : '') + (c.gk > 0 && c.qn === 0 ? ' gsep' : '') + '" title="' + esc(title) + '">' + label + '</i>';
+  }).join('');
+  return '<span class="qtr" style="--qcols:' + Math.max(4, Math.ceil(cells.length / 2)) + '">' + html + '</span>';
 }
 /* 점수·출석이 바뀌면 쿼터 머리글·선수 쿼터 칩만 다시 그립니다(포커스 유지) */
 function mpPaintQtr() {
@@ -13613,6 +13866,10 @@ function mpPaintQtr() {
     const html = mpQtrNameHtml(p, Number(v[0]), v[1]);
     const old = row.querySelector('.qtr');
     if (old) { if (html) old.outerHTML = html; else old.outerHTML = '<span class="qtr" hidden></span>'; }
+    else if (html) {
+      const nm = row.querySelector('.pgnmw');
+      if (nm) nm.insertAdjacentHTML('beforeend', html);
+    }
     else if (html) { const w = row.querySelector('.pgnmw'); if (w) w.insertAdjacentHTML('beforeend', html); }
   });
   $$('#mpBody [data-qrow]').forEach(function (tr) {
