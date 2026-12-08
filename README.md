@@ -313,7 +313,8 @@
 
 ```bash
 # 1) 기록지 내용을 basketball/stepback-records.md · stepback-guests.md ·
-#    개인 스탯표(basketball/2026-11-29-스텝백-개인스탯.md 최신 회차 · 2026-11-22-스텝백-개인스탯.md 직전 회차·로스터,
+#    개인 스탯표(basketball/2026-12-06-스텝백-개인스탯.md 최신 회차 · 2026-11-29-스텝백-개인스탯.md 직전 회차,
+#    2026-11-22-스텝백-개인스탯.md 그 이전 회차·로스터/팀 편성 규칙,
 #    basketball/2026-10-25~11-15-스텝백-개인스탯.md 과거 회차)에 반영
 #    (경기 전 예상은 basketball/stepback-match-preview.md 에 같은 형식으로 추가)한 뒤
 python3 src/build_data.py      # -> src/data.json (평문, 커밋 금지) + 기록지 표와 자동 대조 검증

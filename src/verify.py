@@ -21,11 +21,11 @@ N_GUESTS = len(DATA['guests'])
 GUEST_ABSENT = [g['name'] for g in DATA['guests'] if g.get('absent')]
 REB_LEAD = max(DATA['stats']['career']['rows'], key=lambda r: r['reb'])
 
-# ---- 개인 스탯 표 기대값 (basketball/2026-11-29-스텝백-개인스탯.md 원본 기준)
+# ---- 개인 스탯 표 기대값 (basketball/2026-12-06-스텝백-개인스탯.md 원본 기준)
 STAT_HEADS = ['선수', '득점', '리바', 'ORB', 'DRB', '어시', '스틸', '블락', '턴오버', '파울', '2점', '3점', '자유투', 'MVP', '출전']
 STAT_KEYS = ['pts', 'reb', 'orb', 'drb', 'ast', 'stl', 'blk', 'to', 'pf', 'fg2', 'fg3', 'ft', 'mvp', 'gp']
-CELL_PLAYER = {'name': '양정열'}
-CELL_EXPECT = ['22', '24', '5', '19', '7', '2', '1', '7', '2', '53%', '–', '100%', '6.33', '6']
+CELL_PLAYER = {'name': '정동현'}
+CELL_EXPECT = ['22', '8', '3', '5', '11', '6', '1', '6', '7', '44%', '29%', '–', '3.83', '6']
 SHOT_KEYS = {'fg2', 'fg3', 'ft'}
 
 def sort_top(rows, key):
@@ -41,7 +41,7 @@ def sort_top(rows, key):
 SORT_TOP = {mode: {k: sort_top(v['rows'], k) for k in STAT_KEYS}
             for mode, v in DATA['stats'].items() if isinstance(v, dict) and 'rows' in v}
 
-# ---- 경기 날짜 6개(11/29 · 11/22 · 11/15 · 11/08 · 11/01 · 10/25) 기대값
+# ---- 경기 날짜 7개(12/06 · 11/29 · 11/22 · 11/15 · 11/08 · 11/01 · 10/25) 기대값
 EVENTS = DATA['stats']['events']
 EV = {e['date']: e for e in EVENTS}
 EV_ORDER = [e['date'] for e in EVENTS]
@@ -670,9 +670,9 @@ with sync_playwright() as p:
 
         # ③ 직전 경기 (+ 날짜 드롭다운)
         page.click("#tabEvent"); page.wait_for_timeout(400)
-        ok(f"{tag}: 직전 경기 17행 · 날짜 선택 노출",
-           page.locator("#statRows .strow").count() == 17 and page.locator("#evWrap").is_visible()
-           and page.eval_on_selector("#evSel", "el=>el.options[el.selectedIndex].text").strip() == '11.29 경기',
+        ok(f"{tag}: 직전 경기 13행 · 날짜 선택 노출",
+           page.locator("#statRows .strow").count() == 13 and page.locator("#evWrap").is_visible()
+           and page.eval_on_selector("#evSel", "el=>el.options[el.selectedIndex].text").strip() == '12.06 경기',
            f"rows={page.locator('#statRows .strow').count()}")
         ok(f"{tag}: 행당 15칸", page.locator("#statRows .strow").first.locator("td").count() == 14,
            f"tds={page.locator('#statRows .strow').first.locator('td').count()}")
@@ -680,9 +680,9 @@ with sync_playwright() as p:
                                       "tr=>Array.from(tr.children).slice(1).map(td=>td.innerText.replace(/\\s+/g,' ').trim())")
         ok(f"{tag}: {CELL_PLAYER['name']} 전 항목 셀 값", cells == CELL_EXPECT, " | ".join(cells))
 
-        # ③-2) 경기 날짜 6개 드롭다운 — 11.29 · 11.22 · 11.15 · 11.08 · 11.01 · 10.25
+        # ③-2) 경기 날짜 7개 드롭다운 — 12.06 · 11.29 · 11.22 · 11.15 · 11.08 · 11.01 · 10.25
         opts = page.eval_on_selector_all("#evSel option", "els=>els.map(e=>[e.value, e.textContent.trim()])")
-        ok(f"{tag}: 경기 날짜 6개(최신순)", [o[0] for o in opts] == EV_ORDER and [o[1] for o in opts] == EV_LABELS,
+        ok(f"{tag}: 경기 날짜 7개(최신순)", [o[0] for o in opts] == EV_ORDER and [o[1] for o in opts] == EV_LABELS,
            " / ".join(o[1] for o in opts))
         for d in EV_ORDER:
             page.select_option("#evSel", d)
@@ -880,7 +880,7 @@ with sync_playwright() as p:
            and ev.get('득점') == f"{MODAL_EV['pts']:g}", f"득점={ev.get('득점')} avg={ev.get('평균(점/Q)')}")
         # 카드 안 경기 날짜 드롭다운 — 6개 날짜 전환
         mopts = page.eval_on_selector_all("#mEvSel option", "els=>els.map(e=>e.textContent.trim())")
-        ok(f"{tag}: 카드 경기 날짜 6개", mopts == EV_LABELS, " / ".join(mopts))
+        ok(f"{tag}: 카드 경기 날짜 7개", mopts == EV_LABELS, " / ".join(mopts))
         if page.locator("#mEvSel option[value='2026-10-25']").count():
             page.select_option("#mEvSel", "2026-10-25"); page.wait_for_timeout(350)
             mb2 = page.inner_text("#mStatBody")
