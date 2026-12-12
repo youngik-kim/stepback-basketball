@@ -284,10 +284,18 @@ unknown = sorted(set(calc) - set(m["name"] for m in members) - set(o["name"] for
 if unknown:
     errors.append("명단에만 있는 이름: " + ", ".join(unknown))
 
-# 순위 검증
-order = sorted(members, key=lambda p: (-p["rate"], -p["w"], -p["games"], p["name"]))
-if [p["rank"] for p in order] != list(range(1, len(members) + 1)):
-    errors.append("정규 순위 불일치: " + ", ".join(f"{p['rank']}:{p['name']}" for p in order))
+# 순위 검증 — 2026-12-12 정렬 규칙: 승률 내림차순 → 해당 기간 참석(출전 주수) 많은 순
+#   → 둘 다 같으면 순위를 가르지 않고 공동 순위(1, 1, 1, 4). 이름은 표시 순서만 정합니다.
+_ord = sorted(members, key=lambda p: (-p["rate"], -p["weeks"], p["name"]))
+_calc_rank, _prev_key, _prev_rank = [], None, 0
+for _i, _p in enumerate(_ord):
+    _k = (_p["rate"], _p["weeks"])
+    _r = _prev_rank if (_i and _k == _prev_key) else _i + 1
+    _calc_rank.append(_r)
+    _prev_key, _prev_rank = _k, _r
+if [_p["rank"] for _p in _ord] != _calc_rank:
+    errors.append("정규 순위 불일치: " + ", ".join(
+        f"{_p['rank']}(계산 {_calc_rank[_i]}) {_p['name']}" for _i, _p in enumerate(_ord)))
 
 two_n = sum(1 for w in weeks if w["type"].startswith("2"))
 three_n = sum(1 for w in weeks if w["type"].startswith("3"))
@@ -604,7 +612,7 @@ data = dict(
                 sheets=sum(len(w["sheets"]) for w in weeks), games=games_n,
                 two=two_n, three=three_n),
     criteria=dict(minRate=40, minWeeks=MINW, totalWeeks=len(weeks),
-                  text=f"전체 {len(weeks)}회 중 참여율 40% 이상({MINW}회 이상) — 동률 시 다승 → 경기수 → 가나다"),
+                  text=f"전체 {len(weeks)}회 중 참여율 40% 이상({MINW}회 이상) — 승률 내림차순 → 동률 시 해당 기간 참석(출전) 많은 순 → 같으면 공동 순위"),
     members=members, outsiders=outsiders, absent=absent, absentGuests=absent_guests,
     guests=guests, roster=roster,
     rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names),
