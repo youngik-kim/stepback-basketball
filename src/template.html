@@ -1095,6 +1095,9 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pvcard-mp .chip.mpn{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:4px 8px;
   border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx2);cursor:default}
 .pvcard-mp .chip.mpn .mprt{font-style:normal;font-size:9.5px;font-weight:900;color:var(--amber);margin-left:2px}
+/* 예비 자리(이름 미정) — 점선 테두리로 명단·승률 계산에서 빠진 자리임을 표시(2026-12-12) */
+.pvcard-mp .chip.mpn.mpResv{border-style:dashed;color:var(--tx3);background:transparent}
+.pvcard-mp .chip.mpn.mpResv .mprt{color:var(--tx3)}
 /* 가상 선수 배지 — 정본 프리뷰의 가정 승률 인원 */
 .pvcard-mp .chip.mpn .mpfk,.pvteam .tp .fk{font-style:normal;font-size:9px;font-weight:900;color:#04120f;
   background:rgba(91,156,255,.72);border-radius:5px;padding:1px 4px;margin-left:2px;vertical-align:1px}
@@ -4043,7 +4046,7 @@ function pvTeamHtml(t, pv) {
     <div class="pvtop"><span class="tn"><i class="dot ${dotCls(t.team)}"></i>${esc(t.team)}</span>
       <span class="tr">${pct(rate)}%</span></div>
     <div class="tb"><i style="width:${rate}%"></i></div>
-    ${t.players && t.players.length ? `<div class="tp">${t.players.map(n => esc(n) + (mpIsFirstGuest(n) ? `<i class="fk">게스트(첫출전)</i>` : '')).join(' · ')}</div>` : ''}
+    ${t.players && t.players.length ? `<div class="tp">${t.players.map(n => esc(n) + (mpIsReserve(n) ? `<i class="fk">예비</i>` : (mpIsFirstGuest(n) ? `<i class="fk">게스트(첫출전)</i>` : ''))).join(' · ')}</div>` : ''}
   </div>`;
 }
 /* 실제 결과와 비교 — 예상 순위 vs 실제 순위 · 예상 승률 vs 실제 전적·승률 */
@@ -8063,7 +8066,11 @@ function mpMigrateGames(p) {
 }
 
 /* ---------- 사람 · 기록 도우미 ---------- */
+/* `예비인원`·`예비 1` 처럼 이름이 정해지지 않은 예비 자리 —
+   승률·스탯 평균과 `경기 진행` 명단에서는 빼고, 카드에만 `예비`로 표시합니다(2026-12-12). */
+function mpIsReserve(name) { return /^예비\s*\d*\s*(인원|자리)?$/.test(String(name || '').trim()); }
 function mpKindOf(name) {
+  if (mpIsReserve(name)) return 'reserve';
   try { if (isFake(name)) return 'fake'; } catch (e) { }
   try { if (isGuestRole(name) || isGuest(name)) return 'guest'; } catch (e) { }
   return 'member';
@@ -8229,7 +8236,8 @@ function mpFromCanonical(c) {
   p.teams = MP_TN[type].map(function (n, i) {
     const t = src[i] || {};
     const nm = t.team || n;
-    return { name: nm, players: (t.players || []).map(function (x) {
+    /* 이름 미정 예비 자리는 경기 진행 명단(출전·스탯 입력)에 넣지 않습니다 */
+    return { name: nm, players: (t.players || []).filter(function (x) { return !mpIsReserve(x); }).map(function (x) {
       const f = mpCanonFakeRate(c.pv, x);
       return { name: x, kind: f != null ? 'fake' : mpKindOf(x), fakeRate: f };
     }) };
@@ -8474,16 +8482,23 @@ function mpPvCardHtml(o) {
     return b.rate - a.rate;
   });
   ranked.forEach(function (t, i) { t.pos = i + 1; });
-  const total = teams.reduce(function (s, t) { return s + t.players.length; }, 0);
+  const total = teams.reduce(function (s, t) {
+    return s + t.players.filter(function (pl) { return !mpIsReserve(pl.name); }).length;
+  }, 0);
+  const reserveN = teams.reduce(function (s, t) {
+    return s + t.players.filter(function (pl) { return mpIsReserve(pl.name); }).length;
+  }, 0);
   const win = ranked[0];
   const rows = ranked.map(function (t) {
     const pls = t.players.length
       ? t.players.map(function (pl) {
-        const v = pl.val;
-        return '<span class="chip mpn">' + esc(pl.name)
+        const v = pl.val, rsv = mpIsReserve(pl.name);
+        return '<span class="chip mpn' + (rsv ? ' mpResv' : '') + '"'
+          + (rsv ? ' title="이름이 정해지지 않은 예비 자리 — 승률·스탯 평균과 경기 진행 명단에서 제외"' : '') + '>'
+          + esc(pl.name)
           + (mpIsFirstGuest(pl.name) ? '<i class="mpfk">게스트(첫출전)</i>' : '')
           + '<i class="mprt">'
-          + (v == null ? (statOn ? '스탯 없음' : '무출전') : fmtV(v)) + '</i></span>';
+          + (rsv ? '미정' : (v == null ? (statOn ? '스탯 없음' : '무출전') : fmtV(v))) + '</i></span>';
       }).join('')
       : '<span class="chip mpn">명단 없음</span>';
     return '<div class="pvteam mpT" style="--tone:' + (MP_CARD_TONE[t.name] || 'var(--line2)') + '">'
@@ -8507,7 +8522,7 @@ function mpPvCardHtml(o) {
     + '<button type="button" data-pvbasis="rate" aria-pressed="' + (!statOn) + '" title="개인 누적 승률로 팀 평균·예상 순위를 계산">승률 기반</button>'
     + '<button type="button" data-pvbasis="stat" aria-pressed="' + (statOn) + '"' + (statOk ? '' : ' disabled') + ' title="팀 구성 추천하기와 같은 개인 스탯 종합 점수(0~100)로 계산">스탯 기반</button></div>'
     + '<div class="pvsub">' + esc(o.venue || '시흥 SH스포츠센터') + ' · ' + (two ? '2파전' : '3파전(팀당 2경기)')
-    + ' · ' + total + '명 · 예상 1위 <b>' + (win ? esc(win.name) : '–') + '</b>'
+    + ' · ' + total + '명' + (reserveN ? ' + 예비 ' + reserveN : '') + ' · 예상 1위 <b>' + (win ? esc(win.name) : '–') + '</b>'
     + (win && win.rate != null ? ' (평균 ' + fmtV(win.rate) + ')' : '') + (statOn ? ' · 개인 스탯 종합 점수 기준' : '') + '</div>'
     + (cond ? '<p class="mpnote">' + esc(cond) + '</p>' : '')
     + rows
