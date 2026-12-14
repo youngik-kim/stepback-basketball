@@ -78,7 +78,7 @@ body.locked .wrap{display:none}
 .lsec b{color:var(--tx);font-weight:900;margin-right:4px}
 
 /* ---------- hero ---------- */
-.hero{padding:18px 0 8px}
+.hero{padding:12px 0 4px}
 .eyebrow{display:inline-flex;align-items:center;gap:5px;flex-direction:row;font-size:10.5px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--acc);font-weight:800;
   background:rgba(51,224,196,.10);border:1px solid rgba(51,224,196,.28);
@@ -178,7 +178,7 @@ body.locked .wrap{display:none}
 @media (max-width:370px){.ytball{width:20px;height:20px}.ytname{font-size:7.5px;letter-spacing:.1em}
   .ytplay{font-size:8.5px;gap:2px}.ytplay .pl{width:10px;height:7.5px}}
 /* 상단 요약 카드 — 탭하면 해당 섹션으로 이동 · 390px 에서 라벨 잘림 없도록 여백/글자 크기 보정 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 0}
 .stat{appearance:none;-webkit-appearance:none;width:100%;min-width:0;display:flex;flex-direction:column;
   justify-content:center;align-items:center;gap:0;font-family:inherit;color:inherit;text-align:center;
   background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
@@ -195,7 +195,7 @@ body.locked .wrap{display:none}
 
 /* ---------- ⚖️ 팀 구성 추천 (3파전·2파전 밸런스 배정) ---------- */
 /* 히어로 요약 카드 바로 아래 — 짝꿍 승률 계산과 1:1 로 나란히 */
-.duobtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:9px 0 0}
+.duobtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:7px 0 0}
 .duobtns .pairbtn{width:auto;min-width:0;margin:0;padding:5px 2px 4px;gap:2px;font-size:10.5px;justify-content:center;
   flex-direction:column;height:auto;min-height:50px;border-radius:12px;line-height:1.1}
 .duobtns .pairbtn .pbico{font-size:15px;line-height:1}
@@ -427,21 +427,21 @@ body.locked .wrap{display:none}
 
 /* ---------- week selector ---------- */
 .selbar{position:sticky;top:0;z-index:50;display:flex;gap:7px;align-items:center;
-  margin:10px -14px 0;padding:8px 14px;
+  margin:6px -14px 0;padding:5px 14px;
   background:rgba(7,10,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
-.navbtn{flex:0 0 auto;width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);
+.navbtn{flex:0 0 auto;width:36px;height:34px;border-radius:10px;border:1px solid var(--line2);
   background:var(--card);color:var(--tx);font-weight:900;font-size:15px;cursor:pointer;line-height:1}
 .navbtn:disabled{opacity:.3;cursor:default}
 .selwrap{flex:1;position:relative;min-width:0}
 .selwrap select{width:100%;appearance:none;-webkit-appearance:none;background:var(--card);
   border:1px solid var(--line2);border-radius:11px;color:var(--tx);font-size:13px;font-weight:800;
-  padding:10px 30px 10px 11px;text-align:center;text-align-last:center;cursor:pointer;
+  padding:7px 26px 7px 10px;text-align:center;text-align-last:center;cursor:pointer;
   text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .selwrap select:focus{outline:none;border-color:rgba(51,224,196,.65);box-shadow:0 0 0 3px rgba(51,224,196,.14)}
 .selwrap::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);
   pointer-events:none;color:var(--tx3);font-size:11px}
-.latestbtn{flex:0 0 auto;height:40px;padding:0 11px;border-radius:11px;font-size:11.5px;font-weight:900;
+.latestbtn{flex:0 0 auto;height:34px;padding:0 10px;border-radius:10px;font-size:11.5px;font-weight:900;
   border:1px solid rgba(51,224,196,.45);background:rgba(51,224,196,.15);color:var(--acc);cursor:pointer}
 .latestbtn[hidden]{display:none}
 /* ---------- 맨 위로 (플로팅 ↑) ---------- */
@@ -612,7 +612,7 @@ body.locked .wrap{display:none}
 @keyframes gxPick{0%{transform:scale(.82);background:rgba(91,156,255,.6)}100%{transform:scale(1)}}
 
 /* ---------- 연도별 보기 (2026 · 전체 누적) ---------- */
-.yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:9px 0 0;padding:0 0 2px;scrollbar-width:none}
+.yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:6px 0 0;padding:0 0 1px;scrollbar-width:none}
 .yearbar::-webkit-scrollbar{display:none}
 .yearbar .ylab{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--tx3);letter-spacing:.02em;margin-right:1px}
 .yearbar button{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:900;color:var(--tx2);
@@ -622,7 +622,7 @@ body.locked .wrap{display:none}
 .yearbar button:active{transform:translateY(1px)}
 
 /* ---------- nav chips ---------- */
-.jump{display:flex;gap:6px;overflow-x:auto;margin:12px 0 0;padding-bottom:2px;scrollbar-width:none}
+.jump{display:flex;gap:6px;overflow-x:auto;margin:7px 0 0;padding-bottom:1px;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
 .jump a{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--tx2);text-decoration:none;
   padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
@@ -636,7 +636,7 @@ body.locked .wrap{display:none}
 .pastbanner b{color:#fff}
 
 /* ---------- section head ---------- */
-.shead{display:flex;align-items:baseline;gap:8px;margin:20px 0 9px;flex-wrap:wrap}
+.shead{display:flex;align-items:baseline;gap:8px;margin:10px 0 7px;flex-wrap:wrap}
 .shead h2{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.01em}
 .shead .n{font-size:11.5px;color:var(--tx3);font-weight:700}
 .shead .right{margin-left:auto;font-size:11px;color:var(--tx3);text-align:right}
@@ -735,6 +735,14 @@ details.mini[open]>summary .chev{transform:rotate(90deg)}
 .rk .jt{display:block;font-style:normal;font-size:7px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--tx3);margin-top:1px}
 .rrow.p1 .rk .jt,.rrow.p2 .rk .jt,.rrow.p3 .rk .jt{color:var(--gold);opacity:.9}
 .rrow.p1 .rk,.rrow.p2 .rk,.rrow.p3 .rk{font-size:15px;color:var(--gold)}
+/* 2026-12-15 ⑦ 기준 미달 회원을 같은 표에 이어 붙임 — 흐린 톤 + `+N회` 칩 */
+.rrow.outl{background:rgba(255,209,102,.035)}
+.rrow.outl .rk,.rrow.outl .nm .nn,.rrow.outl .wk,.rrow.outl .rec{color:var(--tx2)}
+.rrow.outl .bar i{background:linear-gradient(90deg,rgba(255,209,102,.42),rgba(255,179,71,.28))}
+.needchip{display:inline-block;font-style:normal;font-size:9px;font-weight:900;line-height:1.15;letter-spacing:-.02em;
+  padding:1.5px 5px;border-radius:999px;color:#ffe0a0;background:rgba(255,209,102,.14);
+  border:1px solid rgba(255,209,102,.4);white-space:nowrap;margin-left:2px}
+.needchip.soon{color:#04170f;background:linear-gradient(96deg,#33e0c4,#8ef0bd);border-color:transparent}
 .nm{min-width:0}
 .nm .nn{font-weight:800;font-size:14px;letter-spacing:-.01em;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .nm .meta{font-size:10px;color:var(--tx3);margin-top:1px;display:flex;gap:5px;flex-wrap:wrap}
@@ -813,7 +821,15 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .pvcmp td{padding:3px;border-top:1px solid rgba(255,255,255,.05);text-align:right;color:var(--tx2);font-weight:700;white-space:nowrap}
 .pvcmp td.hit{color:var(--green);font-weight:900}
 .pvcmp td.miss{color:var(--amber);font-weight:900}
+/* 2026-12-15 ③ 매치 프리뷰 긴 설명 — 기본은 1줄 요약, `상세 기준 보기` 토글로 펼침 */
 .pvnote{font-size:10.5px;color:var(--tx3);line-height:1.5;margin-top:8px;word-break:keep-all}
+.pvnote .pvn1{margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pvnote.open .pvn1{display:block;overflow:visible}
+.pvntog{margin-top:4px;height:23px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx2);font-family:inherit;font-size:9.5px;font-weight:900;
+  letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.pvntog:active{transform:scale(.98)}
+.pvnote.open .pvntog{background:rgba(51,224,196,.16);border-color:rgba(51,224,196,.42);color:#bff6ec}
 .pvtag{font-size:9.5px;font-weight:900;padding:1.5px 6px;border-radius:999px;
   border:1px solid rgba(91,156,255,.4);background:rgba(91,156,255,.14);color:#c3d8ff}
 .pvnext{margin:0 0 9px}
@@ -2787,7 +2803,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .qsort button{height:25px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
   color:var(--tx2);font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .qsort button[aria-pressed="true"]{background:rgba(51,224,196,.2);border-color:rgba(51,224,196,.5);color:#bff6ec}
-.qhead,.qrow{display:grid;grid-template-columns:26px minmax(0,1fr) 62px;align-items:center;gap:6px;padding:4px 10px 3px}
+.qhead,.qrow{display:grid;grid-template-columns:26px minmax(0,1fr) 58px;align-items:center;gap:5px;padding:4px 10px 3px}
 .qhead{padding:5px 10px 4px;font-size:9px;color:var(--tx3);letter-spacing:.04em;font-weight:800;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
 .qhead span:last-child{text-align:right}
 .qhead.s4{grid-template-columns:26px minmax(0,1fr) 56px 40px}
@@ -2876,10 +2892,16 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .otile .cond{line-height:1.15}
 /* ④ 쿼터별 득실차 — 승률 표와 같은 밀도 · 슬림 톤다운 게이지 */
 .qhead{padding:4px 10px 3px}
-.qrow{padding:3px 10px 2px;row-gap:0}
-.qrow .qn b{font-size:12.5px;line-height:1.15}
-.qrow .qn i{font-size:8px;line-height:1.25;margin-top:0}
-.qrow .qv{font-size:12.5px}
+.qrow{padding:4px 10px 3px;row-gap:2px}
+.qrow .qn b{font-size:13.5px;line-height:1.2}
+.qrow .qn i{font-size:9.5px;line-height:1.3;margin-top:0}
+.qrow .qv{font-size:14px}
+/* 2026-12-15 ⑥ 이름 아래 4열 쿼터 수치 — 오른쪽 빈 공간 없이 폭을 꽉 채웁니다 */
+.qrow .q4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:3px 0 1px}
+.qrow .q4 .qc{min-width:0;text-align:center;border-radius:6px;background:rgba(255,255,255,.035);padding:2px 0 3px}
+.qrow .q4 .qc em{display:block;font-style:normal;font-size:8.5px;font-weight:800;color:var(--tx3);line-height:1.1}
+.qrow .q4 .qc b{display:block;font-size:13px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.qrow .q4 .qc b.up{color:#4ce7c0} .qrow .q4 .qc b.dn{color:#ff7b7b} .qrow .q4 .qc b.zr{color:var(--tx3)}
 .qbar{grid-column:1/-1;display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.05);
   overflow:hidden;margin:2px 0 1px}
 .qbar i{display:block;height:100%;border-radius:2px}
@@ -3290,8 +3312,6 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <div class="ranklist" id="qdiffView" hidden></div>
     <div class="ranklist" id="statRankView" hidden></div>
 
-    <div class="shead"><h2>순위 외</h2><span class="n" id="cntOut"></span><span class="right" id="outRight">커트라인 미만</span></div>
-    <div class="ranklist"><div id="outRows"></div></div>
     <p class="hint" id="absentLine"></p>
 
     <div class="shead"><h2>🎖 시즌 하이라이트</h2><span class="n" id="cntHl"></span></div>
@@ -3555,7 +3575,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     </div>
   </div>
   <div class="mptoast" id="mpToast" hidden></div>
-  <div class="mprot" id="mpRotToast" hidden role="status" aria-live="polite"></div>
+  <div class="mprot" id="mpRotToast" hidden role="status" aria-live="polite" style="display:none"></div>
 </div>
 <div id="tbScreen" hidden aria-label="작전판">
   <div class="tbbar">
@@ -4151,6 +4171,23 @@ function pvCompareHtml(pv, week) {
     <table><thead><tr><th>팀</th><th>예상</th><th>실제</th><th>순위</th></tr></thead>
     <tbody>${rows}</tbody></table></div>` + line;
 }
+/* 2026-12-15 ③ 매치 프리뷰 긴 설명(인원·게스트 표본·개인승률 등)은 기본 1줄로 접고
+   `상세 기준 보기` 토글로 펼칩니다 — 모바일 첫 화면을 간결하게 유지합니다. */
+function pvNoteHtml(note) {
+  const t = String(note == null ? '' : note).trim();
+  if (!t) return '';
+  return '<div class="pvnote"><p class="pvn1">' + esc(t) + '</p>'
+    + '<button type="button" class="pvntog" aria-expanded="false">상세 기준 보기 ▾</button></div>';
+}
+document.addEventListener('click', function (e) {
+  const b = e.target.closest ? e.target.closest('.pvntog') : null;
+  if (!b) return;
+  const box = b.closest('.pvnote');
+  if (!box) return;
+  const open = box.classList.toggle('open');
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? '상세 기준 접기 ▴' : '상세 기준 보기 ▾';
+});
 function pvBoxHtml(pv, opts) {
   opts = opts || {};
   const comp = opts.week ? pvCompareHtml(pv, opts.week) : '';
@@ -4165,7 +4202,7 @@ function pvBoxHtml(pv, opts) {
       ${comp ? '' : `<div class="pvexp">예상 1위 <b>${esc(pv.expected ? pv.expected.team : pv.teams[0].team)} ${pct(pv.expected ? pv.expected.rate : pv.teams[0].rate)}%</b> · ${esc(pv.type || '')}</div>`}
       ${pv.teams.map(t => pvTeamHtml(t, pv)).join('')}
       ${comp}
-      ${pv.note ? `<div class="pvnote">${esc(pv.note)}</div>` : ''}
+      ${pv.note ? pvNoteHtml(pv.note) : ''}
       ${acts}
     </div>
   </details>`;
@@ -4392,6 +4429,21 @@ function memberRow(p, q, rank, tie) {
     <span class="bar"><i style="width:${Math.max(2, Math.min(100, p.rate))}%"></i></span>
   </button>`;
 }
+/* 2026-12-15 ⑦ 순위 외 — 별도 박스를 없애고 최종 승률 표 안에서 정규 기준 달성자 다음에
+   후순위로 이어 붙입니다. 기준 미달은 `+N회` 칩으로 구분합니다. */
+function outMemberRow(p, q, rank) {
+  const need = p.need || 0;
+  const prog = Math.min(100, Math.round(p.weeks / Math.max(1, ST.minWeeks) * 100));
+  return `<button class="rrow outl" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 기준 미달 ${rank}번째 — 개인 카드 보기">
+    <span class="rk">${rank}</span>
+    <span class="nm"><span class="nn">${hl(p.name, q)}<i class="needchip${need === 1 ? ' soon' : ''}">${need === 1 ? '+1회' : need ? '+' + need + '회' : '기준 미달'}</i></span>
+      <span class="meta splitmeta">기준 미달 · ${ST.minWeeks}회 중 ${p.weeks}회</span></span>
+    <span class="wk">${p.weeks}회</span>
+    <span class="rec">${rec3(p)}</span>
+    <span class="rt ${rateClass(p.rate)}">${pct(p.rate)}%</span>
+    <span class="bar"><i style="width:${Math.max(2, prog)}%"></i></span>
+  </button>`;
+}
 function renderRank() {
   PEND.rank = false;
   ST = computeAsOf(curDate);
@@ -4399,13 +4451,12 @@ function renderRank() {
   const isLast = curDate === LAT.date;
   const G_TOTAL = ST.guests.length + (DATA.guests || []).filter(g => g.absent).length;
   $('#rankScope').textContent = `${yearTag()} · ${isLast ? '최종' : short(curDate) + ' 기준'} · ${ST.n}주 누적`;
-  $('#rankCount').textContent = `${isLast ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
+  $('#rankCount').textContent = `${isLast ? '정규' : '순위권'} ${ST.regular.length} · 기준 미달 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
   $('#hRank').textContent = isLast ? '최종 승률' : `${ST.n}주차까지 승률`;
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 ${DATA.period.weeks}회 중 <b>참여율 ${DATA.criteria.minRate}% 이상(${DATA.criteria.minWeeks}회 이상)</b>만 정규 순위에 들어갑니다.
       (지금 기준 <b>${ST.n}회 중 ${ST.minWeeks}회 이상</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 참석(출전) 많은 순</span><span class="pill">③ 그래도 같으면 공동 순위</span></div></div>
       <div class="legend"><span>🔥 전 주차 개근</span><span>승률 = 승 ÷ (승+무+패)</span><span>이름을 누르면 개인 카드</span><span><b>G</b> 게스트</span><span>로스터 정회원 ${DATA.rosterMeta ? DATA.rosterMeta.regular : DATA.roster.length} · 로스터 게스트 ${DATA.rosterMeta ? DATA.rosterMeta.guest : 0}</span></div>`;
-  $('#outRight').textContent = `${ST.minWeeks}회 미만`;
   $('#absentLine').innerHTML = (() => {
     const bits = [];
     const ab = DATA.absent || [], ag = DATA.absentGuests || [];
@@ -4417,20 +4468,13 @@ function renderRank() {
   const f = p => !Q || p.name.includes(Q);
   const regs = ST.regular.filter(f), outs = ST.outsiders.filter(f), gs = ST.guests.filter(f);
   const absentG = (DATA.guests || []).filter(g => g.absent && f(g));
-  $('#memberRows').innerHTML = regs.length
-    ? regs.map(p => memberRow(p, Q, p.rank == null ? ST.regular.indexOf(p) + 1 : p.rank, !!p.tie)).join('')
-    : `<div class="nores">${Q ? '해당 이름의 정규 순위 선수가 없습니다.' : '아직 커트라인을 채운 선수가 없습니다.'}</div>`;
-  $('#q').placeholder = `이름 검색 · ${isLast ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
-  $('#outRows').innerHTML = outs.length ? outs.map(p => {
-    const prog = Math.min(100, Math.round(p.weeks / ST.minWeeks * 100));
-    return `<button class="otile" data-person="${esc(p.name)}">
-      <span class="rk">${ST.outsiders.indexOf(p) + 1}</span>
-      <span><span class="nn">${hl(p.name, Q)}</span>
-        <span class="meta">${p.weeks}회 · ${rec3(p)} · ${pct(p.rate)}%</span>
-        <span class="prog"><i style="width:${prog}%"></i></span></span>
-      <span class="cond ${p.need === 1 ? 'soon' : ''}">${esc(p.note)}</span></button>`;
-  }).join('') : `<div class="nores">${Q ? '해당 이름의 순위 외 선수가 없습니다.' : '순위 외 선수가 없습니다.'}</div>`;
-  $('#cntOut').textContent = `${outs.length}/${ST.outsiders.length}명`;
+  /* 2026-12-15 ⑦ 정규 달성자를 먼저, 기준 미달 회원은 그 아래 번호를 이어 붙입니다 */
+  const regHtml = regs.map(p => memberRow(p, Q, p.rank == null ? ST.regular.indexOf(p) + 1 : p.rank, !!p.tie));
+  const outHtml = outs.map(p => outMemberRow(p, Q, ST.regular.length + ST.outsiders.indexOf(p) + 1));
+  $('#memberRows').innerHTML = (regHtml.length || outHtml.length)
+    ? regHtml.join('') + outHtml.join('')
+    : `<div class="nores">${Q ? '해당 이름의 선수가 없습니다.' : '아직 커트라인을 채운 선수가 없습니다.'}</div>`;
+  $('#q').placeholder = `이름 검색 · ${isLast ? '정규' : '순위권'} ${ST.regular.length} · 기준 미달 ${ST.outsiders.length} · 게스트 ${G_TOTAL}`;
 
   // 하이라이트 — 최고 승률 · 최다승 + 이달의 선수(POTM)
   const H = heroHighlight(ST);
@@ -4895,12 +4939,25 @@ function profBadgeHtml(pf) {
   return bits.join('<span class="sep">·</span>');
 }
 /* 장점·단점 블록 — 입력된 값만 칩+한 줄로 표시 */
-function mplayHtml(pf) {
+/* 2026-12-15 ⑩ 정회원·게스트 전환 이력(정본에서 확인된 인원만) */
+function roleHistoryOf(name) {
+  const map = (DATA && DATA.roleHistory) || {};
+  return map[name] || [];
+}
+function roleHistoryHtml(name) {
+  return roleHistoryOf(name).map(h => '<div class="prow rh" title="정본 기록 기준 전환 이력">'
+    + '<span class="pk join">' + esc(h.to) + ' 전환</span>'
+    + '<span class="pv">' + esc(String(h.date).slice(2).replace(/-/g, '.')) + (h.note ? ' · ' + esc(h.note) : '')
+    + '</span></div>').join('');
+}
+function mplayHtml(pf, name) {
   const rows = [];
   /* 신발사이즈(선택) — 장점·단점보다 앞쪽에 표시합니다. */
   if (pf.shoes) rows.push('<div class="prow"><span class="pk shoe">신발</span><span class="pv">' + esc(pf.shoes) + 'mm</span></div>');
   /* 정회원 가입일(선택) — 신발사이즈 다음, 장점·단점 앞 */
   if (pf.joined) rows.push('<div class="prow" title="가입일 기준 — 경과 기간·출석부 대상"><span class="pk join">가입일</span><span class="pv">' + esc(joinLabel(pf.joined)) + '</span></div>');
+  /* 전환 이력은 가입일 바로 아래에 이어 붙입니다 */
+  rows.push(roleHistoryHtml(name || pf.name || ''));
   if (pf.strengths) rows.push('<div class="prow"><span class="pk">장점</span><span class="pv">' + esc(pf.strengths) + '</span></div>');
   if (pf.weaknesses) rows.push('<div class="prow"><span class="pk w">단점</span><span class="pv">' + esc(pf.weaknesses) + '</span></div>');
   return rows.join('');
@@ -4915,7 +4972,7 @@ function paintProfBadge(name) {
   }
   const pe = $('#mPlay');
   if (pe) {
-    const ph = mplayHtml(pf);
+    const ph = mplayHtml(pf, name);
     pe.innerHTML = ph;
     pe.hidden = !ph;
   }
@@ -5163,7 +5220,7 @@ function openPerson(name) {
   const LAT = LATEST();
   let rankLabel;
   if (regIdx >= 0) rankLabel = `정규 ${regIdx + 1}위 · 참여율 ${pct(p.weeks / st.n * 100)}%`;
-  else if (outIdx >= 0) rankLabel = `순위 외 ${outIdx + 1} · 참여율 ${pct(p.weeks / st.n * 100)}%`;
+  else if (outIdx >= 0) rankLabel = `기준 미달 ${outIdx + 1} · 참여율 ${pct(p.weeks / st.n * 100)}%`;
   else if (gstIdx >= 0) rankLabel = `게스트 · ${p.weeks}회 출전`;
   else rankLabel = (ro && ro.role === '게스트' ? '게스트' : '정회원')
     + (curDate === LAT.date ? ' · 출전 기록 없음' : ` · ${st.n}주차까지 출전 기록 없음`);
@@ -5193,7 +5250,7 @@ function openPerson(name) {
     memberKind,
   ].filter(Boolean);
   const profBits = profBadgeHtml(effProfile(name));
-  const playBits = mplayHtml(effProfile(name));
+  const playBits = mplayHtml(effProfile(name), name);
   MODAL_MODE = 'career';
   MODAL_PERQ = 'total';
   MODAL_DATE = EVENT_DATE || (EVENTS()[0] || {}).date || null;
@@ -7501,16 +7558,20 @@ function renderQdiff() {
   const cur = (seg.find(x => x[0] === QDIFF_KEY) || seg[0])[1];
   $('#qdiffView').innerHTML = `<div class="qsort">${seg.map(([k, l]) =>
       `<button type="button" data-qsort="${k}" aria-pressed="${QDIFF_KEY === k}">${l}${QDIFF_KEY === k ? ' ▼' : ''}</button>`).join('')}</div>
-    <div class="qhead"><span>순위</span><span>선수 · 쿼터별 평균 득실</span><span>${cur} 평균</span></div>
+    <div class="qhead"><span>순위</span><span>선수 · 표본</span><span>${cur} 평균</span></div>
     ${rows.length ? rows.map((r, i) => {
       const v = val(r);
       const maxAbs = Math.max.apply(null, rows.map(x => Math.abs(val(x))).concat([1]));
       const w = Math.max(2, Math.round(Math.abs(v) / maxAbs * 100));
-      const qs = r.q.map((x, k) => x == null ? '' : `<em class="${x > 0 ? 'up' : x < 0 ? 'dn' : 'zr'}">${k + 1}Q ${sgn1u(x)}</em>`).filter(Boolean).join(' · ');
+      /* 2026-12-15 ⑥ 쿼터별 수치를 이름 아래 4열로 펼쳐 오른쪽 빈 공간을 없애고 글씨를 키웠습니다 */
+      const q4 = r.q.map((x, k) => x == null
+        ? `<span class="qc"><em>${k + 1}Q</em><b class="zr">–</b></span>`
+        : `<span class="qc"><em>${k + 1}Q</em><b class="${x > 0 ? 'up' : x < 0 ? 'dn' : 'zr'}">${sgn1u(x)}</b></span>`).join('');
       return `<button type="button" class="qrow" data-person="${esc(r.name)}">
         <span class="rk">${r.rank}${r.tie ? '<i class="jt">공동</i>' : ''}</span>
-        <span class="qn"><b>${hl(r.name, Q)}</b><i>표본 ${r.games}경기 · ${qs || '쿼터 점수 없음'}</i></span>
+        <span class="qn"><b>${hl(r.name, Q)}</b><i>표본 ${r.games}경기</i></span>
         <span class="qv ${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sgn1u(v)}</span>
+        <span class="q4">${q4}</span>
         <span class="qbar ${v > 0 ? 'up' : v < 0 ? 'dn' : ''}" aria-hidden="true"><i style="width:${w}%"></i></span></button>`;
     }).join('') : `<div class="nores">${Q ? '해당 이름의 쿼터 기록이 없습니다.' : '쿼터 점수 기록이 없습니다.'}</div>`}
     <p class="qnote">평균 = <b>그 선수가 뛴 팀 기준</b> 쿼터 득실(내 팀 - 상대 팀)이며, 쿼터 점수가 기록된 경기만 셉니다. 순위는 <b>평균 → 표본 경기 수(참석)</b> 순이고, 둘 다 같으면 <b>공동 순위</b>입니다. 지금 범위 ${gamesAll}경기 중 <b>${gamesNoQ}경기</b>는 쿼터 점수가 없어 빠졌습니다. +는 민트, -는 레드입니다.</p>`;
@@ -7543,7 +7604,8 @@ function renderStatRank() {
 }
 function setRankCat(cat) {
   RKCAT = cat;
-  if (!ST) { renderRank(); return; }
+  /* 2026-12-15 — 첫 렌더 전에 탭을 눌러도 바로 전환되도록 ST 를 먼저 계산합니다 */
+  if (!ST) ST = computeAsOf(curDate);
   $$('#rkSeg [data-rkcat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rkcat === cat)));
   $('#rateView').hidden = cat !== 'rate';
   $('#qdiffView').hidden = cat !== 'qdiff';
@@ -8388,7 +8450,7 @@ function mpStartCanonical(date) {
   mpUpsert(p);
   mpPaintHome();
   mpOpenScreen();
-  mpToast('📝 정본 매치 프리뷰로 경기를 시작합니다. (수정하면 이 기기에 저장)');
+  /* 2026-12-15 ④ 경기 진행 진입 토스트(`📝 정본 매치 프리뷰로 경기를 시작합니다…`) 제거 — 사용자 요청 */
 }
 function mpEditCanonical(date) {
   const c = mpFindCanonical(date) || mpLatestCanonical();
@@ -9000,8 +9062,8 @@ function mpToast(t) {
   el.hidden = !t;
   if (t) { clearTimeout(mpToast._t); mpToast._t = setTimeout(function () { el.hidden = true; }, 2600); }
 }
-/* 📱 세로 모드 안내 — 경기 진행 화면이 세로(innerHeight > innerWidth)일 때만 토스트로 3.5초 알립니다.
-   가로로 돌리면 남은 시간을 기다리지 않고 즉시 숨기고, 다시 세로로 돌리면 한 번 더 띄웁니다. */
+/* 📱 세로 모드 안내 토스트 — 2026-12-15 ④ 경기 진행 진입 시 팝업 제거 요청으로 표시하지 않습니다.
+   (mpRotSync 는 세로/가로에 따른 점수표 재렌더만 담당합니다) */
 const MP_ROT_MSG = '📱 가로 모드에 최적화되어 있습니다 (화면을 가로로 돌려 보세요)';
 let mpRotTimer = 0, mpRotIn = null;
 function mpRotPortrait() { return window.innerWidth > 0 && window.innerHeight > window.innerWidth; }
@@ -9027,7 +9089,7 @@ function mpRotSync(force) {
   if (mpGridOrient === null) mpGridOrient = portrait;
   else if (mpGridOrient !== portrait) { mpGridOrient = portrait; if (MP.preview) mpRender(); }
   if (!portrait) { mpRotIn = false; mpRotHide(); return; }
-  if (force === true || mpRotIn !== true) { mpRotIn = true; mpRotShow(); return; }
+  /* 2026-12-15 ④ 세로 모드 토스트는 띄우지 않습니다(요청) */
   mpRotIn = true;
 }
 window.addEventListener('resize', function () { mpRotSync(); });
@@ -11155,6 +11217,15 @@ const TB_RULES = [
   { c: '파울', t: '언스포츠맨라이크 파울', d: '속공 상황에서 뒤에서 잡는 파울, 볼과 무관한 과도한 파울은 언스포츠맨라이크. 자유투 + 공격권.' },
   { c: '파울', t: '테크니컬 파울', d: '항의·욕설·지연 행위 등 스포츠맨십 위반. 상대 자유투 1개 + 공격권(리그별 상이).' },
   { c: '파울', t: '오펜시브 파울', d: '공격자가 밀기·팔꿈치·이동 스크린으로 파울을 범하면 상대 볼. 득점은 취소됩니다.' },
+  { c: '파울', t: '자유투 슈터', d: '슈터는 자유투 라인을 밟거나 넘으면 바이올레이션(득점 무효). 볼이 림에 닿을 때까지 라인 안쪽·페인트존으로 들어갈 수 없습니다. 슛 동작 파울이면 슈터 그대로, 아닌 파울은 지정 슈터가 던집니다.' },
+  { c: '파울', t: '자유투 라인 진입', d: '슈터를 뺀 선수는 볼이 림에 닿기 전에 페인트존·자유투 라인 안으로 들어오면 안 됩니다(파울 라인 위 발도 포함). 수비가 먼저 들어오면 득점이면 재투, 실패면 자유투 1개를 더 줍니다.' },
+  { c: '파울', t: '자유투 위치(slot)', d: '자유투 때 수비는 페인트존 옆 첫 칸(2명), 공격은 그 다음 칸에 섭니다. 볼이 림에 닿기 전에는 이 자리를 떠날 수 없고, 3점 라인 밖 선수는 림에 닿을 때까지 기다립니다.' },
+  { c: '파울', t: '노차징 에어리어', d: '림 아래 반원(반지름 1.25m) 안에서는 수비가 먼저 자리를 잡았어도 공격자 차지가 아니라 블로킹(또는 노콜)입니다. 단 공격자가 팔꿈치·발로 비정상 동작을 하면 공격자 파울입니다.' },
+  { c: '파울', t: 'U파울 2개', d: '언스포츠맨라이크 파울 2개면 퇴장(FIBA). 자유투와 공격권을 함께 주고, 속공 저지·볼과 무관한 과도한 파울이 기준입니다. 생활체육 리그는 대회 요강을 먼저 확인하세요.' },
+  { c: '수비', t: '실린더·수직 점프', d: '수비는 자기 실린더(몸 폭·높이) 안에서 수직으로 점프해 블록할 수 있습니다. 팔을 뻗거나 옆·앞으로 움직여 몸이 부딪히면 블로킹입니다.' },
+  { c: '수비', t: '무빙 스크린', d: '스크리너가 접촉 순간에도 움직이면 무빙 스크린(공격자 파울). 접촉 뒤에도 자리를 잡거나 밀면 파울이고, 스크린 당한 수비가 스크리너를 밀어내도 파울입니다.' },
+  { c: '수비', t: '바스켓 간섭', d: '볼이 림 위 가상 원통 안으로 내려가는 중에는 공·수 모두 건드릴 수 없습니다. 수비가 건드리면 골텐딩, 공격이 건드리면 오펜시브 바스켓 간섭 — 두 경우 모두 득점 인정입니다.' },
+  { c: '경기', t: '교대 소유권(애로우)', d: '경기 시작만 점프볼이고, 쿼터 시작·홀드(더블 드리블 동시 등) 상황은 애로우 방향으로 공격권을 줍니다. 공격권을 쓰면 애로우는 즉시 반대 방향으로 바뀝니다.' },
   { c: '수비', t: '차지 vs 블로킹', d: '수비가 먼저 자리를 잡고 움직이지 않으면 차지(공격자 파울), 늦게 들어와 부딪히면 블로킹. 발이 서 있고 몸이 정면일 때 차지에 유리.' },
   { c: '수비', t: '정당한 스크린', d: '스크리너는 발을 어깨 너비로 고정하고 접촉 전에 멈춰야 합니다. 움직이면 이동 스크린(공격자 파울).' },
   { c: '수비', t: '골텐딩·인터피어런스', d: '림으로 내려가는 볼을 건드리거나, 림·백보드를 흔들면 골텐딩(수비) / 오펜시브 인터피어런스(공격). 득점 인정.' },

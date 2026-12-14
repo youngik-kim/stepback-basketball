@@ -427,6 +427,18 @@ ROLE = {r["name"]: r["role"] for r in roster}
 for p in members + outsiders:
     p["role"] = ROLE.get(p["name"], "정회원")
 
+# 2026-12-15 ⑩ 정회원↔게스트 전환 이력 — 정본에서 확인된 것만 넣는다.
+#   개인 카드 `가입일` 아래에 `정회원 전환 26.11.29` 처럼 표시합니다.
+#   출처: basketball/stepback-records.md·stepback-guests.md·stepback-roster.md 비고
+ROLE_HISTORY = {
+    "강종은": [dict(date="2026-11-27", to="게스트", frm="준회원", note="준회원 폐지")],
+    "김태원": [dict(date="2026-11-27", to="게스트", frm="준회원", note="준회원 폐지")],
+    "김재욱": [dict(date="2026-11-27", to="게스트", frm="준회원", note="준회원 폐지")],
+    "박지수": [dict(date="2026-11-27", to="게스트", frm="준회원", note="준회원 폐지")],
+    "권태인": [dict(date="2026-11-29", to="정회원", frm="게스트", note="게스트 10회·22경기 뒤 승격")],
+    "김준성": [dict(date="2026-11-29", to="정회원", frm="게스트", note="11/29 첫 출전 뒤 등록")],
+}
+
 guest_names = [r["name"] for r in roster if r["role"] == "게스트"]
 reg_names = [r["name"] for r in roster if r["role"] == "정회원"]
 # 첫 출전 게스트(기록 없이 로스터에만 등록) — 사이트에서는 `게스트(첫출전)` 배지
@@ -614,7 +626,7 @@ data = dict(
     criteria=dict(minRate=40, minWeeks=MINW, totalWeeks=len(weeks),
                   text=f"전체 {len(weeks)}회 중 참여율 40% 이상({MINW}회 이상) — 승률 내림차순 → 동률 시 해당 기간 참석(출전) 많은 순 → 같으면 공동 순위"),
     members=members, outsiders=outsiders, absent=absent, absentGuests=absent_guests,
-    guests=guests, roster=roster,
+    guests=guests, roster=roster, roleHistory=ROLE_HISTORY,
     rosterMeta=dict(total=len(roster), regular=len(reg_names), guest=len(guest_names),
                     founding=len([r for r in roster if r.get("founding")])),
     stats=dict(event=dict(date=events[0]["date"], tag=events[0]["tag"],
