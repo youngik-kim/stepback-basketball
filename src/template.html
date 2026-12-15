@@ -2896,12 +2896,13 @@ details.qbreak .qbwrap{padding:0 9px 8px}
 .qrow .qn b{font-size:13.5px;line-height:1.2}
 .qrow .qn i{font-size:9.5px;line-height:1.3;margin-top:0}
 .qrow .qv{font-size:14px}
-/* 2026-12-15 ⑥ 이름 아래 4열 쿼터 수치 — 오른쪽 빈 공간 없이 폭을 꽉 채웁니다 */
-.qrow .q4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:3px 0 1px}
-.qrow .q4 .qc{min-width:0;text-align:center;border-radius:6px;background:rgba(255,255,255,.035);padding:2px 0 3px}
-.qrow .q4 .qc em{display:block;font-style:normal;font-size:8.5px;font-weight:800;color:var(--tx3);line-height:1.1}
-.qrow .q4 .qc b{display:block;font-size:13px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+/* 2026-12-16 ⑦ 쿼터 수치를 배경 박스 없는 얇은 1줄 인라인(1Q +2.7 · 2Q +1.0 · …)으로 — 세로 공간을 줄여 한 화면에 더 많은 인원 */
+.qrow .q4{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin:0 0 1px;font-size:10.5px;line-height:1.35;letter-spacing:-.01em}
+.qrow .q4 .qc{display:inline-flex;align-items:baseline;gap:3px;min-width:0;text-align:left;border-radius:0;background:none;padding:0;white-space:nowrap}
+.qrow .q4 .qc em{display:inline;font-style:normal;font-size:9px;font-weight:800;color:var(--tx3);line-height:1}
+.qrow .q4 .qc b{display:inline;font-size:11.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .qrow .q4 .qc b.up{color:#4ce7c0} .qrow .q4 .qc b.dn{color:#ff7b7b} .qrow .q4 .qc b.zr{color:var(--tx3)}
+.qrow .q4 .qs{font-size:9px;font-weight:800;color:rgba(255,255,255,.22)}
 .qbar{grid-column:1/-1;display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.05);
   overflow:hidden;margin:2px 0 1px}
 .qbar i{display:block;height:100%;border-radius:2px}
@@ -7563,10 +7564,10 @@ function renderQdiff() {
       const v = val(r);
       const maxAbs = Math.max.apply(null, rows.map(x => Math.abs(val(x))).concat([1]));
       const w = Math.max(2, Math.round(Math.abs(v) / maxAbs * 100));
-      /* 2026-12-15 ⑥ 쿼터별 수치를 이름 아래 4열로 펼쳐 오른쪽 빈 공간을 없애고 글씨를 키웠습니다 */
+      /* 2026-12-16 ⑦ 배경 박스 4개 → 얇은 1줄 인라인(1Q +2.7 · 2Q +1.0 · 3Q +0.7 · 4Q +0.4)으로 세로 공간 축소 */
       const q4 = r.q.map((x, k) => x == null
         ? `<span class="qc"><em>${k + 1}Q</em><b class="zr">–</b></span>`
-        : `<span class="qc"><em>${k + 1}Q</em><b class="${x > 0 ? 'up' : x < 0 ? 'dn' : 'zr'}">${sgn1u(x)}</b></span>`).join('');
+        : `<span class="qc"><em>${k + 1}Q</em><b class="${x > 0 ? 'up' : x < 0 ? 'dn' : 'zr'}">${sgn1u(x)}</b></span>`).join('<span class="qs">·</span>');
       return `<button type="button" class="qrow" data-person="${esc(r.name)}">
         <span class="rk">${r.rank}${r.tie ? '<i class="jt">공동</i>' : ''}</span>
         <span class="qn"><b>${hl(r.name, Q)}</b><i>표본 ${r.games}경기</i></span>
