@@ -1,3 +1,11 @@
+# 🏀 스텝백 홈페이지 — 2026-12-19 수정 (1건: 🌲 포레스트 테마 삭제)
+
+> 12/19 아침 브리핑에 예약해 둔 2번입니다. 빌드 산출물: `index.html` · `events.html` · `record.html`(세 페이지 salt 동일).
+
+- **🎨 경기 진행 설정 → 테마 4종** — `🌲 포레스트`를 빼고 **`어두운 · 중간 · 네이비 · 차콜` 4종**만 남겼습니다. 테마 CSS(`#mpScreen.pg-forest`) · 설정 버튼 · `MP_THEME_LABEL` · `mpApplyTheme` 토글에서 포레스트를 모두 제거했습니다.
+- **저장값 폴백** — 기기에 `forest`가 저장돼 있던 사용자는 열 때 오류 없이 기본 테마 **`어두운(dark)`** 으로 바뀝니다(`mpThemeFix`, `MP_THEME_OLD.forest = 'dark'`). 옛 light·court·paper → 중간 폴백은 그대로입니다. **입장 salt·코드(2015)는 그대로**라 기존 기기의 입장 세션은 메인·events·record 모두 코드 재입력 없이 유지됩니다.
+- **검증** — `python3 src/verify_1219_theme.py` (Playwright 390×844 터치 · 1024×768) **로컬 38/38 PASS**, 콘솔/JS 에러 0, 가로 스크롤 0, 평문 이름 검사 통과(95명). 스크린샷 `screens/stepback-1219-theme/`.
+
 # 🏀 스텝백 홈페이지 — 2026-12-16 수정 (1건: 쿼터별 득실차 1줄 인라인)
 
 > 12/16 아침 브리핑에 예약해 둔 1건입니다. 빌드 산출물: `index.html`(events·record는 변경 없음).

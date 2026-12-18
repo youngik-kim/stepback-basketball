@@ -1220,17 +1220,16 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
   --pg-tx:#ecf2fa;--pg-tx2:#bcc8d9;--pg-tx3:#8d9aad;--pg-acc:#ffb347;--pg-hi:#4ee39a;--pg-red:#ff7b7b;--pg-in:#232b37;
   --pg-row:rgba(255,255,255,.055)}
 /* 2026-12-12 테마 개편 — `밝은 · 🏀 코트 · 📄 페이퍼`를 빼고, 중간과 비슷한 눈부심 적은
-   중명도 다크 톤 3종(`네이비 · 차콜 · 포레스트`)을 더했습니다. 총 5종: 어두운 · 중간 · 네이비 · 차콜 · 포레스트.
-   기기에 예전 테마(light·court·paper)가 저장돼 있으면 불러올 때 자동으로 `중간`으로 바꿉니다(mpLoad). */
+   중명도 다크 톤 3종(`네이비 · 차콜 · 포레스트`)을 더했습니다.
+   2026-12-19 — 🌲 `포레스트`를 빼고 최종 4종: 어두운 · 중간 · 네이비 · 차콜.
+   기기에 예전 테마(light·court·paper)가 저장돼 있으면 불러올 때 자동으로 `중간`으로,
+   없어진 `포레스트`(forest)는 기본 테마 `어두운`(dark)으로 바꿉니다(mpLoad → mpThemeFix). */
 #mpScreen.pg-navy{--pg-bg:#1b2740;--pg-card:#24334f;--pg-card2:#2b3c5b;--pg-line:rgba(196,214,255,.15);--pg-line2:rgba(196,214,255,.28);
   --pg-tx:#e9f0ff;--pg-tx2:#b9c8e4;--pg-tx3:#8698bb;--pg-acc:#ffb347;--pg-hi:#4ee39a;--pg-red:#ff7b7b;--pg-in:#182338;
   --pg-row:rgba(196,214,255,.06)}
 #mpScreen.pg-charcoal{--pg-bg:#26282c;--pg-card:#31343a;--pg-card2:#3a3e45;--pg-line:rgba(255,255,255,.14);--pg-line2:rgba(255,255,255,.27);
   --pg-tx:#f0f2f5;--pg-tx2:#c3c8d0;--pg-tx3:#9096a0;--pg-acc:#ffb347;--pg-hi:#4ee39a;--pg-red:#ff8080;--pg-in:#212327;
   --pg-row:rgba(255,255,255,.06)}
-#mpScreen.pg-forest{--pg-bg:#1c2a24;--pg-card:#25362f;--pg-card2:#2c4038;--pg-line:rgba(190,235,212,.15);--pg-line2:rgba(190,235,212,.28);
-  --pg-tx:#e8f6ee;--pg-tx2:#b6d3c4;--pg-tx3:#849f91;--pg-acc:#ffb347;--pg-hi:#57e8a4;--pg-red:#ff8080;--pg-in:#19251f;
-  --pg-row:rgba(190,235,212,.06)}
 #mpScreen.pg-tight .pgbody{gap:2px;padding:2px}
 #mpScreen.pg-tight .pgfit{gap:2px}
 #mpScreen.pg-tight .pgbar{padding:2px 4px}
@@ -1396,7 +1395,6 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #mpScreen.pg-mid{--tnb-o1:#1b2330;--tnb-o2:#101722;--tnb-obd:rgba(174,190,214,.5);--tnb-otx:#eef3fa}
 #mpScreen.pg-navy{--tnb-o1:#1d2a44;--tnb-o2:#131d31;--tnb-obd:rgba(180,200,235,.45);--tnb-otx:#e9f0ff}
 #mpScreen.pg-charcoal{--tnb-o1:#2b2e33;--tnb-o2:#1e2024;--tnb-obd:rgba(215,220,228,.42);--tnb-otx:#f0f2f5}
-#mpScreen.pg-forest{--tnb-o1:#22322b;--tnb-o2:#17231e;--tnb-obd:rgba(186,226,205,.42);--tnb-otx:#e8f6ee}
 #mpScreen .tnb{display:inline-flex;align-items:center;gap:.30em;box-sizing:border-box;min-width:0;max-width:100%;
   min-height:var(--tnb-h);padding:.13em var(--tnb-px);border-radius:var(--tnb-r);
   font-weight:900;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
@@ -3559,7 +3557,6 @@ details.qbreak .qbwrap{padding:0 9px 8px}
           <button type="button" data-mptheme="mid">🌤 중간</button>
           <button type="button" data-mptheme="navy">🌊 네이비</button>
           <button type="button" data-mptheme="charcoal">🪨 차콜</button>
-          <button type="button" data-mptheme="forest">🌲 포레스트</button>
         </div></div>
       <div class="row"><span class="k">글씨 크기</span>
         <div class="seg" id="mpSetFont">
@@ -8206,10 +8203,11 @@ const MP_ATT_LABEL = { 1: '1안 ✓', 2: '2안 배지', 3: '3안 테두리', 4: 
 /* 매치 프리뷰 카드 예상 기준 — 승률 기반(기본) / 스탯 기반. 기기에 기억합니다. */
 let MP_PV_BASIS = 'rate';
 try { if (localStorage.getItem('stepback-pvbasis-v1') === 'stat') MP_PV_BASIS = 'stat'; } catch (e) { }
-/* 2026-12-12 테마 개편 — 밝은·코트·페이퍼 삭제, 네이비·차콜·포레스트 추가(총 5종).
-   예전에 저장된 light·court·paper 는 불러올 때 `중간`으로 바꿉니다. */
-const MP_THEME_LABEL = { dark: '어두운', mid: '중간', navy: '네이비', charcoal: '차콜', forest: '포레스트' };
-const MP_THEME_OLD = { light: 'mid', court: 'mid', paper: 'mid' };
+/* 2026-12-12 테마 개편 — 밝은·코트·페이퍼 삭제, 네이비·차콜·포레스트 추가.
+   2026-12-19 — 포레스트 삭제로 최종 4종(어두운·중간·네이비·차콜).
+   예전에 저장된 light·court·paper 는 불러올 때 `중간`으로, 없어진 forest 는 기본 테마 `어두운`으로 바꿉니다. */
+const MP_THEME_LABEL = { dark: '어두운', mid: '중간', navy: '네이비', charcoal: '차콜' };
+const MP_THEME_OLD = { light: 'mid', court: 'mid', paper: 'mid', forest: 'dark' };
 function mpThemeFix(t) {
   if (MP_THEME_LABEL[t]) return t;
   if (MP_THEME_OLD[t]) return MP_THEME_OLD[t];
@@ -9017,14 +9015,13 @@ function mpRegisterFromPair(names) {
 function mpApplyTheme() {
   const s = $('#mpScreen');
   if (s) {
-    /* 2026-12-12 — 중간·네이비·차콜·포레스트는 모두 중명도 다크 톤(어두운/밝은 테마는 없음) */
+    /* 2026-12-19 — 테마 4종(어두운·중간·네이비·차콜), 모두 중명도 다크 톤(밝은 테마는 없음) */
     s.classList.toggle('mid', MP.theme === 'mid');
     s.classList.toggle('light', false);
     s.classList.toggle('pg-mid', MP.theme === 'mid');
     s.classList.toggle('pg-light', false);
     s.classList.toggle('pg-navy', MP.theme === 'navy');
     s.classList.toggle('pg-charcoal', MP.theme === 'charcoal');
-    s.classList.toggle('pg-forest', MP.theme === 'forest');
     s.classList.toggle('pg-court', false);
     s.classList.toggle('pg-paper', false);
     s.classList.toggle('pg-tight', MP.font === 'full');
