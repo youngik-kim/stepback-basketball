@@ -92,7 +92,7 @@ MEASURE = """() => {
     const k = el.getAttribute('data-rs');
     if (k === '1') el.querySelectorAll('.rct').forEach(b => { if (b.clientWidth && b.scrollWidth > b.clientWidth + 1) overX++; });
     else if (k === '2') { if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) overX++; }
-    else if (k === '3') el.querySelectorAll('.rnr').forEach(b => { if (b.clientWidth && b.scrollWidth > b.clientWidth + 1) overX++; });
+    else if (k === '3') { if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) overX++; el.querySelectorAll('.rnr').forEach(b => { if (b.clientWidth && b.scrollWidth > b.clientWidth + 1) overX++; }); }
   });
   const r1 = rs.filter(e => e.getAttribute('data-rs') === '1');
   const r2 = rs.filter(e => e.getAttribute('data-rs') === '2');
@@ -107,7 +107,10 @@ MEASURE = """() => {
     pressed: [...document.querySelectorAll('#mpSetRest [data-mprest]')].map(b => b.getAttribute('aria-pressed')).join(','),
     s1: r1.slice(0, 2).map(e => ({ chips: [...e.querySelectorAll('.rchip')].map(c => c.textContent.replace(/\\s+/g, ' ').trim()) })),
     s2: r2.slice(0, 2).map(e => ({ tag: (e.querySelector('.rl-tag') || {}).textContent || '', pills: [...e.querySelectorAll('.rpill')].map(p => p.textContent.trim()) })),
-    s3: r3.slice(0, 2).map(e => ({ rows: [...e.querySelectorAll('.rnr')].map(r => r.textContent.trim()) })),
+    s3: r3.slice(0, 2).map(e => ({ tag: (e.querySelector('.rl-tag') || {}).textContent || '',
+      tagBg: (() => { const t = e.querySelector('.rl-tag'); return t ? getComputedStyle(t).backgroundColor : ''; })(),
+      mix: [...e.querySelectorAll('.rnr')].every(r => { const a = r.querySelector('.rnn'), b = r.querySelector('.rnm'); return !a || !b || getComputedStyle(a).color === getComputedStyle(b).color; }),
+      rows: [...e.querySelectorAll('.rnr')].map(r => r.textContent.trim()) })),
     oneText: all.length ? all[0].textContent.replace(/\\s+/g, ' ').trim() : ''
   };
 }"""
@@ -181,7 +184,7 @@ def run_two(pw, w, h, mobile, shots):
         if i == 2:
             ok(f'{tag} · 3안 `휴식` 태그 + 알약 2개', all(x['tag'] == '휴식' and len(x['pills']) == 2 for x in m['s2']), m['s2'])
         if i == 3:
-            ok(f'{tag} · 4안 두 줄(번호 + 이름)', all(len(x['rows']) == 2 and any('\u3131' <= ch <= '\ud7a3' for ch in x['rows'][1]) for x in m['s3']), m['s3'])
+            ok(f'{tag} · 4안 왼쪽 `휴식` 라벨 + 두 줄(번호 + 이름)', all(x['tag'] == '휴식' and x['tagBg'] in ('rgba(0, 0, 0, 0)', 'transparent') and x['mix'] and len(x['rows']) == 2 and any('\u3131' <= ch <= '\ud7a3' for ch in x['rows'][1]) for x in m['s3']), m['s3'])
         if shots:
             page.screenshot(path=f'{OUT}/{(tag + " -%d안-" % (i + 1)).replace(" ", "")}{TAG}.png')
         page.click('#mpSetBtn')
