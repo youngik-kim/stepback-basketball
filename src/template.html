@@ -3465,7 +3465,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <div class="grab"></div>
     <button class="x" data-mpclose aria-label="닫기">✕</button>
     <h3 class="ptitle" id="mpTitle">📝 매치 프리뷰 등록하기</h3>
-    <p class="plead">팀별 인원을 구성하면 <b>예상 순위·평균 승률</b>이 계산되고, 그 카드에서 바로 <b>🏀 경기 진행</b>으로 들어갑니다. 팀 이름과 순서는 바꿀 수 있습니다.</p>
+    <p class="plead">팀별 인원을 구성하면 <b>예상 순위·평균 승률</b>이 계산되고, 그 카드에서 바로 <b>🏀 경기 진행</b>으로 들어갑니다. 팀 이름과 순서는 바꿀 수 있고, 2파전은 <b>◀ ▶</b>로 팀 색상(<b>블랙 · 레드 · 형광</b>)을 바꿉니다.</p>
     <div class="mpdate"><label for="mpDate">경기일</label><input id="mpDate" type="date" aria-label="경기일"></div>
     <section class="mphist" id="mpHist" hidden>
       <div class="mphh">📅 매치 프리뷰 이력 <span class="n" id="mpHistCnt"></span></div>
@@ -3493,7 +3493,7 @@ details.qbreak .qbwrap{padding:0 9px 8px}
     <div class="tsec">
       <div class="tsecT">3 · 팀 구성 <span class="mpcapa" id="mpCapa" style="margin-left:auto"></span></div>
       <div class="mpedit" id="mpTeams"></div>
-      <p class="mprule">팀 칸을 누르면 <b>선택된 팀</b>이 되고, 아래 명단에서 선수를 누르면 그 팀에 들어갑니다. <b>◀ ▶</b>로 팀 순서를 바꿉니다.</p>
+      <p class="mprule" id="mpTeamRule">팀 칸을 누르면 <b>선택된 팀</b>이 되고, 아래 명단에서 선수를 누르면 그 팀에 들어갑니다. <b>◀ ▶</b>로 팀 순서를 바꿉니다.</p>
     </div>
 
     <p class="mpmsg" id="mpMsg" role="status" aria-live="polite" hidden></p>
@@ -8191,10 +8191,20 @@ function bind() {
 /* ======================= 경기 진행 패치 =======================
    📝 매치 프리뷰 등록(localStorage) → 🏀 경기 진행 기록지 → 📸 사진 저장 / 🖨️ A4 인쇄
    · 3파전: 팀당 최대 6명, 팀 형광·블랙·레드, 매치업 3경기 × 쿼터 점수, 명단 옆 휴식 순서 + 누적 휴식 횟수
-   · 2파전: 팀당 5~8명, 팀 블랙·레드, 3경기 × 쿼터 점수, 쿼터 칸마다 쉬는 순번 자동 표기
+   · 2파전: 팀당 5~8명, 팀 블랙·레드·형광 중 2팀, 3경기 × 쿼터 점수, 쿼터 칸마다 쉬는 순번 자동 표기
    저장: 이 기기 localStorage(stepback-mpgame-v1) — 실제 기록·랭킹은 건드리지 않습니다. */
 const MP_KEY = 'stepback-mpgame-v1';
 const MP_TN = { 3: ['형광', '블랙', '레드'], 2: ['블랙', '레드'] };
+/* 2026-12-19 — 2파전 팀 색상 3종(블랙·레드·형광). 편집 시트의 ◀ ▶ 버튼으로 그 팀 색을 바꿉니다
+   (팀이 둘뿐이라 상대 팀 색을 건너뛰어 두 색 중 나머지 한 색으로 토글). MP_TN[2] 는 새 프리뷰 기본값입니다. */
+const MP_TN2 = ['블랙', '레드', '형광'];
+function mpTwoAltName(p, slot) {
+  const cur = p.teams[slot] ? p.teams[slot].name : '';
+  const used = {};
+  p.teams.forEach(function (t, i) { if (i !== slot) used[t.name] = 1; });
+  const free = MP_TN2.filter(function (n) { return !used[n] && n !== cur; });
+  return free[0] || '';
+}
 const MP_LIM = { 3: { min: 1, max: 6 }, 2: { min: 5, max: 8 } };
 const MP_QLABEL = { small: '작게', normal: '보통', large: '크게', full: '꽉차게' };
 
@@ -8890,14 +8900,19 @@ function mpRenderEditor() {
   const lim = MP_LIM[p.type];
   $('#mpRule').innerHTML = p.type === '3'
     ? '3파전 — 팀 <b>형광 · 블랙 · 레드</b>, 팀당 <b>최대 6명</b>. 팀 선택과 순서를 바꿀 수 있습니다.'
-    : '2파전 — 팀 <b>블랙 · 레드</b>, 팀당 <b>5~8명</b>. 팀 선택과 순서를 바꿀 수 있습니다.';
+    : '2파전 — <b>블랙 · 레드 · 형광</b> 중 2팀, 팀당 <b>5~8명</b>. <b>◀ ▶</b>로 팀 색상을 바꿀 수 있습니다.';
+  const trule = $('#mpTeamRule');
+  if (trule) trule.innerHTML = p.type === '2'
+    ? '팀 칸을 누르면 <b>선택된 팀</b>이 되고, 아래 명단에서 선수를 누르면 그 팀에 들어갑니다. <b>◀ ▶</b>로 팀 색상(<b>블랙 · 레드 · 형광</b>)을 바꿉니다.'
+    : '팀 칸을 누르면 <b>선택된 팀</b>이 되고, 아래 명단에서 선수를 누르면 그 팀에 들어갑니다. <b>◀ ▶</b>로 팀 순서를 바꿉니다.';
   const capa = $('#mpCapa');
   if (capa) capa.innerHTML = p.type === '3' ? '팀당 최대 ' + lim.max + '명' : '팀당 ' + lim.min + '~' + lim.max + '명';
   const wrap = $('#mpTeams');
   wrap.className = 'mpedit' + (p.type === '2' ? ' two' : '');
   wrap.innerHTML = p.tOrder.map(function (slot, pos) {
     const t = p.teams[slot];
-    const names = MP_TN[p.type];
+    const isTwo = p.type === '2';
+    const names = isTwo ? MP_TN2 : MP_TN[p.type];
     const opts = names.slice();
     if (opts.indexOf(t.name) < 0) opts.push(t.name);
     const sel = opts.map(function (n) {
@@ -8913,11 +8928,18 @@ function mpRenderEditor() {
       }).join('')
       : '<div class="emp">아래 명단에서 선수를 눌러 추가</div>';
     const cntCls = t.players.length > lim.max ? 'over' : (t.players.length >= lim.min ? 'ok' : '');
+    /* 2026-12-19 — 2파전은 ◀ ▶ 가 팀 순서가 아니라 그 팀 색상(블랙·레드·형광)을 바꿉니다 */
+    const altN = isTwo ? mpTwoAltName(p, slot) : '';
+    const mvL = isTwo
+      ? '<button type="button" class="mv" data-mpcol="' + slot + ':-1" aria-label="' + esc(t.name) + ' 팀 색상 바꾸기' + (altN ? ' — ' + esc(altN) : '') + '" title="' + (altN ? '팀 색상을 ' + esc(altN) + '로 바꾸기' : '팀 색상 바꾸기') + '">◀</button>'
+      : '<button type="button" class="mv" data-mpmove="' + slot + ':-1" aria-label="팀 순서 왼쪽"' + (pos === 0 ? ' disabled' : '') + '>◀</button>';
+    const mvR = isTwo
+      ? '<button type="button" class="mv" data-mpcol="' + slot + ':1" aria-label="' + esc(t.name) + ' 팀 색상 바꾸기' + (altN ? ' — ' + esc(altN) : '') + '" title="' + (altN ? '팀 색상을 ' + esc(altN) + '로 바꾸기' : '팀 색상 바꾸기') + '">▶</button>'
+      : '<button type="button" class="mv" data-mpmove="' + slot + ':1" aria-label="팀 순서 오른쪽"' + (pos === p.tOrder.length - 1 ? ' disabled' : '') + '>▶</button>';
     return '<div class="mpteam' + (slot === MPED_SLOT ? ' act' : '') + '" data-mpslot="' + slot + '">'
-      + '<div class="th">'
-      + '<button type="button" class="mv" data-mpmove="' + slot + ':-1" aria-label="팀 순서 왼쪽"' + (pos === 0 ? ' disabled' : '') + '>◀</button>'
+      + '<div class="th">' + mvL
       + '<select data-mpteamsel="' + slot + '" aria-label="팀 이름">' + sel + '</select>'
-      + '<button type="button" class="mv" data-mpmove="' + slot + ':1" aria-label="팀 순서 오른쪽"' + (pos === p.tOrder.length - 1 ? ' disabled' : '') + '>▶</button>'
+      + mvR
       + '</div>'
       + '<div class="cnt ' + cntCls + '">' + t.players.length + '/' + lim.max + '명</div>'
       + '<div class="lst">' + lst + '</div>'
@@ -11767,6 +11789,19 @@ document.addEventListener('click', function (e) {
   }
   const cl = e.target.closest('[data-mpclear]');
   if (cl && MPED) { MPED.teams[Number(cl.getAttribute('data-mpclear'))].players = []; mpEditMsg(''); mpRenderEditor(); return; }
+  /* 2026-12-19 — 2파전 팀 색상 변경: 각 팀 카드의 ◀ ▶ 를 누르면 상대 팀 색을 피해 나머지 색으로 바뀝니다 */
+  const mc = e.target.closest('[data-mpcol]');
+  if (mc && MPED) {
+    const v = mc.getAttribute('data-mpcol').split(':');
+    const sl = Number(v[0]);
+    const next = mpTwoAltName(MPED, sl);
+    if (next && MPED.teams[sl] && MPED.teams[sl].name !== next) {
+      MPED.teams[sl].name = next;
+      mpEditMsg('');
+      mpRenderEditor();
+    }
+    return;
+  }
   const mv = e.target.closest('[data-mpmove]');
   if (mv && MPED) {
     const v = mv.getAttribute('data-mpmove').split(':');
