@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070a12">
+<title>🏆 스텝백 이벤트 · STEPBACK</title>
+<style>
+:root{
+  --bg:#070a12;--bg2:#0b1120;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
+  --tx:#eef3fa;--tx2:#a7b5c7;--tx3:#71819a;
+  --acc:#33e0c4;--gold:#ffd166;--green:#4ee39a;--red:#ff7b7b;
+  --lime:#8ef0bd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:radial-gradient(900px 520px at 50% -10%,rgba(51,224,196,.14),transparent 62%),var(--bg);
+  color:var(--tx);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%;line-height:1.5;padding-bottom:34px}
+body.locked{overflow:hidden}
+.wrap{max-width:940px;margin:0 auto;padding:10px 12px 0}
+a{color:inherit}
+/* ---------- 잠금 ---------- */
+.lock{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(760px 460px at 50% 8%,rgba(51,224,196,.16),transparent 64%),var(--bg)}
+.lock[hidden]{display:none}
+.lockcard{width:100%;max-width:360px;text-align:center;background:rgba(12,18,28,.92);border:1px solid var(--line2);
+  border-radius:20px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.lockcard.shake{animation:shk .32s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.leyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--acc);margin:0 0 6px}
+.lockcard h1{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.lockcard .sub{margin:0 0 16px;font-size:11.5px;color:var(--tx3);font-weight:700;line-height:1.55}
+.lockform{display:flex;gap:7px}
+.lockform input{flex:1 1 auto;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--tx);font-size:16px;font-weight:800;text-align:center;letter-spacing:.35em;padding:0 10px}
+.lockform input:focus{outline:none;border-color:rgba(51,224,196,.7);box-shadow:0 0 0 3px rgba(51,224,196,.16)}
+.lockform button{flex:0 0 auto;height:44px;padding:0 18px;border-radius:12px;border:0;
+  background:linear-gradient(96deg,#33e0c4,#8ef0bd);color:#04170f;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer}
+.lerr{min-height:16px;margin:10px 0 0;font-size:11px;font-weight:800;color:#ffb3b3}
+.lerr.ok{color:var(--lime)}
+.lfoot{margin:12px 0 0;font-size:10.5px;color:var(--tx3);font-weight:700;line-height:1.55}
+/* ---------- 헤더 ---------- */
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--tx2);font-size:11.5px;font-weight:900;
+  text-decoration:none}
+.back:active{transform:translateY(1px)}
+.top .when{margin-left:auto;font-size:10px;font-weight:800;color:var(--tx3)}
+h1.hero{margin:0 0 1px;font-size:20px;font-weight:900;letter-spacing:-.02em}
+h1.hero .en{font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:900;margin-left:6px}
+.lede{margin:0 0 6px;font-size:10px;color:var(--tx2);font-weight:700;line-height:1.45;word-break:keep-all;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lede b{color:var(--tx)}
+/* ---------- 요약 ---------- */
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0 0 5px}
+/* 2026-12-03 — 4칸 요약 바 글자가 테두리에 닿지 않게 안쪽 여백·줄 높이를 잡아 줍니다 */
+.sums div{padding:3px 4px;border-radius:7px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:center;gap:3px;line-height:1.1}
+.sums b{display:inline;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.sums span{font-size:8.5px;font-weight:800;color:var(--tx3);letter-spacing:-.02em;line-height:1.2}
+.sums .gold b{color:var(--gold)}
+/* ---------- 랭킹 ---------- */
+.sec{margin:0 0 9px}
+.sech{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+.sech h2{margin:0;font-size:12.5px;font-weight:900;letter-spacing:-.01em}
+.sech .n{font-size:10.5px;font-weight:800;color:var(--tx3)}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media (max-width:560px){.rank{grid-template-columns:1fr 1fr;gap:3px}}
+.pr{border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:var(--card)}
+.pr.top{border-color:rgba(255,209,102,.55);background:linear-gradient(180deg,rgba(255,209,102,.12),rgba(255,209,102,.03))}
+.pr.zero{background:rgba(255,255,255,.025)}
+.pr.zero .pt{color:var(--tx3)}
+.pr.zero .rk{background:rgba(255,255,255,.05);color:var(--tx3)}
+.pr .h{display:flex;align-items:center;gap:7px}
+.pr .rk{flex:0 0 auto;width:17px;height:17px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:900;background:rgba(255,255,255,.08);color:var(--tx2)}
+.pr.top .rk{background:var(--gold);color:#20140a}
+.pr .nm{font-size:11.5px;font-weight:900;white-space:nowrap;letter-spacing:-.03em}
+@media (max-width:560px){.pr{padding:4px 5px}.pr .nm{font-size:10.5px}.pr .gd{display:none}.pr .pt{font-size:11px}.pr .it{font-size:8px}.pr .dt{font-size:8px}}
+.pr .gd{font-size:8.5px;font-weight:800;color:var(--tx3);margin-left:1px;white-space:nowrap}
+.pr .pt{margin-left:auto;font-size:12px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr .pt small{font-size:9.5px;color:var(--tx3);font-weight:800}
+.badges{display:flex;gap:3px;flex-wrap:wrap;margin:1px 0 0}
+.bdg{font-size:7.5px;font-weight:900;padding:0 3px;border-radius:4px;border:1px solid;line-height:1.35;white-space:nowrap}
+/* 2026-12-03 — 1등 카드(게이지·배지·상품 목록)의 세로 여백을 촘촘하게 */
+.pr.top .badges{margin:0}
+.pr.top .gauge{margin:3px 0 0}
+.gauge{display:flex;gap:1.5px;margin:3px 0 0}
+.bdg.w2{color:#ffb3b3;border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.12)}
+.bdg.cond{color:#ffe6a8;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.12)}
+.gauge{display:flex;gap:1.5px;margin:4px 0 0}
+.gauge i{flex:1 1 auto;height:3px;border-radius:1.5px;background:rgba(255,255,255,.09)}
+.gauge i.on{background:linear-gradient(90deg,#ffd166,#ffe6a8)}
+.pr .dt{font-size:8.5px;font-weight:800;color:var(--tx3);margin:1.5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2026-12-03 — 상품 수령 내역은 이름·점수보다 뒤로 물러나도록 차분한 연회색 */
+.pr .it{font-size:8.5px;font-weight:700;color:#8b98ab;margin:1.5px 0 0;line-height:1.32;word-break:keep-all}
+.pr .it b{color:#a9b6c6;font-weight:800}
+.pr{line-height:1.35}
+/* ---------- 0점 / 회차 / 규칙 ---------- */
+.zero{display:flex;flex-wrap:wrap;gap:3px}
+.zero span{font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--tx2);line-height:1.4}
+.zero span em{font-style:normal;color:var(--tx3)}
+#rounds{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media (max-width:560px){#rounds{grid-template-columns:1fr 1fr}}
+.rd{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0;overflow:hidden}
+.rd summary{display:flex;align-items:center;gap:5px;padding:4px 7px;cursor:pointer;list-style:none;font-size:10px;font-weight:900}
+.rd summary::-webkit-details-marker{display:none}
+.rd summary .no{color:var(--gold)}
+.rd summary .kk{font-size:9.5px;font-weight:800;color:var(--tx3)}
+.rd summary .chev{margin-left:auto;color:var(--tx3);font-size:10px;transition:transform .15s}
+.rd[open] summary .chev{transform:rotate(180deg)}
+.rd .bd{padding:0 7px 5px;border-top:1px solid var(--line)}
+.win{display:flex;gap:5px;align-items:baseline;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:9.5px}
+.win:last-child{border-bottom:0}
+.win .p{flex:0 0 44px;font-weight:900;color:var(--acc);font-size:10px}
+.win .n{font-weight:900}
+.win .g{color:var(--tx2);font-weight:700}
+.win .s{margin-left:auto;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+/* 2026-12-27 — 16회 미참석 스포츠양말 '제공 예정' 행: 배지를 한 줄 더 쓰도록 줄바꿈 허용 */
+.win.miss{flex-wrap:wrap;row-gap:1px}
+.win .ms{flex:0 0 auto;font-size:8px;font-weight:800;color:var(--tx3);border:1px solid var(--line);border-radius:4px;padding:0 3px;line-height:1.35;white-space:nowrap}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+@media (max-width:560px){.rules{grid-template-columns:1fr 1fr}}
+.rule{display:flex;gap:6px;padding:4px 7px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:9.5px;line-height:1.4}
+.rule .k{flex:0 0 auto;font-weight:900;color:var(--gold);font-size:10px}
+.rule .t{color:var(--tx2);font-weight:700;word-break:keep-all}
+.rule .t b{color:var(--tx)}
+.note{font-size:10px;color:var(--tx3);font-weight:700;line-height:1.6;margin:8px 0 0;word-break:keep-all}
+.share{width:100%;height:30px;border-radius:9px;border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);
+  color:#ffe6a8;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;margin:4px 0 8px}
+
+/* 2026-12-03 밤 — 선수 카드 세로 여백 추가 축소 + 배지 인라인 초슬림 */
+.rank{gap:3px}
+.pr{padding:4px 6px;border-radius:8px;line-height:1.22}
+.pr .h{gap:5px}
+.pr .rk{width:15px;height:15px;font-size:9px;border-radius:4px}
+.pr .nm{font-size:11px}
+.pr .gd{font-size:8px}
+.pr .pt{font-size:11.5px}
+.pr .pt small{font-size:8.5px}
+.bdginline{display:flex;gap:3px;flex-wrap:wrap;margin:1px 0 0;line-height:1}
+.bdginline .bdg{font-size:6.8px;padding:0 2.5px;line-height:1.3;letter-spacing:-.02em}
+.gauge{margin:2px 0 0;gap:1px}
+.gauge i{height:2.5px;border-radius:1.5px}
+.pr .dt{font-size:8px;margin:1px 0 0;line-height:1.2}
+.pr .it{font-size:8px;margin:1px 0 0;line-height:1.18}
+.pr .it b{font-weight:800}
+footer{text-align:center;font-size:10px;color:var(--tx3);font-weight:700;padding:10px 0 0}
+</style>
+</head>
+<body class="locked">
+
+<div class="lock" id="lock">
+  <div class="lockcard" id="lockCard">
+    <div class="leyebrow">STEPBACK · EVENTS</div>
+    <h1>🏆 스텝백 이벤트</h1>
+    <p class="sub">공식 이벤트 누적 기록<br>팀 전용 · 입장 코드가 필요합니다</p>
+    <form class="lockform" id="lockForm" autocomplete="off" novalidate>
+      <label class="sr" for="code" style="position:absolute;left:-9999px">입장 코드</label>
+      <input id="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="입장 코드" autocomplete="off">
+      <button id="go" type="submit">입장하기</button>
+    </form>
+    <p class="lerr" id="lerr" role="alert" aria-live="polite"></p>
+    <p class="lfoot">메인 홈페이지에서 한 번 입장한 기기라면<br>다시 묻지 않고 바로 열립니다.</p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <a class="back" href="index.html">← 스텝백 홈으로</a>
+    <span class="when" id="when"></span>
+  </div>
+  <h1 class="hero">🏆 스텝백 이벤트<span class="en">EVENTS</span></h1>
+  <p class="lede" id="lede"></p>
+  <div class="sums" id="sums"></div>
+  <div class="sec">
+    <div class="sech"><h2>누적 순위</h2><span class="n" id="cntRank"></span></div>
+    <div class="rank" id="rank"></div>
+    <button type="button" class="share" id="shareBtn">🏆 순위 카톡 복사</button>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>게스트</h2><span class="n" id="cntZero"></span></div>
+    <div class="zero" id="zeros"></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>회차별 수상 내역</h2><span class="n" id="cntRounds"></span></div>
+    <div id="rounds"></div>
+  </div>
+  <div class="sec">
+    <div class="sech"><h2>공식 규칙</h2><span class="n">2026-11-23 개정</span></div>
+    <div class="rules" id="rules"></div>
+    <p class="note" id="foot"></p>
+  </div>
+  <footer>스텝백 · 시흥 SH스포츠센터 · 일요일<br>이 페이지의 기록은 팀 입장 코드로 암호화되어 있습니다.</footer>
+</div>
+
+<script>
+const ENC = {"v":1,"kdf":"PBKDF2-SHA256","iter":200000,"cipher":"AES-GCM","zip":"gzip","salt":"kJxaXNW2NHrHlQ6TTuzZlQ==","iv":"Lho5FQ7AUQ+BuihB","ct":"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","raw":10145};
+const LS_KEY = 'stepback-lock-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64buf = s => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+let FAILS = 0, DATA = null;
+
+function err(msg, ok) {
+  const el = $('#lerr');
+  el.textContent = msg || '';
+  el.className = 'lerr' + (ok ? ' ok' : '');
+}
+function shake(msg) {
+  const c = $('#lockCard');
+  c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  err(msg);
+  try { $('#code').select(); } catch (e) { }
+}
+async function deriveKey(pin) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64buf(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function inflate(buf) {
+  if (ENC.zip !== 'gzip') return buf;
+  if (typeof DecompressionStream === 'undefined') throw new Error('no-deflate');
+  const st = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(st).arrayBuffer());
+}
+async function decrypt(key) {
+  const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64buf(ENC.iv) }, key, b64buf(ENC.ct));
+  return JSON.parse(new TextDecoder().decode(await inflate(buf)));
+}
+async function trySaved() {
+  let saved = null;
+  try { saved = localStorage.getItem(LS_KEY); } catch (e) { }
+  if (!saved) return false;
+  try {
+    const key = await crypto.subtle.importKey('raw', b64buf(saved), { name: 'AES-GCM' }, true, ['decrypt']);
+    const d = await decrypt(key);
+    render(d); return true;
+  } catch (e) { return false; }
+}
+async function tryCode(pin) {
+  err('');
+  try {
+    const key = await deriveKey(pin);
+    const d = await decrypt(key);
+    render(d);
+    return true;
+  } catch (e) {
+    if (e && e.message === 'no-deflate') { err('이 브라우저에서는 열 수 없습니다 — 크롬·삼성 인터넷·사파리 최신 버전으로 열어 주세요.'); return false; }
+    FAILS++;
+    shake(FAILS >= 2 ? '제한된 공간입니다. 관리자에게 입장코드를 문의해 주세요.' : '입장 코드가 올바르지 않습니다. 단톡방 공지를 다시 확인해 주세요.');
+    return false;
+  }
+}
+
+function gauge(points, max) {
+  let h = '<div class="gauge">';
+  for (let i = 1; i <= max; i++) h += '<i class="' + (i <= points ? 'on' : '') + '"></i>';
+  return h + '</div>';
+}
+function render(d) {
+  DATA = d;
+  document.body.classList.remove('locked');
+  $('#lock').hidden = true;
+  $('#app').hidden = false;
+  $('#when').textContent = '기준 ' + d.updated.replace(/-/g, '.');
+  const t = d.total;
+  /* 2026-12-03 — 아래 4칸 요약 바와 겹치지 않게 설명을 한 줄로 축약 */
+  const rng = String(t.rounds).match(/(\d+)\s*~\s*(\d+)/);
+  const rtxt = rng ? rng[1] + '~' + rng[2] + '회' : String(t.rounds);
+  $('#lede').innerHTML = esc(rtxt) + '(2026.03.01~) 기준 · 정회원 <b>' + t.players + '명</b>(주최자 제외) · 최대 <b>' + t.max + '점</b>';
+  $('#sums').innerHTML = [['선수', t.players + '명'], ['상품', t.goods + '건'], ['누적', t.points + '점'], ['상한', t.max + '점']]
+    .map((x, i) => '<div class="' + (i === 2 || i === 3 ? 'gold' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+  $('#cntRank').textContent = d.players.length + '명(정회원 · 주최자 제외) · 포인트 → 상품 수 → 1등 횟수 순';
+  $('#rank').innerHTML = d.players.map(p => {
+    const b = [];
+    if (p.limit === 'w2') b.push('<span class="bdg w2">' + esc(d.badges.w2) + '</span>');
+    if (p.limit === 'cond') b.push('<span class="bdg cond">' + esc(d.badges.cond) + '</span>');
+    return '<div class="pr' + (p.rank === 1 ? ' top' : '') + (p.zero ? ' zero' : '') + '">'
+      + '<div class="h"><span class="rk">' + p.rank + '</span><span class="nm">' + esc(p.name) + '</span>'
+      + '<span class="gd">상품 ' + p.goods + '개</span>'
+      + '<span class="pt">' + p.points + '<small>/' + d.total.max + '점</small></span></div>'
+      + (b.length ? '<div class="bdginline">' + b.join('') + '</div>' : '')
+      + gauge(p.points, d.total.max)
+      + '<div class="dt">' + esc(p.detail) + '</div>'
+      + '<div class="it">' + (p.items && p.items.length ? p.items.map(x => '<b>' + esc(x) + '</b>').join(' · ') : '아직 수상 없음') + '</div></div>';
+  }).join('');
+  $('#zeros').innerHTML = d.zeros.map(z => '<span>' + esc(z.name) + '</span>').join('');
+  const cz = $('#cntZero'); if (cz) cz.textContent = d.zeros.length + '명 · 이벤트 카운트 제외';
+  $('#cntRounds').textContent = d.rounds.length + '개 회차';
+  $('#rounds').innerHTML = d.rounds.slice().reverse().map(r => {
+    const sum = r.winners.map(w => '[' + w[0] + ' ' + w[1] + ']').join(' ');
+    return '<details class="rd"><summary><span class="no">' + r.no + '회</span>'
+      + '<span>' + esc(r.date.slice(5).replace('-', '.')) + '</span>'
+      + '<span class="kk">' + esc(r.week) + '</span><span class="chev">▼</span></summary>'
+      + '<div class="bd"><p class="note" style="margin:6px 0">' + esc(r.kind) + '</p>'
+      + r.winners.map(w => '<div class="win' + (w[1] === '미참석' ? ' miss' : '') + '"><span class="p">' + esc(String(w[1])) + '</span>'
+        + '<span class="n">' + esc(w[0]) + '</span><span class="g">' + esc(w[2]) + '</span>'
+        + (w[1] === '미참석' ? '<span class="ms">제공 예정</span>' : '')
+        + '<span class="s">' + w[3] + '점</span></div>').join('')
+      + '</div></details>';
+  }).join('');
+  $('#rules').innerHTML = d.rules.map(r => '<div class="rule"><span class="k">' + esc(r.no || '·') + '</span>'
+    + '<span class="t">' + (r.label ? '<b>' + esc(r.label) + '</b> — ' : '') + esc(r.text) + '</span></div>').join('');
+  $('#foot').innerHTML = d.footnotes.map(esc).join('<br>');
+}
+
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = ($('#code').value || '').trim();
+  if (!v) { err('입장 코드를 입력해 주세요.'); return; }
+  await tryCode(v);
+});
+$('#shareBtn').addEventListener('click', () => {
+  if (!DATA) return;
+  const lines = ['[스텝백 공식 이벤트 누적]'];
+  DATA.players.slice(0, 8).forEach((p, i) => lines.push((i + 1) + '. ' + p.name + ' · ' + p.points + '점 (' + p.goods + '개)'));
+  lines.push('· ' + DATA.total.rounds + ' · 총 ' + DATA.total.goods + '건 · ' + DATA.total.points + '점');
+  const t = lines.join('\n');
+  const done = ok => { const b = $('#shareBtn'); b.textContent = ok ? '✅ 복사했습니다 · 카톡방에 붙여넣기' : '자동 복사가 막혔습니다'; setTimeout(() => { b.textContent = '🏆 순위 카톡 복사'; }, 2200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => done(true)).catch(() => done(false));
+  else done(false);
+});
+(async function () {
+  if (!(await trySaved())) {
+    document.body.classList.add('locked');
+    setTimeout(() => { try { $('#code').focus(); } catch (e) { } }, 150);
+  }
+})();
+</script>
+</body>
+</html>
